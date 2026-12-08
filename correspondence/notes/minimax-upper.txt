@@ -1,0 +1,66 @@
+Minimax upper
+=============
+
+mean      (1/32)*DG/sqrt(n) <= value <= DG/sqrt(n);
+  quantile  (1/8)*R <= value <= 36*R,
+        R = DG*min(1,sqrt(log(e/delta)/n)).
+
+The lower and upper objectives are precisely the same definitions. The
+lower proof is AffineMinimax.sharp_affine. The upper proof constructs two
+tunings of the same procedure; it does not introduce learner existence or
+an argmin oracle as hypotheses. Quantiles are the prescribed infima over
+r>=0 with CDF at least 1-delta. Extended nonnegative suprema safely allow
+the worst performance of a different unrestricted learner to be infinite.
+
+PublicProx.stationary, stationary_exact: at the public input (H,Z,loss,x0),
+use exists_measurable_modelStep on H x Z to obtain a jointly measurable
+stationary update. The lower model is the actual sample loss, and the
+selected next iterate is the unique constrained quadratic-regularized
+minimizer on every valid public problem, at every current point/sample.
+The proof extends the visible loss by zero off H for notation only; all
+regularity, comparisons and optimization are on H. Good contains public
+properties only, no hidden probability measure. A fallback on invalid
+public inputs makes the resulting algorithm total without affecting any
+instance. This is a mathematical measurable algorithm (classical choice),
+not a numerical/computability implementation.
+
+PublicProx.path_adapted and learner_admissible: on the very same learner
+for every hidden law, recursively use the current sample and old feasible
+iterate. Every prefix is measurable for its actual history (including an
+arbitrary independent seeded channel). The sample law is finite iid,
+exactly as in WorstCase.experiment. For valid data, (step) holds pointwise
+for all comparators and indices. The algorithm may ignore the seed.
+
+MinimaxUpper.averaged returns W_0,...,W_(n-1) averaged, proves feasibility
+and measurability, and uses the real population excess in actual_average.
+At the two tuned stepsizes, expected_upper applies
+PopulationLossOn.expected_average_tuned after establishing integrability,
+and quantile_upper applies PopulationLossOn.average_pac_tuned and the
+actual upper-quantile definition. extreme_cap additionally exports the
+2DG almost-sure bound itself whenever log(e/delta)>=n, not only the
+weaker 36DG bound implied by the uniform statement.
+
+MinimaxRestricted.single_learner covers the separate confidence-independent
+paragraph: for arbitrary common independent seed, one fixed
+canonical learner (no delta parameter) gets mean <= DG/sqrt(n) and quantile
+<=4R simultaneously at every 0<delta<=1. The restricted public problem
+is centered at the public prescribed start and uses D only. No population
+minimizer is supplied to the algorithm; ball_preserves_optimum proves the
+original and restricted optimal risks coincide and the restricted problem
+belongs to the class under the same hidden law. All displayed performance
+uses the ORIGINAL loss, original feasible set, and original minimum.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+avg:tuning
+  Lean: LastIterate.MinimaxUpper.expected_upper; LastIterate.MinimaxUpper.quantile_upper; LastIterate.MinimaxUpper.extreme_cap; LastIterate.MinimaxUpper.minimax_all
+  The two tuned step sizes have their own explicit learner witnesses. The more general underlying arbitrary-run estimates are avg:tuned-mean and avg:tuned-pac. The deterministic extreme-confidence cap is 2DG; the affine lower bound proves the comparison with best possible rates. The same averaged algorithm attains the mean rate and its analogous confidence-tuned algorithm the capped quantile rate. The matching statistical lower comparison has the confidence range of the manuscript's lower bounds, not δ near one.
+
+minimax:all
+  Lean: LastIterate.MinimaxUpper.minimax_all
+  Matching unrestricted infimum–supremum for mean and upper quantile, same input classes for both sides. The mean constants are 1/32 and 1; the PAC constants are 1/8 and 36, with 0<delta<=1/8. Both infima range over the same original full-sample law-blind class; upper and lower suprema use the same instance type. The mean comparison is independent of delta (take delta=1/8). The PAC clause has precisely the paper's confidence interval and capped rate. Constants are explicit and universal.
+
+avg:single-learner
+  Lean: LastIterate.MinimaxRestricted.single_learner
+  The existential algorithm for the known-D paragraph: one full learner, no sampling law in its input, mean <= DG/sqrt(n) and all upper quantiles <= 4 times the capped rate. This is not a distinct witness for every confidence. The single procedure runs a publicly constructed sample proximal map on the ball intersection, then averages. Its output is feasible for the original input, the optimum is unchanged, and the quantifier over confidence is inside the statement for this learner.

@@ -1,0 +1,81 @@
+Panel local
+===========
+
+Which experiment is quantified. W and z are the original finite sample
+run with the all-comparator one-step inequality almost surely. The
+ordinary history includes its initial independent seed and the actual
+observations. The stopping time sigma is finite, J and t are chosen
+measurably at sigma; their positive integer lengths and 2*t*Q^i<=J
+are exactly as prescribed. The comparison points use the ordinary
+history at n-J, which is itself proved a stopping time. They may use
+that past fully, but are not measurable functions of an extra lag row.
+ConditionalPanelRow gives the *joint product uniform law* of the row
+given the whole ordinary learner history. This is the sampling law
+obtained by drawing independently of the learner/future conditional on
+the already known interval prescription. There is no assumed bank of
+unused draws, no regular conditional probability on the sample space,
+and no independence of the terminal direction from the examples.
+
+Motion, sampled comparisons and scores. Conditional Lp is written
+P[motion^p | stopped history] <= (C0*eta*sqrt(a*p))^p on a<=J. The
+motion is nonnegative and integrable to every positive finite power in
+use, derived from the actual run. See panel-local-ingredients.txt for
+the verified stopped Azuma comparisons, vector-norm exposure, thinning
+and the deterministic weighted telescope. The score representation uses
+centered loss differences rather than the full raw centered list; for
+simplex weights the common offset cancels identically. This is not an
+additional uniform bound on sample losses. The sole variation premises
+of the pathwise implication are at J and at the r designated even
+lengths. The low-risk count is strictly greater than (1-gamma)*r; the
+selected lag in the hull-chord conclusion is itself below that same
+risk cap. Empty lists have no probability vector and impose no second
+requirement. No division by the chord norm or nonzero-chord assumption.
+
+Original-space proof of random prescriptions. Decompose by the
+starting date and the pair of integer lengths. The initial motion
+condition is transferred from the stopped field exactly on each
+predictable cell. The stopped comparison points are read only at the
+ordinary fixed anchor date on the corresponding slice. To use the
+fixed-length result, draw an auxiliary independent copy of one fixed
+uniform row, use the actual draw on the cell, and use the new copy
+elsewhere. The conditional law proves this patched row is independent
+of all ordinary observations globally. Pullback conditional expectation
+and a trace-measurability argument return the exceptional set and
+bound to the actual experiment. The stopped-field partition identity
+charges once, not once for every possible date or interval. The root
+returns the stipulated C*(r+1)*exp(-u)+C*exp(-c*r) and also a masked
+fixed-window law for downstream applications.
+
+Null sets. A terminal observable exception gives the pathwise
+implication almost surely. The stopped result additionally returns an
+ambient measurable exceptional set of the *same* conditional budget
+outside which the implication holds literally at every point.
+
+Proof-routing details. The lag-noise clause on its own adds Markov to
+the two-sided masked estimate. The stopped box uses that same masked
+estimate after localizing the true conditional moment on its cell. The
+standalone conditional score theorem constructs its own universal sign
+constants; the enclosing box constructs them once and invokes the same
+suffix-specialization proof at these already shared constants. Both
+routes are checked as shared proof-body witnesses, not direct citations
+of the standalone wrappers. No assertion about the separate crossing
+box or refinement theorem is implied.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+panel:actual-draw
+  Lean: LastIterate.Panel.local_on_conditional_draw
+  On a predictable prescription cell the conditional uniform law suffices, even if the actual row has a different distribution elsewhere. The exception is transferred back to the original probability space. For the active predictable cell, the law of the realized lag vector conditional on the entire ordinary learner history is the prescribed product; the fixed-window conclusions are transferred to that actual vector, not a newly conditioned independent copy.
+
+panel:suffix-score
+  Lean: LastIterate.Panel.sampled_suffix_signs_complete
+  Constructs shared universal sign constants and simultaneously proves their complete sign conclusions and their current application on the observed finite suffix after adjoining the row. No supplied sign estimate or infinite sample extension. The selector is known by n-J; the independent geometric lag vector and later actual samples give the one-sided sign estimate simultaneously over directions, with the same c,C,gamma,Q. The success count is not conditioned on which lags are subsequently retained.
+
+panel:weighted-suffix
+  Lean: LastIterate.Panel.successful_lag_chord; LastIterate.Panel.weighted_chord_identity
+  At an actual sign-successful lag, the oriented chord inequality retains its exact additive coefficient and explicit distance and one-step corrections. No independence of terminal weights. Expanding the difference of the squared distances yields plus the squared displacement and minus twice the terminal chord inner product; the finite weighted comparison therefore applies to every convex combination after the path is seen.
+
+panel:local
+  Lean: LastIterate.Panel.panel_local
+  Universal c,C,gamma,Q for every given positive motion constant. Original learner, finite stopping start, history-known lengths, actual conditional product-uniform row, and comparison points chosen at random n-J without the row. One event for the strict low-risk count and all simplex weights, or only the count for the empty list. Both terminal-history and pointwise-outside versions. Specialize the stopped theorem to a fixed s if desired. ConditionalPanelRow says exactly that conditional on the full ordinary learner the selected row has the given product of uniform integer laws, with its parameters already known at s. The motion power inequality is the displayed conditional Lp premise by nonnegativity and integrability. The affine score is calculated from centered differences to cancel raw loss offsets. The original strict candidate count, the same retained lag for both tests and the unit coefficient on eta times the chord norm are preserved.

@@ -1,0 +1,44 @@
+Population risk
+===============
+
+Input: arbitrary measurable sample type Z; real-valued loss jointly measurable
+only on H × Z, where H carries the induced measurable structure; each sample
+loss convex on H and uniformly G-Lipschitz there; an integrable slice at one
+feasible anchor. E can be any real normed vector space. H convex (for the
+convexity theorem), H closed and ambient space proper (for a nearest minimizer)
+are explicit hypotheses available in the paper's Euclidean setting.
+
+Definition DAG: populationRisk = actual Bochner integral; optimalRisk = sInf
+of the image on H; excessRisk = their difference; riskMinimizers is the
+intersection of H with the preimage of the singleton optimalRisk.
+
+Proof DAG / application:
+ - joint measurability gives measurable slices; an anchor plus the uniform
+   difference bound gives an integrable majorant under any finite measure;
+ - integral monotonicity/linearity gives convexOn; integrating the bounded
+   slice difference on a probability space gives abs_risk_sub_le, hence
+   lipschitzOnWith and continuousOn;
+ - the separately assumed existence of an actual minimizer gives the least
+   element of the risk image and identifies it with the sInf, from which
+   riskMinimizers_nonempty and excessRisk_nonneg follow;
+ - continuity on closed H gives isClosed_riskMinimizers. In a proper space a
+   point realizes its distance to this nonempty closed set, giving the exact
+   comparator from the hypothesis infDist ≤ D.
+   The risk Lipschitz estimate then gives excessRisk ≤ G D (including G=0).
+
+Exceptions / scope: no claim about H = ∅, minimizer existence from integrability,
+an arbitrary nonattained infimum, a conditional expectation, or empirical-risk
+minimization. No reliance on diameter bounds or boundedness of the loss itself.
+The real-valued total integral and conditioned-complete infimum agree with
+their manuscript meanings under the proved integrability and assumed attainment.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+population:regular
+  Lean: LastIterate.PopulationLossOn.integrable; LastIterate.PopulationLossOn.convexOn; LastIterate.PopulationLossOn.lipschitzOnWith; LastIterate.PopulationLossOn.abs_risk_sub_le
+  Integral on feasible domain, anchor integrable, under finite/probability measure as appropriate. An integrable anchor and the pointwise uniform Lipschitz bound give fixed-slice integrability; integration on the feasible domain preserves convexity and the same Lipschitz bound. Specialize the real normed space to Euclidean space.
+
+population:nearest
+  Lean: LastIterate.PopulationLossOn.isClosed_riskMinimizers; LastIterate.PopulationLossOn.exists_minimizer_dist_le; LastIterate.PopulationLossOn.excessRisk_le_of_infDist_le
+  Assumed minimizer existence, not inferred from H closed; proper-space result specializes to Euclidean space. Nonemptiness is exactly the assumed attainment. Relative continuity and closed H give a closed minimizer set; properness, available in finite dimension, realizes the original infimum-distance without an epsilon.

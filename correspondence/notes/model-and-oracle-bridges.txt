@@ -1,0 +1,125 @@
+Model approximation, shifted averages and oracle inclusion
+==========================================================
+
+One-step optimization. The actual penalized convex model has a unique minimizer. Strong convexity yields its penalized gap at every feasible comparator; expansion gives the displayed three-point relation, then the lower cone, upper sample loss and 2ab-b²<=a² give the samplewise one-step inequality simultaneously in u. Choosing the relative-interior dense-search construction makes the model update measurable. Completing the square for an affine supporting model discards only terms independent of the comparator; projection is Euclidean.
+
+1. Shifted average.
+The pre-update average is iterateAverage n W = (1/n) sum_{i<n} W_i.
+The post-update average uses the SAME function with argument i+1.
+shifted_average_sub is their difference, exactly (W_n-W_0)/n.
+endpoint_displacement_le_sum is the triangle inequality iterated over
+the same n consecutive movements. Both averages lie in H by convexity.
+HasSteps.shifted_average_chain first applies the original G-Lipschitz
+risk to the difference, then uses the endpoint identity, then the
+triangle inequality, then HasSteps.motion (take u=W_i in (5)).
+All three inequalities in the displayed chain are proved, with final
+coefficient one, for each feasible path on the one common step event.
+
+FiniteSampleRun.shifted_average_risk_ae specializes the chain to the
+actual population integral. Subtract the same optimum on both sides.
+The expected excess of both averages is integrable by the finite
+deterministic cap and the averaging lemma, not by a bounded-loss
+assumption. shifted_average_guarantees invokes the averaged-iterate proposition with its
+actual constants 1/2 for each expectation term and C=18 in PAC. The
+mean gains only eta G^2, giving D^2/(2 n eta)+3 eta G^2/2.
+For 0<delta<1, log(e/delta)>=1, hence the original good event implies
+the shifted one with C=19 (the same probability >=1-delta).
+The theorem covers every adapted sequence satisfying the simultaneous one-step inequality. The notation
+bar W_n and the sharper pre-update bound in the averaged-iterate proposition are untouched.
+
+2. Ambient extension.
+The paper's data are jointly measurable only on H times Z. For G>0
+define ambientLoss(x,z) = G inf_{u in H} [ell(u,z)/G+||x-u||].
+Nonemptiness follows from the integrable anchor. This infimum is finite:
+a unit-Lipschitz extension proof bounds it below at any fixed feasible
+anchor by the value there minus the distance. Testing at a feasible x
+and using Lipschitzness gives exact agreement, not equality up to a
+sample-dependent offset. The extension is convex by approximate
+minimization at two feasible test points and convex combinations;
+triangle inequalities give the same Lipschitz coefficient G.
+No boundedness, interiority, or attainment of the sample infimum is
+required. These properties reuse the proved Panel.extendUnit.
+
+For joint measurability, dense_ambient_formula fixes one countable dense
+sequence a_i in H. At every (x,z) the infimum equals the infimum of
+ell(a_i,z)/G+dist(x,a_i). The summand is continuous in the test point
+u on H and each of these countably many evaluations is jointly
+measurable in (x,z); therefore the same ambientLoss is measurable.
+ambient_population and ambient_extension retain the original integrable
+anchor; ambient_risk_agrees identifies its population risk on H.
+For a given bounded relative supporting slope g, each test term in the
+infimum dominates ell(x,z)+<g,y-x>, since ||g||<=G. The infimum therefore
+preserves that support on all of E (ambient_support_of_relative).
+The constrained update retains H inside the minimization. We do not
+claim that this equals first taking an unconstrained sample prox and
+then Euclidean projecting, nor formalize the different external
+convergence theorem for that algorithm.
+
+3. Statistical-oracle inclusion.
+For the actual iid sample and seed, let the sample slope g be measurable
+after the current observation, norm <= G, and a relative support at
+W_i on the same realization. At a fixed feasible u the original
+support inequality is
+  <u-W_i,g> <= ell(u,Z_(i+1))-ell(W_i,Z_(i+1)).
+The predictable left coefficient has a deterministic finite-horizon
+distance bound by motion, and g is bounded, so the bilinear term is
+integrable. conditional_support_fixed_on takes the conditional expectation
+on the actual past sigma-field, pulling out u-W_i and applying the
+fresh-sample identity to each loss; no independence of g from the
+current sample or from the history is assumed. It gives exactly
+  R(W_i)+<E[g|F_i],u-W_i> <= R(u).
+conditional_sample_support first tests a countable dense subset of H
+and then passes to all feasible u on one probability-one event by
+continuity. The norm bound for conditional expectation is <= G.
+The conditional expectation is of the true chosen sample slope, not
+an assumed unbiased oracle innovation.
+
+The related conditional_ambient_support repeats the fixed-comparator
+argument with the concrete ambient extension from part 2, retaining
+the original W, sample, history and update, and tests a countable
+dense subset of the whole ambient space. It obtains a global supporting
+vector of the extended population objective with the same conditional
+mean. This verifies the usual ambient formulation as well as relative
+supports. The counterexample for the reverse inclusion is the original
+proved OracleSeparation.no_common_sample_representation; the two
+marginal reply laws cannot arise from supports of one common convex
+sample. All points of its flat objective are optimal.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+step:three
+  Lean: LastIterate.proximal_three_point; LastIterate.Paper.model_three
+  Explicit specialization of the deterministic three-point statement to every actual random-model update from the manuscript's model contract. The penalized gap follows by segment comparison and rearranges to the three-point bound used by the one-step lemma.
+
+ext:beck-existence
+  Lean: LastIterate.existsUnique_modelStep
+  This is the actual constrained minimization under the manuscript's lower cone, positive eta, lower semicontinuity and convexity; not an assumption of a project axiom. The actual finite model plus quadratic has the asserted minimizer; constrained coercivity and lower semicontinuity give existence.
+
+ext:beck-gap
+  Lean: LastIterate.proximal_penalized_gap
+  The penalized gap is proved by segment comparison, using convexity and optimality of the actual minimizer. It gives the three-point inequality by rearrangement; Beck is not an axiom.
+
+app:ambient-extension
+  Lean: LastIterate.PopulationLossOn.ambient_extension; LastIterate.PopulationLossOn.ambient_population; LastIterate.PopulationLossOn.ambient_support_of_relative; LastIterate.PopulationLossOn.ambient_risk_agrees
+  Jointly measurable actual loss, arbitrary measurable observations, no compactness, with the same G, original integrable anchor and exact agreement on H. For positive G use the infimum of loss(u,z)+G dist(x,u) over feasible u. Convexity and the countable dense formula give the exact extension for any observation space; support and risk agreement are also verified.
+
+model:projected-form
+  Lean: LastIterate.ClassicalSteps.squared_translate; LastIterate.ClassicalSteps.projected_iff; LastIterate.ClassicalSteps.projected_model
+  Exact completed square and original constrained minimum, not projection of an unrelated proximal update. The same completed square yields the exact constrained projection after dropping only terms independent of the variable.
+
+avg:shifted-identity
+  Lean: LastIterate.shifted_average_sub; LastIterate.endpoint_displacement_le_sum
+  Zero-based implementation agrees with both n-term sums; exact telescoping and triangle bound. The n old and n new summands cancel except W_n and W_0; induction applies the triangle inequality to the true path.
+
+avg:shifted-risk
+  Lean: LastIterate.HasSteps.shifted_average_chain; LastIterate.FiniteSampleRun.shifted_average_risk_ae
+  The original population risk, same original path, and all intermediate inequalities on its probability-one event. The actual two feasible averages, the exact endpoint identity, uniform risk Lipschitzness, and (5) give the displayed chain with coefficient one.
+
+avg:shifted-guarantees
+  Lean: LastIterate.PopulationLossOn.shifted_average_guarantees
+  Same eta, D,G, horizon and law as the averaged-iterate proposition, no restriction to model minimizers; transfer of both mean and actual PAC event. Transfer the certified mean plus eta G squared and the certified PAC good event using log(e/delta)>=1, so 19 is sufficient. This does not change the original average definition or its sharper coefficient.
+
+oracle:statistical-inclusion
+  Lean: LastIterate.FiniteSampleRun.conditional_support_fixed; LastIterate.FiniteSampleRun.conditional_sample_support; LastIterate.FiniteSampleRun.conditional_ambient_support
+  Conditional expectation on the full past including independent seed, with actual current-sample bounded support, for every feasible comparator on one full-measure event. The extension version also supports the ambient population objective globally. Conditional support on the actual sample path at any date; first condition at each fixed comparator, then use a countable dense set and continuity. The global extension version preserves the exact constraint and the same sample subgradients. The reverse inclusion remains false by example:oracle-flat.

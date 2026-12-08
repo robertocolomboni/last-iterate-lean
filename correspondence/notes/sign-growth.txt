@@ -1,0 +1,47 @@
+Sign growth
+===========
+
+For any probability-space realization of independent copies of an integrable,
+centered vector with common law mu, any direction v and 1<=m<=n,
+    E |<v,S_m>| <= 8 sqrt(m/n) E |<v,S_n>|.
+Vectors may live in any complete real inner product space with its Borel
+sigma-algebra. In the finite-dimensional setting this is the source claim.
+The concrete Lean sums use the first j observations, with 0-based indices.
+
+Proof correspondence:
+1. Signs/Rademacher proves the L1 Khintchine inequality on the uniform cube
+   of all 2^h sign choices, with c=1/2: sqrt(sum x_i^2)<=2 E|sum eps_i x_i|.
+   Splitting off one sign gives the exact second moment and fourth moment
+   at most 3(sum x_i^2)^2. A nonnegative elementary polynomial gives the L1
+   lower bound from those moments. These moments only concern deterministic
+   coefficients and auxiliary signs, not the original inputs. The source
+   allows any absolute c. The sharp c=1/sqrt(2) is also proved: Signs/EvenCube
+   applies the even-function cube variance inequality, and Signs/OptimalKhintchine
+   combines it with the exact second moment. The compiled block proof uses
+   this sharp estimate and weakens it to the simple constant needed here.
+2. Signs/Blocks proves the centered block comparison for an actual arbitrary
+   integrable scalar block law. Introduce h iid pairs (B_i,B'_i) and put
+   D_i=B_i-B'_i. Swapping either member of each pair independently preserves
+   the product law; this proves the required sign invariance. Khintchine and
+   Cauchy–Schwarz, integrated after conditioning on the pair values, compare
+   the terminal absolute sum with the individual absolute differences.
+   Jensen over the centered independent copy gives E|B-B'|>=E|B|. The
+   triangle inequality gives E|sum D_i|<=2 E|sum B_i|. Combining proves
+   sqrt(h) E|B| <= 4 E|sum B_i| without assuming any second moment of B.
+3. Signs/Growth proves that E|S_j| is nondecreasing by Jensen over a fresh
+   centered coordinate (Fubini on the product). The law of one block is the
+   actual pushforward of m iid originals under the sum. Flattening h rows of
+   m inputs to h*m consecutive indices preserves the product law, as verified
+   on every measurable rectangle. Use h=floor(n/m), hm<=n and n<=2hm, then
+   enlarge the absolute constant to K=8.
+4. iIndepFun and individual HasLaw witnesses identify the joint law of each
+   finite prefix on the given probability space. The projection
+   x |-> <v,x> is a continuous linear functional: original vector L1
+   integrability and centering imply both corresponding scalar properties.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sign:growth
+  Lean: LastIterate.Signs.sign_growth_projection_fin
+  Applies to any finite iid input, uses only centered first moments, projects along arbitrary v, and supplies K=8. Uses an elementary proof of a sufficient Khintchine constant, not the optional best constant quoted in the TeX. For any finite iid family of integrable centered vectors and fixed direction, the actual initial m terms, 1<=m<=n, have absolute projection moment at most 8 sqrt(m/n) times the n-sum moment; bounded laws of the paper are included.

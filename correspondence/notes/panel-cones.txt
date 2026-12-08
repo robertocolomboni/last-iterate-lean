@@ -1,0 +1,69 @@
+Panel cones
+===========
+
+Panel.panel_minimax takes exactly the two finite chord sets (S nonempty;
+U may be empty) and their comparison on every point of conv U. It proves
+existence of a single point of conv S whose Euclidean projection on the
+actual positive hull of U has norm at most eta. The numeric coefficient
+is unchanged. The estimate is valid for every eta>=0, including the
+manuscript's positive eta, hence also its uses before panel:budget.
+
+scale_to_convex_hull normalizes a genuine conical combination by its
+total weight (strictly positive for a nonzero vector). For v=0 choose
+any candidate. The finite candidate hull and the intersection of the
+cone with the closed unit ball are compact and convex. We prove the
+paper's stated fact that a finitely generated positive hull is closed:
+its nonnegative half-space representation is constructed recursively by
+eliminating one ray coefficient, combining every lower bound for that
+coefficient with every upper bound. There is no assumption that the
+nonnegative-scalar image of an arbitrary closed set is closed.
+choose_common_chord then applies mathlib's Sion saddle point theorem
+to the actual bilinear scalar product. cone_projection_maximum proves
+the is-attained supporting maximum equals the norm of the Euclidean
+metric projection, via the projection variational inequality tested
+at 0 and 2p. A zero projection has maximizer 0, not an undefined
+normalized vector. The closedness proof expands one sentence of the
+paper; it does not change the minimax step.
+
+Panel.panel_budget_finite has exactly a Fin m list in EuclideanSpace
+over Fin d. earlierChords at i is the image of all j<i, so duplicates
+cannot change the positive hull and the current ray is never included
+in its own test. The hypothesis is norm(Pi_C u)<=1/(4 sqrt d). The
+result is the integer inequality m<=4d, not an unspecified O(d).
+The choice of a basis in the intermediate argument is discharged with
+the standard coordinate basis. pairDistance is the sum of the two
+squared infimum distances from e and -e; conePotential sums them.
+For the sign s with a=inner(s,u)>=0, the proof tests the *next* cone
+at p+a*u, where p is the current metric projection of s. The opposite
+sign distance is nonincreasing. The verified increase in score for a
+pair is at least a²-2*b*a, b=1/(4 sqrt d). Parseval and Cauchy-Schwarz
+give sum a²=1 and sum a<=sqrt d. Thus each ray decreases the potential
+by at least 1/2, from 2d initially to a nonnegative terminal value.
+No angular-packing/concentration argument replaces this proof.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+cone:projection
+  Lean: LastIterate.Panel.cone_projection_maximum
+  Greatest value of the inner product on C intersect the unit ball equals the actual norm of the metric projection, including projection zero and its maximizing witness. Over the actual cone intersected with the closed unit ball the inner product has greatest value equal to the norm of the orthogonal projection; when that projection vanishes the zero candidate attains it.
+
+cone:closed
+  Lean: LastIterate.Panel.positive_hull_closed
+  Constructs finite half-space constraints by eliminating one nonnegative ray coefficient and proves closedness for the actual generated cone. The positive hull of a finite family in finite dimension is closed, including linearly dependent generators; this is not inferred from a general claim that linear images of closed cones are closed.
+
+cone:rescale
+  Lean: LastIterate.Panel.scale_to_convex_hull
+  Normalizes a nonzero conic combination by its positive total mass and obtains an actual point of conv U. A nonzero point of the positive hull has nonnegative coefficients with positive sum, so a positive rescaling is a member of the convex hull. The zero case is never divided by that sum.
+
+cone:ray-charge
+  Lean: LastIterate.Panel.signed_point_gain; LastIterate.Panel.pairDistance_gain
+  Tests the enlarged cone at p+a*u and uses monotonicity of the opposite distance. Both signs are part of the actual potential. For C contained in D and a newly admitted unit ray u, a signed basis test s with nonnegative inner product a gains at least a^2-2ba in squared distance. The paired opposite-sign term cannot lose distance gain.
+
+panel:minimax
+  Lean: LastIterate.Panel.panel_minimax
+  Every nonnegative tolerance is allowed; in particular the positive eta of the paper. One chord in conv S gives the bound for the actual projection onto the positive hull of U. Empty U is included. Instantiate E by Euclidean d-space and the tolerance by the paper's positive eta (the proof includes zero). The two sets, convex hull, test quantifiers and projected norm are literal. If read as a fresh unrestricted real rather than the standing positive eta the standalone implication is false for negative eta; the counterexample is formally checked.
+
+panel:budget
+  Lean: LastIterate.Panel.panel_budget_finite
+  Actual Fin m list in Euclidean space on d coordinates. At each i the tested cone is the positive hull of only the strict predecessors. The exact numerical hypothesis and m<=4d are preserved, without an extra basis parameter. The interface takes m unit vectors in the original d-dimensional Euclidean space, with no chosen basis as an input. Uses only the strict predecessors for each test with 1/(4 sqrt d), and proves m<=4d by exactly the signed-coordinate potential.

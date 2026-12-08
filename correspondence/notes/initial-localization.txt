@@ -1,0 +1,58 @@
+Initial localization
+====================
+
+Localization.localize_run works for any closed convex subset of the
+original domain containing the prescribed start; it is not necessary
+to assume the original trajectory remains in this subset. Both runs
+live on exactly the original space, with the same seed, sample variables,
+sample independence, and law. In particular, drawing an independent copy
+of the original trajectory is not a substitute for this coupling.
+
+The auxiliary update checks membership of all original iterates through
+the CURRENT date, an event proved measurable in the uncompleted history
+at that date. If no previous exit occurred, use the projection of the
+proposed next iterate. This map fixes feasible proposals exactly; thus
+it only changes the first proposed exit. It is constructed as the actual
+proximal map of the zero objective. Its continuity, feasibility and
+distance inequalities follow from exact proximal optimality. The
+squared-distance inequality relative to every comparator verifies the
+one-step property at the exit without making any assumption about the
+original update rule beyond its one-step guarantee.
+
+After an exit the construction uses the constrained sample-loss
+proximal minimizer at the current auxiliary point and the same fresh
+observation. Its measurable map on feasible point × sample is constructed
+from the paper's assumptions: restriction of the joint sample loss,
+convexity on the restricted domain and the pointwise Lipschitz bound.
+Exact optimality and the model lemma imply all one-step comparisons.
+The resulting FiniteSampleRun reuses the original sampling hypotheses.
+The definition at date zero projects W(0), because the formal experiment
+permits W(0) to equal its prescribed point only almost surely. This is
+identical almost surely to the paper's deterministic initialization and
+does not complete the initial sigma-field.
+
+Localization.local_ball specializes to H intersect the closed ball of
+radius r = 2 D + a eta G sqrt(n), for a ≥ 2 and positive G, eta and n.
+It proves compactness, convexity, diameter at most 2r, inclusion of the
+chosen population minimizer, identical true optimal risk, and the full
+localized population and trajectory contracts. On no exit the outputs
+agree pointwise. The original excursion theorem gives probability at
+most exp(-(9/512) a²) for the exit. Equality on a ball boundary counts
+as feasible; the strict exit event is contained in the weak excursion
+event, not identified with it. This construction is not itself either
+bounded-domain estimate or the full main theorem.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+local:coupling
+  Lean: LastIterate.Localization.localize_run
+  Same actual observations, same seed, same history, projection exactly at first exit, exact sample-prox thereafter. Pointwise agreement everywhere on each no-exit prefix. Use the same sample and histories. Projection is used only for the first attempted exit, with exact sample proximal updates thereafter. On all no-exit prefixes the original and localized paths agree.
+
+local:ball
+  Lean: LastIterate.Localization.local_ball
+  Full coupled experiment on the ball, original optimum and explicit exp(-(9/512)a squared) exit bound. No bounded-domain PAC or expectation conclusion is assumed by this lemma. The closed feasible ball of radius 2D+aηG√n contains the true nearest minimizer, so both infima coincide; the probability of leaving the ball is at most exp(−9a²/512).
+
+local:sharp-transfer
+  Lean: LastIterate.last_iterate_expected_of_bounded; LastIterate.last_iterate_expected_of_normalized
+  Explicit transfers from the bounded-domain result to the unrestricted initial-distance rate, using the actual coupling, exit charge and dimension-dependent radius. The normalized specialization first applies the exact unit change. This node is an implication, not an assumption of the final result. Use the bounded-domain estimate and the L² exit cost with a dimension-dependent radius; the unbounded-domain theorem supplies the bounded estimate itself.

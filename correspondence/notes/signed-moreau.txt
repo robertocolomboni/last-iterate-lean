@@ -1,0 +1,37 @@
+Signed moreau
+=============
+
+moreau uses F(prox_a(x)) + r_a(x)^2/(2a) and the canonical constrained
+minimizer. moreau_test follows from actual minimality. moreau_halving tests
+each of the two envelopes at the other point, yielding both signs and the
+exact upper coefficient r_b(x)^2/(2b); this works even for ambient x off H.
+
+conditional_signed_drift takes a FiniteSampleRun with G=1 and a positive
+constant step eta. The objective is the population integral of the same
+sample loss. For old state x=W_i, set a=eta*v, b=eta*(v−1), v>1. At the
+sampled step the comparator is exactly p=prox_a(x). The old supporting
+vector gives F(x)−F(p) >= r_a(x)^2/a; test the new envelope at p and
+insert the simultaneous one-step inequality. In the resulting expression
+the centered error is (population difference − observed difference)/(v−1).
+Its conditional expectation vanishes by actual independence and the fresh
+sample's law, for both predictable query points. Integrability is proved
+using r_a(x)<=a, Lipschitz population risk, fixed initial state and the
+finite from-start motion bound. In particular unbounded H is allowed.
+
+The resulting displayed inequality is
+ E_i[M_b(W_(i+1))]−M_a(W_i) <= eta*(1−r_a(W_i)^2/(eta^2*v))/(2*(v−1)).
+Divide by eta and take i=s+k−v to recover (spectral:drift), including its
+negative sign. The finite number of possible dates can be tested separately.
+This is a one-step result, not spectral:cut: no multistep tower sum, switched
+horizon, future extension or absorbing of an entry residual is asserted here.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:halving
+  Lean: LastIterate.Refinement.moreau_halving
+  Exact two-sided halving inequality with the canonical old residual and unconstrained ambient query point. Any positive scale, actual constrained minimizers, and arbitrary ambient query. Specialize to the paper's terminal state and take the old scale b.
+
+spectral:drift
+  Lean: LastIterate.Refinement.conditional_signed_drift
+  Full one-step conditional inequality in the actual finite sample run; dividing by eta gives the unit-coordinate display. Does not assert the telescoped or stopped interval bound. Put the old date i=s+k-v, take integer v at least two, and divide the original-unit formula by eta. This gives exactly the conditional drift and the signed squared residual of the manuscript, without a diameter bound.

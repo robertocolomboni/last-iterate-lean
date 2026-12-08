@@ -1,0 +1,100 @@
+Algorithmic specializations and probability inputs
+==================================================
+
+For the truncated model c is a real lower bound on the actual sample loss, measurable as a function of the sample for the stochastic update. On an unbounded domain an arbitrary convex Lipschitz sample need not have a finite infimum; using its infimum as c requires lower boundedness. The generic one-step theorem does not impose this extra condition on all sample losses. For the infimum choice, sample_infimum_measurable takes a fixed countable dense subset of the feasible domain. Continuity in the hypothesis identifies the infimum over that set with the true infimum, so its dependence on the observation is measurable.
+
+Test the convex model at every feasible comparator. The current
+bounded supporting slope supplies the lower cone; the same-sample loss
+is the upper comparator. For the capped affine model, minimize the
+quadratic on the displacement line, truncate the coefficient at eta, and
+handle zero slope without division. A finite bundle may contain arbitrary
+additional convex minorants. Its fold starts with the current affine
+minorant, so empty auxiliary lists and the on-domain support condition
+are both covered. The manuscript makes measurability of the resulting
+rule an explicit condition. No law-dependent kernel is inferred.
+
+The partial model tests the convex regularizer exactly and the
+sample-dependent convex part only through its actual supporting plane. Completing
+the square yields the regularizer prox; Lipschitz constants add. The
+hinge is itself the upper envelope of an affine function and zero, which
+gives constrained PA-I via its constrained proximal problem. The explicit unconstrained formula applies whenever its result is feasible. Check the different hypotheses of
+the statistical lower statements: DG<=2 for the one-dimensional
+constrained interval or d>=2 for arbitrary positive DG. This does not
+claim a lower bound for every data law or every starting position.
+
+Signs/Arrangements counts zero signs too by taking spans. The cap on
+faceCapacity is (e^2 n/q)^q for 1<=q<=n, adequate for the coarser printed
+exponent; merely counting full-dimensional cells would not suffice.
+Panel/Selection proves closed-hit selection by countable approximation
+and obtains measurability of hits by compact projection; its applications
+occur on the coded function space and simplex, not via a hidden regularity
+hypothesis on the sample type. Panel/ConeGeometry invokes the bilinear
+compact-set instance of Sion once the true candidate and test-direction
+sets are compact, giving a common chord. Panel/NormalCone applies the
+finite continuous convex extension and the indicator of the feasible
+set for the support decomposition. ProxExistence adds the two relative
+support inequalities to get firm nonexpansiveness on all ambient inputs,
+hence nonexpansiveness of both prox and I-prox.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+app:sandwich
+  Lean: LastIterate.ClassicalSteps.sandwich; LastIterate.ClassicalSteps.projected_model; LastIterate.ClassicalSteps.exact_model
+  Cauchy-Schwarz on the bounded relative supporting plane implies the actual lower side; the upper side is unchanged. Completing the square identifies genuine Euclidean projection over H and the exact loss model requires only on-domain Lipschitzness. Norm at most G for the current support and the two pointwise comparisons on H imply the required lower Lipschitz cone and upper sample model. The application stipulates a measurable model and actual minimizing next iterate.
+
+app:truncated
+  Lean: LastIterate.Applications.trunc_sandwich; LastIterate.Applications.truncated_minimum; LastIterate.Applications.truncated_feasible; LastIterate.Applications.truncated_zero; LastIterate.PopulationLossOn.sample_infimum_measurable
+  Max of the exact supporting affine function and sample lower bound, true scalar cap formula including the feasible-constraint and zero-slope cases. For feasible uncapped minimizers use min(eta,(loss-c)/norm(g)^2); g=0 leaves the point fixed. An infeasible unconstrained formula is not claimed to solve the constrained problem.
+
+app:bundle
+  Lean: LastIterate.Applications.bundle_model; LastIterate.Applications.bundle_range
+  Arbitrary finite collection retaining the current support, all evaluated on one sample. Proves the maximum, convexity and original model constraints; no separate sample or fixed number of planes. The distinguished current plane is included via the fold base even for an empty auxiliary list; any number of convex minorants of the same observation are allowed. The text expressly assumes measurability of the chosen rule at the application step.
+
+app:partial
+  Lean: LastIterate.Applications.partial_step; LastIterate.Applications.partial_lipschitz; LastIterate.Applications.partial_risk
+  Original risk is integral f plus r, with summed sample Lipschitz budget. Actual minimization over H of r plus the shifted squared distance is equivalent by completing the square to the partial model update. Linearization applies only to f, not r. Completing the square centers the proximal problem for r at x-eta g; on-H slope costs add, and integration leaves the deterministic regularizer unchanged.
+
+app:hinge
+  Lean: LastIterate.Applications.hinge_prox; LastIterate.Applications.hinge_support; LastIterate.Applications.hingeSlope_measurable; LastIterate.Applications.hinge_population_rates; LastIterate.Applications.hinge_matching_lower
+  The strict margin test, actual bounded relative support and feasible capped PA-I update, including zero feature. Actual population hinge rates; lower bounds only when DG<=2 or d>=2. The PA-I formula is conditioned on feasibility of the unconstrained candidate; zero feature requires no division. True hinge-risk upper bounds hold for every prescribed positive dimension. The minimax lower has extra conditions DG at most two or dimension at least two.
+
+ext:sharp-clt
+  Lean: LastIterate.Signs.iid_sum_abs_gt_one_tendsto
+  Project specialization of mathlib's proved scalar iid CLT: subtracted inverse square root, continuous mapping and portmanteau turn positive variance into escape from [-1,1]. The invoked scalar iid CLT has an L2 mean-zero increment of strictly positive variance. Applying escape on shrinking normalized intervals gives probability tending to one for the absolute unscaled sum exceeding one.
+
+ext:selection
+  Lean: LastIterate.Panel.measurable_max_of_closed_hits; LastIterate.Panel.closed_hits_of_compact_graph; LastIterate.Panel.selector_of_closed_hits
+  The compact-fiber selector supplies the selection step for both uses: measurable maximizing support at anchors and separately a proved closed argmin graph for changing simplex objectives at the forecast. A closed-hits measurable nonempty compact maximizing fibre has a measurable selector; projection of a closed compact-fibre graph supplies the hit condition on the pushed-forward parameter space. No standard-Borel structure on the raw observation is added.
+
+ext:minimax
+  Lean: LastIterate.Panel.choose_common_chord
+  The bilinear specialization of Sion for nonempty compact convex sets. A different candidate in each direction gives a single candidate in every direction. The geometric adapter from finite positive hulls is separate. Sion is used only for a continuous bilinear pairing on the two actual nonempty compact convex sets, changing ∀v∃w to ∃w∀v at the same threshold. It is not an assertion of compactness for an unbounded cone.
+
+ext:azuma
+  Lean: LastIterate.condExp_azuma_first_exit; LastIterate.condExp_azuma_terminal
+  Conditional concentration and first-exit inequalities derived in this project. Coverage of applications in later branches is registered at the consumers, not asserted here. The stopped predictable mask and conditional terminal or first-exit comparisons are distinct. The stated first-exit uses the actual conditional drift, centered predictable increments and bounded range, not a deterministic-time result at a random index.
+
+ext:hoeffding
+  Lean: LastIterate.FiniteSampleRun.stopped_noise_mgf; LastIterate.PopulationLossOn.sample_noise_mgf
+  Loss-difference Hoeffding, both conditional stopped form for average PAC and the fresh-sample form iterated by Fubini for scalar PAC. The old-iterate one-sample variance proxy is the squared Lipschitz distance. Conditionalizing first at the old point under an independent observation retains the sharp range width; the subsequent predictable mask introduces no factor four.
+
+ext:row-hoeffding
+  Lean: LastIterate.Signs.signed_exchange_tail; LastIterate.Signs.independent_pass_lower_tail
+  The actual Hoeffding bounds for independent exchange signs and independent ghost passes. No zero-mean loss-oracle specialization. Two distinct independent-product inequalities are proved: the fair Rademacher weighted discrepancy and the lower tail of a count of possibly nonidentical pass indicators. Neither uses conditioning on row acceptance.
+
+ext:cover
+  Lean: LastIterate.Signs.facePatterns_card_le; LastIterate.Signs.faceCapacity_le_ratio_pow
+  Proves the deletion and restriction count including lower-dimensional ties. This is the needed bound on all faces, not a claim that the complete literature theorem was restated verbatim. The face count includes zero signs by counting the restrictions on lower-dimensional spans. The explicit e-squared times n/q bound on capacity suffices for the manuscript's coarser exponent when q is positive and n is at least q.
+
+ext:sumrule
+  Lean: LastIterate.Panel.support_normal_decomposition
+  Proves the nontrivial indicator-sum decomposition for a continuous finite convex ambient function, any convex H and any relative support. Does not claim a formalization of the full general sum rule for two extended-valued functions. At a feasible point of a convex H, a relative support of an everywhere finite continuous convex extension splits into an ambient support plus a true normal. This is the direction of the indicator sum rule required by the panel argument.
+
+ext:resolvent
+  Lean: LastIterate.ProxObjective.prox_firm; LastIterate.ProxObjective.prox_and_residual_lipschitz
+  Firm resolvent inequality and nonexpansiveness of both the constrained map and its residual at all ambient inputs. Derived from the two optimality inequalities on H. The inequality uses two arbitrary ambient inputs and the actual constrained proximal map; the contraction for the residual I-prox and its scalar displacement follows with unit Lipschitz constant.
+
+ext:mcdiarmid
+  Lean: LastIterate.Panel.Exposure.vector_sum_tail
+  Direct proof of the product-measure specialization in the paper: test against 16 sqrt(ju), positive j, u at least 2, norm bounds 2 and true zero Bochner expectation; bad-event probability at most exp(-u). For the independent j-fold law with centered components of norm at most two, the norm-of-sum changes by at most four after one replacement. The proved 16 sqrt(j u) threshold has failure at most exp(-u) for u at least two.

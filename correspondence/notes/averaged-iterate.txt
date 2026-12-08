@@ -1,0 +1,82 @@
+Averaged iterate
+================
+
+Statement: FiniteSampleRun has a finite mutually independent family of n
+observations of law mu, an initial sigma-field independent of the whole
+sample, deterministic starting point up to a null set, measurability at each
+prefix, and one event on which the step inequality holds against EVERY
+feasible comparator. Taking real Euclidean E satisfies all the ambient
+instances. H may be unbounded or contained in a proper affine subspace. Z
+only needs a measurable space. No loss-oracle or diameter assumption.
+
+1. Choose an actual nearest minimizer using continuity of the population
+   risk and the closed minimizer set. This converts the infimum-distance
+   assumption into a bound D on a fixed comparator. The risk, excess and
+   minimizer set refer to the population integral and its actual infimum.
+2. Substitute the previous iterate in the simultaneous inequality. Motion
+   bounds the observed differences even though losses need not be bounded.
+   Telescope against the chosen comparator; drop the terminal square and
+   divide by 2n eta to get D²/(2n eta) + eta G²/2.
+3. The finite iid assumption plus independence of the seed gives independence
+   of the fresh observation from the history. Joint measurability and
+   integrability identify the conditional expected loss difference with the
+   excess risk. The proof uses product laws, a rectangle test and Fubini,
+   not existence of regular conditional laws for general sample spaces.
+4. Finite Jensen is applied to the average of W_0,...,W_(n-1), not
+   W_1,...,W_n. Integrate, use the tower property and apply step 2. Tuning
+   eta=D/(G sqrt n) gives DG/sqrt n with coefficient one.
+5. For PAC: center the observed loss difference, derive the squared-distance
+   recursion and the bound proportional to the CURRENT radius. Stop at its
+   first crossing. Azuma gives C=1, c=9/512 in the separate excursion
+   inequality. Then stop the loss differences before radius
+   D+8 eta G sqrt(n log(e/delta)). The conditional interval has length
+   2 G R; the mgf exponent is lambda² (GR)²/2, not four times this.
+   Apply ordinary Hoeffding to the actual fresh-sample law at a fixed past,
+   then use the checked fresh-sample conditional expectation formula. Iterate
+   the exponential bound and optimize Markov's inequality; this produces
+   the exact GR sqrt(2n log(2/delta)) quantile for the stopped sum.
+6. On no exit, the stopped and original sums coincide. Use a union bound,
+   log(2/delta) <= log(e/delta) and the elementary Young inequality for
+   the mixed term. Lean's uniform C=18 instantiates the paper's unspecified
+   constant. Using the event reaching or exceeding R for failure rather
+   than strictly exceeding R is stronger and avoids any boundary-atom
+   assumption. The public theorem average_guarantees contains both clauses.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+trajectory:cap
+  Lean: LastIterate.HasSteps.population_excess_cap
+  Actual population excess bound from the infimum distance and the single-step inequality, with both t and the additive constant unchanged. At time zero the actual population risk is at most DG above its minimum. Triangle and the per-step movement bound give DG+tηG² through the last iterate.
+
+avg:observed
+  Lean: LastIterate.HasSteps.telescope; LastIterate.HasSteps.average_observed
+  Observed-loss pathwise sum and average only; neither expectation nor probability. Telescoping exactly n comparisons from index 0 through n−1 leaves the nonpositive terminal square; division by 2nη gives both coefficients 1/2.
+
+avg:jensen
+  Lean: LastIterate.iterateAverage_jensen; LastIterate.PopulationLossOn.excessRisk_iterateAverage_le
+  Finite barycenter of feasible pre-update iterates. Finite Jensen on the feasible domain applies to W₀ through Wₙ₋₁; subtracting the same population optimum on both sides gives the assertion about excess.
+
+avg:mean
+  Lean: LastIterate.PopulationLossOn.expected_average_le
+  Full exact expectation clause of avg from iid sample, independent seed, joint history adaptation and pathwise steps. Does not prove the PAC clause or the entire proposition. Integrate Jensen, replace the old risk gaps by expectations of their observed differences, and telescope. The hypothesis is the adapted simultaneous one-step inequality, not an exact update.
+
+avg:pac
+  Lean: LastIterate.PopulationLossOn.average_pac; LastIterate.FiniteSampleRun.average_quantile
+  Exact stopped-sum quantile with half-range GR, trajectory localization, union bound and Young inequality; numerical uniform C=18, valid even at delta=1. The explicit universal constant 18 implies the source's unspecified C for every δ in (0,1); the integral replacement, stopped MGF, and use of the exit event are at the actual observations.
+
+avg:tuned-mean
+  Lean: LastIterate.PopulationLossOn.expected_average_tuned
+  Expectation only, at positive canonical parameters; confidence tuning is not claimed. At the prescribed positive D/(G√n) the two summands of the mean bound are exactly half the claimed DG/√n.
+
+avg:tuned-pac
+  Lean: LastIterate.PopulationLossOn.average_pac_tuned
+  Same prescribed-confidence stepsize and both confidence regimes; constant 36. This does not assert confidence-independent tuning or a minimax lower bound. Prescribe D/(G√(n log(e/δ))) before the run. The actual-path cap handles log(e/δ)≥n; combining it with the exponential tail gives 36DG times the displayed minimum.
+
+avg
+  Lean: LastIterate.PopulationLossOn.average_guarantees
+  Single theorem for both clauses on one arbitrary adapted run; no bounded-domain or gradient-oracle hypothesis. The average is of W_0 through W_(n-1). Apply to the actual finite independent sample with independent learner seed, original closed convex domain, attained risk minimum and initial infimum-distance bound. The old-iterate average, expectation constants 1/2 and the confidence quantifiers agree; C=18 instantiates only an unspecified universal constant. The source's finite Euclidean spaces have the required properness and second countability.
+
+avg:single-step
+  Lean: LastIterate.PopulationLossOn.average_confidence_independent
+  One run for all delta at fixed eta=D/(G sqrt n) on the actual ball intersection. Proves equality of original and restricted optima; unit mean constant and PAC constant 4 including the cap. Uses concentration on the whole sample space, with no exit event. The restricted procedure and eta are fixed before confidence is quantified; the expected and confidence guarantees concern the original risk infimum. The cap has constant 4 uniformly over confidence. It is the prescribed restricted-domain procedure, not a claim for the original unbounded trajectory.

@@ -1,0 +1,95 @@
+Refinement energy
+=================
+
+Interval representation. The general result permits more than one open selection on one date: only an earlier singleton can share the date with the next selection. Such a singleton adds zero endpoint energy, but its lag stays in the global pair estimate. The positive-interval reduction does not assume rejected grids are absent; see proof-route-details.txt. At distinct-date controller records, energy_stopped is the exact specialization.
+
+EnergyPath telescopes the true physical endpoint gap in each interval into
+one entry and adjacent increments. For each entry, k/(8R²) is a lower
+parameter than the top grid lag divided by 8. Nonexpansiveness, true residual
+cap, old proximity-point tests, and dyadic halving give a local second moment
+at most 64 log²(2R) max(1,L), so one top per interval costs at most
+8 sqrt(max(1,L)) log(2R). Adjacent increments satisfy that same squared
+bound. Conditional Markov and event Cauchy applied to the actual donor v_M
+and receiver y_N give total threshold-failure cost per pair at most
+8 sqrt(max(1,L)) sqrt(16L+8(80+16L)) log(2R)/R², conditional on the
+reveal. For Cauchy, multiply the candidate inequality by 2uv and condition
+the nonnegative square for u-vD on the event. No independence is used.
+The derived receiver/top records are measurable at actual openings; their
+first-reveal tower sums have different caps. The good pair uses both actual
+support rows with coefficient 2R; donors and receivers are separately
+injective, so upper and lower original row errors are counted only once.
+
+PreEnergy assembles those bounds, stopped_response, run_truncated_matrix,
+and all necessary integrability proofs from the finite run. Its preBound
+equals the sum of (i) the stated entry cap times the number of intervals,
+(ii) the discarded-increment cap times the number of lags, (iii) the true
+row charge bounded by (162+800(81+13K)) times the number of lags, and
+(iv) 2R times the actual stopped matrix bound. For the latter see
+refinement-realized-matrix.txt, including the original signed cancellation
+and determinant path. The generic unconditioned selected_charge alternative
+is not substituted for the actual stopped proof; they share adjacent_row.
+
+With a=max(1,A), take B=floor(a d), R=max(2,ceil(d^(1/8))) and
+cap=floor(a d (1+a d/(2 log R))). The actual cardinals lie below these
+floors. The latter is at most a²(d+d²/log R). The explicit calibration
+including d=1 gives the claimed bound, with
+C=5000 a² [8 sqrt(max(1,L)) a + discardFactor(L)+162+800(81+13K)
+              +2 sqrt(2(162+1000(81+13K)))].
+This depends only on C1 after the specialization above, and the same C works
+for the conditional and unconditional bounds. The proof neither prescribes
+a bounded domain nor assumes integrability of an oracle-supplied charge.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:opening-fourths
+  Lean: LastIterate.Refinement.opening_fourths; LastIterate.Refinement.run_row_measurable
+  The true fourth moments are conditioned locally at the actual reveal date; no required radius estimate outside its opening cell. The conditional estimate holds on any designated cell with the stated radius bound, in particular on a predictable interval-opening cell.
+
+refine:conditional-markov
+  Lean: LastIterate.Refinement.conditional_badPair
+  Conditional probability means the conditional expectation of the actual event indicator, under the original law. Apply conditional monotonicity to R to the fourth times the original threshold-event indicator.
+
+refine:conditional-event-cauchy
+  Lean: LastIterate.Refinement.conditional_event_cauchy
+  The conditional Cauchy bound uses the square inequality on the threshold event and known positive local bounds; no independence from the gap. Use the weighted square proof of conditional Cauchy with known local moment bounds, allowing the data-dependent threshold event.
+
+refine:opened-discard
+  Lean: LastIterate.Refinement.run_discard_local
+  The scaled learner, original terminal Moreau increment and v_{NR²},y_N are used. The only stochastic premise is the fourth normalized radius on the actual opening cell. The threshold, consecutive physical donor and receiver, and difference of the two proper Moreau envelopes are precisely the ones at 3580–3582.
+
+refine:charge-records
+  Lean: LastIterate.Refinement.IntervalRecords.sum_derived; LastIterate.Refinement.IntervalRecords.child_live; LastIterate.Refinement.IntervalRecords.top_count
+  Every payload lies inside its source interval. Actual ordered disjointness proves the disjoint sum; later acceptance is never used. The proved reusable measurable record constructor specializes to singleton upper lags and adjacent receivers, preserving records of rejected intervals.
+
+refine:all-discards
+  Lean: LastIterate.Refinement.stopped_discard; LastIterate.Refinement.IntervalRecords.stopped_payload
+  Local true threshold charges yield the initial-history bound with the deterministic lag cap, not a conditional fixed-count fiction. Take the initial stopping sigma-field and sum the actual conditional discard estimates, with no conditioning on their eventual count.
+
+refine:stopped-entries
+  Lean: LastIterate.Refinement.stopped_entry; LastIterate.Refinement.entry_dominates
+  The entry majorant at k/(8R²) covers the actual first physical parameter and its stopped sum costs at most 8 sqrt(max(1,L)) log(2R) times the interval cap. The bound for the dominating endpoint k/(8R²) covers any actual first grid point, and there is only one such charge per selected interval.
+
+refine:endpoint-telescope
+  Lean: LastIterate.Refinement.IntervalRecords.energy_telescope
+  Exact original l,k endpoints, one initial gap per interval and all actual neighbors, allowing no starts and singleton grids. Nothing is charged between the last lag of one interval and the first lag of another; all endpoint energies have their original physical parameters.
+
+refine:actual-good-row
+  Lean: LastIterate.Refinement.run_adjacent_rows; LastIterate.Refinement.energy_path_bound
+  An actual learner event simultaneous in all eligible lags feeds the physical neighboring supports and separately charged bad event; the path bound aggregates the row errors once. The good case uses both actual objective supports and replaces the original vectors only where the threshold succeeds. The complement is paid using its true loss.
+
+refine:energy-integrability
+  Lean: LastIterate.Refinement.IntervalRecords.energy_integrable; LastIterate.Refinement.IntervalRecords.matrix_integrable
+  Finite opening-cell sum and bounded truncated vectors; reveal-time measurability of the final order is not required. The optional finite endpoint and matrix sums used in conditional monotonicity and integration are genuinely integrable.
+
+refine:radius-integrability
+  Lean: LastIterate.Refinement.radius_fourth_integrable; LastIterate.Refinement.scaled_population_lip
+  No bounded-domain or global radius moment assumption: simultaneous finite learner motion and the canonical one-Lipschitz residual imply finite integrability. The finite normalized path and true residual make all moments used by conditional expectations well-defined, even away from an opening cell.
+
+refine:energy-tuning
+  Lean: LastIterate.Refinement.preBound_profile; LastIterate.Refinement.countCap_size
+  For positive dimensions including one, floor the allowable lag count and absorb exact entry, discard, row and matrix constants into one coefficient. With the paper's integer R and the floor of the real cap, the pre-bound is dominated by a constant multiple of the calibrated grid profile.
+
+refine:grid
+  Lean: LastIterate.Refinement.pre_energy; LastIterate.Refinement.pre_energy_with_pairs
+  The original exact pre-tuning estimate and its internal cost aggregation supplied with a proved pair bound. The general multiple-selection proof uses the latter with the full union bound, not an oracle. For any integer R at least two, arbitrary nonempty-interval and started-lag caps enter separately and the bound is conditional at any history before selection.

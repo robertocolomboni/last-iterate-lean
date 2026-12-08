@@ -1,0 +1,57 @@
+Bounded regression
+==================
+
+Regression.Obs is the pair of two closed interval subtypes [-1,1]. For each
+of the two methods step is a concrete measurable function of the old value
+and the observed pair. The explicit formula clips the gradient step;
+deriv_loss identifies that slope as the actual derivative. The implicit
+formula clips the unconstrained minimizer with denominator 1+eta*x^2.
+model_step proves constrained minimality by completing the two quadratics,
+including boundary minimizers, and the true sample-loss model bounds.
+range, convexity and Lipschitz constant 2 are proved for the original loss.
+
+expected is the integral of population excess on the actual n-fold product
+of observations, starting at 1. worst uses all probability laws on the
+square, not an upper bound on a chosen class of laws. The tuned infimum
+is outside the supremum and ranges over positive steps. Both numerical
+comparison constants are independent of m,n,eta and the law.
+
+Upper bound: use the global cap 2 and the dimension-one expected bound
+with B=G=2. FiniteRun.fit constructs the finite experiment (with trivial
+independent initial information). Coordinates.run transports it isometrically,
+preserving adaptation and all comparator quantifiers. As in the manuscript
+upper_raw uses main:expected with initial distance D=2, proves minimizer
+attainment by compactness of the isometric domain and continuity of its
+actual risk, and bounds distance to that set by diameter 2. The resulting
+d^2/log(e*d) is exactly 1 for d=1.
+
+Lower bounds: at squared feature min(1,1/(2n eta)) and zero label the
+actual Dirac experiment reduces to the deterministic orbit. Projections
+are inactive; the geometric factor for either update dominates 1-eta*x^2.
+Bernoulli's inequality gives the terminal iterate at least 1/2. At feature
+one and an independent fair sign, the gap is w^2/2. Revealing the last
+sample gives exactly the conditional quadratic recurrence printed in the
+paper. second_formula proves its closed form. For eta>1 the explicit step
+saturates to the sign; writing its effective mixing factor as 1 represents
+that separate case exactly. The two laws provide separate lower bounds
+on the same supremum. tuned_rate proves both sides of the step
+optimization, with eta=1/sqrt(n) attaining the claimed upper order.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sq:small
+  Lean: LastIterate.Regression.slow_witness; LastIterate.Regression.slow_iterate
+  The genuine iid deterministic observation with squared feature min(1,1/(2n eta)) and label zero gives a last-iterate lower bound for each method, not only its abstract recurrence. At a²=min(1,1/(2n eta)) and label zero both prescribed recurrences remain feasible. The true Dirac loss and Bernoulli inequality give the coefficient 1/16 against min(1,1/(n eta)).
+
+sq:noise
+  Lean: LastIterate.Regression.noise_witness; LastIterate.Regression.second_formula; LastIterate.Regression.noise_step
+  The exact symmetric two-point law on the sample square generates the stated variance recursion, including projected saturation for explicit steps larger than one. Under the fair-sign law the exact second-moment recursion uses alpha=eta or eta/(1+eta). For explicit eta>1 the true projection equals the last sign, giving excess one half rather than extrapolating the small-step recursion.
+
+sq:rescaled
+  Lean: LastIterate.Regression.implicit_as_explicit; LastIterate.Regression.rescaled_deriv; LastIterate.Regression.rescaled_regular; LastIterate.Regression.rescaled_excess
+  Actual derivative, constrained update identity and uniform 2 eta comparison for population excess under every law on the square. Independent alternative observation, not a step in the displayed proof of squared-last. On the original interval, the implicit update is clipping of the explicit derivative for the eta-dependent surrogate. Uniform sample smoothness is not an assumption: its computed convex derivative and on-domain loss bound give the additive evaluation bias 2 eta.
+
+prop:squared-last
+  Lean: LastIterate.Regression.squared_last
+  Both projected SGD with the actual sample derivative and exact proximal point, true supremum over all laws on the square and infimum over every positive constant step. Fixed and tuned assertions share simultaneous numerical comparison constants. All admissible laws and all strictly positive steps enter the same sup and inf, with no swap of quantifiers. The actual algorithms and their two witness laws are realized. A single pair of constants works for both comparisons and both choices of method.

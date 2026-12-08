@@ -1,0 +1,55 @@
+Sharp hinge
+===========
+
+HingeExperiment.sharp_hinge_interval / sharp_hinge_plane are lower
+bounds on inf_A sup_I over the HINGE-ONLY class of closed convex
+constrained learning tasks, not the larger class of arbitrary convex
+losses. For n>=1, 0<delta<=1/8, let L=min(1,sqrt(log(e/delta)/n)).
+In d>=1 with D,G>0 and DG<=2, the bounds are DG/(64*sqrt n) for
+expectation and DG*L/16 for the upper quantile. In d>=2 for ALL D,G>0
+they are D*(G/sqrt 2)/(32*sqrt n) and D*(G/sqrt 2)*L/8 respectively.
+No conclusion for DG>2 in d=1 is inferred from the planar construction.
+
+The domain for observed samples is exactly the closed radius-G Euclidean
+feature ball times the two labels. Boolean labels encode +1 and -1.
+The actual loss, on the entire public data space, is
+max(1-sign(label)*inner(w,feature),0); not an affine loss with signs
+merely relabeled. hinge_measurable, hinge_convex, hinge_lipschitz and
+hinge_population verify joint measurability, convexity, G-Lipschitzness
+and an integrable anchor under ANY hidden probability measure. A Task
+includes the prescribed deterministic start, actual attainment and distance
+to the true minimizer set. Task.fullInstance embeds it into the original
+manuscript class. The randomized full-sample HingeLearner takes only H and
+the start at fixed d,n,D,G. It sees the feature/label sequence and may use
+an arbitrary independent seed. There is no step rule or online restriction.
+
+Interval witness: choose a unit e, center 0, hypotheses x*e for
+|x|<=D/2, features G*e and the random sign as the label. interval_hinge
+proves absence of clipping on every feasible x for DG<=2, including
+equality. Opposite population minimizers are the endpoints at D/2.
+Planar witness: two_directions chooses distinct orthonormal e,f; center
+D*f and predictors D*f+x*e for |x|<=D, label always +1. Actual feature is
+(G/sqrt 2)*(sign*e-f); vector_norm gives exactly G, and decode_vector
+recovers the sign from the first coordinate, measurably. plane_hinge
+gives the exact original loss 1+(G/sqrt 2)*(D-sign*x), and the opposite
+minimizers are uniquely at distance D.
+
+Witness.risk/excess/peaks_exact compute the true Bochner population
+risk, feasible infimum, and unique minimizers. Witness.seeded_map pushes
+a common seed and iid sign vector to the correct physical iid experiment;
+the two laws differ only in their Bernoulli bias, never in H, loss,
+start, seed law or the estimator. Witness.hard pulls the estimator's
+measurable midpoint event back along that map and invokes the proved two-law testing bound in the sign experiment. On a testing error
+the loss gap is >= B*k*rho and the error mass is STRICTLY > delta.
+Witness.performance certifies actual integrability, the Bochner mean and
+the CDF-defined infimum/range upper quantile. Witness.rates uses delta=1/8
+for expectation, the prescribed delta for PAC. Matching lower rates
+concern excess hinge risk, not the misclassification probability, regret
+of PA-I, or a claim that a minimax lower bound fixes a particular update.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sharp:hinge
+  Lean: LastIterate.HingeExperiment.sharp_hinge_interval; LastIterate.HingeExperiment.sharp_hinge_plane
+  The infimum and supremum are restricted to the physical hinge experiment, including unrestricted measurable learners with an independent seed. Separate witnesses for DG<=2 in positive dimension and arbitrary DG in dimension at least two. On the interval the radius is D/2 and the actual signed feature has norm G; DG<=2 ensures no clipping. The translated planar witness uses the exact G/sqrt(2) coefficient. The infima quantify over all law-blind randomized full learners of this hinge class.

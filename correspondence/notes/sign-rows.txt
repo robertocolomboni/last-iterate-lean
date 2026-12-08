@@ -1,0 +1,62 @@
+Sign rows
+=========
+
+LastIterate.Signs.sign_rows chooses (gamma_1,c_1,C_1) before the dimension,
+number of rows, sample space, arbitrary independent row laws, or tested set V.
+For 0<p<=1 it takes M>0 with (1-p)^M <= p/32, B=16M/p,
+gamma_1=gamma^2/B and c_1=p^2/64. For m>=C_1(q+1) there is one measurable
+exceptional set of original probability <= exp(-c_1 m), outside which, for
+every v in V, the actual cardinal positiveRowCount is >= pm/4. No
+measurability assumption on V or identical-row condition. If q=0 or p>1
+the nonempty row family forces the admissible V to be empty.
+
+Proof checkpoints:
+* RowReferences: the reference sample is the actual finite product law of M
+  copies of the individual row. Its low/upper maximum tails are <= (1-p)^M
+  and <= M/B, and the augmented row passes with probability >= 15p/16.
+* Arrangements: the restriction/deletion recurrence counting hyperplane
+  regions, with ties included. Instead of separately enumerating affine
+  spans and open regions, all faces are tracked by the three signs at once.
+  A previous face split by the new hyperplane meets it: a positive linear
+  combination of two differently signed witnesses interpolates on it while
+  retaining all previous signs. At most two extra patterns per restricted
+  face, in dimension one lower, gives sum_{j<=q} 2^j choose(n,j). The
+  binomial theorem yields (e^2 n/q)^q for q<=n: in particular this implies
+  the source bound (C M m/q)^(2q) at n=4Mm. No VC/face count is assumed.
+* RowPatterns: the paired pass/fail outcomes are genuinely controlled by
+  4Mm homogeneous forms (each reference contributes two inequalities for
+  each of the two arrays), including equality.
+* RowConcentration: independent bounded-coordinate Hoeffding for ghost-row
+  successes and scalar differences with independent fair Bernoulli signs.
+  RowSwap: every individual paired-coordinate exchange preserves its own
+  row law squared. Union over the realizable finite patterns, then integrate
+  over row data, to bound the joint discrepancy at t by the face count times
+  exp(-t^2/(2m)). Only the one-sided discrepancy is needed.
+* RowGhost: when the first array fails, an independent ghost array at a
+  fixed witness reaches 3pm/4 with probability at least 1/2. Its discrepancy
+  from the bad count is >=pm/4. Fubini on the countably detected existential
+  event avoids having to make a measurable choice of the first witness.
+* RowRemoval: original witnesses are taken prior to references. The mean
+  number of too-small maxima is <=pm/32, so at least 3/4 of reference
+  samples have <=pm/8 such rows by Markov. Thus original failure implies
+  augmented failure with conditional probability at least 3/4.
+* RowScale: at m>=C_1(q+1), logarithmic arrangement growth is absorbed by
+  the Hoeffding exponential, uniformly in q. The ghost failure is <=1/2.
+* RowDensity: continuity of each true first absolute moment follows by locally
+  dominated convergence using the integrable norm; the failure count below
+  threshold is relatively open since failed weak comparisons persist. A
+  single countable dense subset of the arbitrary V detects all failures.
+* Rows: transfer the product-law result to the actual finite independent row
+  family (only integrability/a.e. measurability), and enlarge the pullback
+  event to a measurable superset with exactly the same probability.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sign:swaps
+  Lean: LastIterate.Signs.paired_exchange_preserves; LastIterate.Signs.paired_discrepancy_tail
+  Coordinatewise pairs retain their possibly nonidentical laws. The finite-pattern union controls the ghost discrepancy. For independent paired copies with each row retaining its own law, coordinate-pair swaps preserve the joint law. Over countably many directions the discrepancy tail is bounded by faceCapacity(4Mm,q) exp(-t^2/(2m)), including arrangement boundary signs.
+
+sign:rows
+  Lean: LastIterate.Signs.sign_rows
+  The positive lower count pm/4 holds simultaneously outside one measurable exceptional event. The constants precede the dimension, the laws and the direction set. Only row independence and integrable first moments are used, not identical distribution or measurability of V. Instantiate the finite independent integrable rows, the deterministic set V and each row's positive projection scale. The exceptional probability and pm/4 count use the manuscript's quantifiers; proof of the needed homogeneous face count uses a direct deletion and restriction recurrence including ties.

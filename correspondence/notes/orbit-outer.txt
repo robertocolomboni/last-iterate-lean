@@ -1,0 +1,25 @@
+Orbit outer
+===========
+
+Inputs are the raw normalized run and population loss, closed convex H,
+eta>0, n>=1, and pairwise diameter at most 2. With A=2/(eta sqrt n),
+N0=max(1,floor(n/(1+A)^8)) and L>=10^15(1+A^2), the actual probability of
+some s<=n-N0 with V_s>=2L is <=exp(-L/10^12). The finite-window
+existential is the event that the maximum exceeds or equals the threshold.
+
+OuterData: initial V_0<=A²/2 from telescoped exact proximal descent,
+applied against all feasible comparators and the actual population
+infimum; normalized residual cap from the pairwise diameter. Explicit
+rounding gives 1<=N0<=n and log(n/N0)<=log(2)+8log(1+A).
+Outer: specialize the residual fixed-window proof underlying the boxed
+orbit:variation at date zero, choose p=L/10^12, obtain pth moment at
+most (L/4)^p, integrate out the initial history, then apply real Markov
+and the deterministic initial risk bound. No assumption on a forecast
+level event or terminal excess.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+orbit:outer
+  Lean: LastIterate.FiniteSampleRun.orbit_outer
+  For the actual normalized run bounds the probability of any visit before n-N0 to level 2L. The rounded cutoff and A=2/(eta sqrt n) are unchanged; constants 10^15 and 10^-12 suffice for the unspecified numerical constants. An existential visit on a nonempty finite window is the event that its maximum is at least 2L. In the normalized diameter-two section Lean proves failure at most exp(-L/10^12) when L>=10^15(1+A^2). A common C can be 10^15. No probability hypothesis on the path or independence between its dates.

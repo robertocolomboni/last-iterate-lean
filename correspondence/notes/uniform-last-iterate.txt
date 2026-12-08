@@ -1,0 +1,63 @@
+Uniform last iterate
+====================
+
+LastIterate.last_iterate_complete: there exists one positive numerical C,
+before the dimensions, horizons, confidence, probability spaces, sample
+laws, domain, loss, initialization, step and trajectory. InitialExpected
+uses the integral of population excess at W_n. InitialConfidence bounds
+the tail and the probability of success for that same output; the same C
+works in both inequalities. Neither an average iterate, boundedness of H,
+an oracle for the population gradient nor an independent noise process is
+assumed. Observations share a single measurable sample loss, are iid over
+the actual horizon and independent of the initial information. At every
+step the original inequality holds simultaneously for all comparators.
+D bounds infDist(W_0,argmin_H R); the nonempty minimizer set is for the
+actual integral risk, not a guessed comparison point. G and eta are the
+original sample Lipschitz constant and constant proximal parameter.
+
+InitialExpected: C(D^2/(n eta) + eta G^2 d^2/log(e d)).
+InitialConfidence: C(D^2/(n eta) + eta G^2[d^2+d sqrt(d) log(e d/delta)])
+for every 0<delta<1. d sqrt(d)=d^(3/2) exactly. Positive integer horizons
+and dimensions; arbitrary nonempty closed convex Euclidean domain in the
+main result. The optional ModelRates conjunct proves the positive-step,
+model-generated specialization from the model optimality event, via
+modelSteps_ae. It is not a premise of the abstract theorem.
+
+Refined expectation: in the normalized G=1, diameter<=2 coordinates the
+terminal excess is divided by eta, and A=2/(eta sqrt(n)). The actual
+recursion is Refined.stochastic_tail (the stochastic tail recursion).
+Refined.configured_rate supplies its numerical requirements, including
+the true positive row count ceil(R(d+U log(e d))), coefficients for
+failure conditional at a start, and the full energy budget. It is not
+a configuration object containing an assumed probability estimate.
+Refined.normalized_mean_of_config selects universal constants in order,
+from panel_local, SamplingRoom and then LevelRoom after the energy
+coefficient is known. Refinement.integrated_tail integrates the genuine
+strict tail of this terminal random variable, allowing atoms. This gives
+the unconditional LastIterate.refined_expectation with d^2/log(e d).
+
+BoundedExpected returns the estimate to the original units with diameter
+B, giving B^2/(n eta)+eta G^2 d^2/log(e d). The unrestricted mean then
+localizes to the comparison ball at the prescribed dimension-dependent
+radius. On no exit, the actual coupled paths agree, while the original
+L2 norm times the square root of exit probability pays for all other
+outcomes. No global boundedness is inherited from the intermediate bound.
+The confidence clause uses the separately proved stopping/ball coupling
+with a confidence-dependent radius. Increasing the two numerical upper
+constants to their maximum preserves both bounds without changing their
+dimensional factors or introducing any new parameter dependence.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+main:expected
+  Lean: LastIterate.last_iterate_expected
+  Original initial-distance bound with sharp dimension penalty, no bounded-domain premise. The path uses the bounded original-unit estimate, localization and true L2 exceptional-event cost. The sharper d²/log(ed) mean is unconditional on the original initial-distance class. The method restores units and charges the bad event by Cauchy–Schwarz rather than integrating the coarse PAC bound as the final step.
+
+main
+  Lean: LastIterate.last_iterate_complete
+  Both original units and one common constant, on every adapted finite iid one-step trajectory; separate model-generated specialization without assuming the one-step inequality. Drop the optional separate model-generated converse specialization and the complementary probability formulation. The two original bounds hold on exactly the paper's adapted one-step experiment with the same positive constant.
+
+refine:expectation
+  Lean: LastIterate.refined_expectation
+  Uniform normalized expected terminal V_n on the actual finite sample process. All constants precede dimension, horizon, stepsize, law and trajectory. K_d is d squared over log(e d). The normalized risk V_n is actual terminal excess divided by eta, A=2/(eta sqrt n), and K_d=d^2/log(e d). The original bounded-diameter and data assumptions suffice. No unproved recursion is an input.

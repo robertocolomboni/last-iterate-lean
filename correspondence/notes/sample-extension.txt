@@ -1,0 +1,23 @@
+Sample extension
+================
+
+Input is the sample loss evaluated at one actual z; subtract its value at a
+fixed feasible reference. In particular a minimizer of the population risk
+is not assumed to be a minimizer of any sample loss. The infimal extension
+uses only values on H. A single arbitrary feasible point, the unit Lipschitz
+inequality and the triangle inequality give a finite lower bound on the
+defining infimum. Testing at x and reversing the sample Lipschitz bound
+gives exact agreement on H. Testing a common candidate at two points gives
+unit Lipschitzness in the ambient variable. For convexity take near minimizers
+at both points and use their convex combination as the feasible test point;
+no compactness or attainment of the infimal extension is needed. Applied to
+two varying sample functions, the same comparison adds at most their uniform
+distance. This gives joint continuity on Euclidean space times the space of
+unit-Lipschitz continuous sample functions on compact H.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+panel:extension
+  Lean: LastIterate.Panel.normalized_sample_extension; LastIterate.Panel.extend_joint_continuous
+  The infimal extension is constructed for each normalized sample loss, with no sample minimizer. Agreement, convexity and unit Lipschitzness are proved. For compact H, global stability is bounded by the sum of the change in x and the uniform distance between sample functions. The infimum extension of each anchored unit-Lipschitz sample agrees on H, stays convex and copes with changes of both point and sample function in the uniform metric. It is this extension, not an abstract choice of subgradient, that is integrated.

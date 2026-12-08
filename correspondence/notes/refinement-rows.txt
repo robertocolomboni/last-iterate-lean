@@ -1,0 +1,50 @@
+Refinement rows
+===============
+
+RowKinematics proves the exact ceil-half average, the ramp sum, and
+N/2 ≤ ω ≤ N, including N=1. For any prefix k, the integer-scaled ramp
+telescopes to the sum of the first min(k,u) states minus min(k,u) copies of
+the current state. Multiplying by 1/u and adding the realized martingale
+innovations gives precisely Σw b = √N y; the time direction is unchanged.
+
+UpperRow tests the support at p=U_u X_a, the actual canonical optimizer.
+Use the squared-distance identity and unit step to telescope the first u
+costs, apply Jensen to the exact average and keep the scalar noise sum.
+Test the old envelope at the terminal optimizer U_(N/8) x, splitting the
+penalty to obtain the source spatial cost. Its numerator is the actual
+terminal displacement squared, at most the stated maximal displacement.
+
+LowerRow tests the envelope at each feasible iterate, using the window
+maximum D to obtain the floor h−16D²/N. The weighted supporting planes move
+to the common terminal origin. The signed noise is kept: no absolute-value
+summation over individual noises. For the r terms the increasing weights
+give Σw(B_i−B_next) ≤ w_N(D²−B_N) ≤ D² and Σw‖r_i‖²≤N. This yields the
+precise error in the row estimate, including 1/2 from support.
+
+ScaledSupport constructs a proper constrained objective on the actual domain
+{v : ηv∈H} with risk F(ηv)/η. Independent auxiliary records preserve the
+original learner's conditional-mean support. RunRows obtains one event of
+probability one for all time indices, all positive lags through n, and all
+feasible z. The lag diameter is the actual finite maximum. Upper and lower
+row errors are explicit functions of the learner, including the original
+scalar martingale sums; both are nonnegative. No coordinate-system or
+globally bounded-domain assumption is added.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:ramp
+  Lean: LastIterate.Refinement.row_weight_bounds; LastIterate.Refinement.ramp_motion; LastIterate.Refinement.ramp_conditional_motion
+  All positive integer lags with precisely the paper's ceil-half ramp, including lag one. The same first-half average, chronological orientation, total weights and true conditional innovations are used.
+
+refine:upper-row
+  Lean: LastIterate.Refinement.upper_row
+  Tests the starting-state proximal point, then the actual terminal-scale proximal optimizer; no conditional variance bound included. The pathwise bound holds for any constrained objective and path with the support and unit-motion properties; apply to the normalized learner.
+
+refine:lower-row
+  Lean: LastIterate.Refinement.lower_row
+  Universal feasible comparator, factor 16 in the floor, full origin shift and increasing-weight telescoping bound. The pathwise weighted supporting plane holds for any valid displacement bound; specialize to the true running maximum on the realized lag.
+
+refine:population-rows
+  Lean: LastIterate.Refinement.run_population_rows; LastIterate.Refinement.row_errors_nonneg
+  Both rows and error signs for the actual arbitrary positive-step learner, jointly over every positive lag, with explicit martingale sums and maximal displacement. Positive physical stepsize, normalized population risk and feasible domain, actual run and progressively disclosed independent auxiliary randomness. Row errors and signs are explicit; their stopped moments are not part of this clause.

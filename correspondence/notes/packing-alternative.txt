@@ -1,0 +1,37 @@
+Packing alternative
+===================
+
+The fixed-dimension consequence follows from the packing count without using refined energy or the horizon-dependent spectral estimate. This route gives constants depending on dimension and does not recover the sharper explicit dimension dependence of the refined expectation bound.
+
+The geometric input in Panel.Packing is weaker than the one used for m<=4d:
+older cone projection bounded by 1/2 is enough for angular separation, hence
+disjoint radius-half balls and m<=3^d. PackingGeometry applies this to the
+actual terminal chords through the minimax/commitment geometry. Its parameter
+is the number m of successfully committed lists, with the last representative
+allowed to be an actual terminal minimizer. No independent angular fact about
+the committed representatives is assumed by the probabilistic endpoint.
+
+PackingPath, PackingTail and PackingRate keep the original ambient space and
+learner. Only the scalar choice of parameters and the number of stages use
+p=3^d. Since d<=p, the uniform panel row and outer-slope requirements still
+hold. A genuine product lag bank supplies exactly 6p stages; independent
+stage-partition, actual first-hit/cutoff and geometry proofs rule out a high
+terminal risk outside the charged sets. This event is pulled back to the
+original law. The general crossing scalar calibration and tail integral apply
+with p. FixedDimensionRates C states, jointly for all normalized raw runs:
+P{excess/eta>C(A^2+p^2+p sqrt(p) log(e p/delta))}<=delta at all 0<delta<1,
+and E(excess/eta)<=C(A^2+p^2), A=2/(eta sqrt n). For fixed d these have the
+stated n and confidence orders, with a poorer dimensional coefficient.
+
+fixed_dimension_rates calls panel_packing through the stage exceptions, numerical tuning and mean integration. It does not call panel_budget_finite, count_committed or cross_pac.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+panel:packing
+  Lean: LastIterate.Panel.panel_packing
+  The complete geometric clause m at most 3 to the dimension under projection at most one half. See panel:packing-rate for its distinct probabilistic application. For every ordered finite sequence of unit vectors satisfying the stated half-projection cap on the earlier cone, pairwise separation gives m<=3^d by comparing balls of radii one half and three halves. No 4d argument is used.
+
+panel:packing-rate
+  Lean: LastIterate.PackingAlternative.fixed_dimension_rates
+  The full all-confidence and expectation conclusion on the original run, calibrated at p=3^d with 6p genuine comparisons. Its proof uses the half-projection ball packing and does not invoke the sharp cone budget or boxed crossing rate. Keep the same d-dimensional learner, put p=3^d only in the control parameters, and test exactly 6p levels. With one universal constant, all confidences and the integrated mean satisfy the crossing bounds with p in place of d, giving the stated fixed-d orders.

@@ -1,0 +1,57 @@
+Spectral ball
+=============
+
+The compact-domain deduction is used in the public spectral proof, not only as an independently available reduction. It leaves the original finite-dimensional closed domain arbitrary.
+
+At fixed s,h,l, put k=h+l. On the F_s-measurable event ||W_s||<=R,
+state_radius gives motion at most i eta through s+i. The full population
+proximal residual from a feasible point is at most lambda, so with
+lambda<=k eta both that minimizer and the path stay in
+K=H intersect closedBall(0,R+2 k eta). Uniqueness of the restricted
+prox identifies each individual Moreau value. An empty K has empty event.
+
+The concrete restart_on_ball uses the metric projection of W_(s+t) on
+the selected event (it equals W_(s+t) there a.s.). Else it starts at an
+arbitrary point of K and runs a measurable full sample-prox kernel.
+The starting point of this *shifted* experiment is F_s-measurable; no
+deterministic-start claim or conditional probability kernel for Z is made.
+Every comparison and the adaptedness of all restarted states are proved.
+
+Scale by a=max(1,R+2k eta). The actual sample loss is
+a^-1 loss(a x,z); its integral is the similarly rescaled uncentered
+risk. The domain is compact of diameter at most two, G stays 1 and
+theta=eta/a. Both individual envelopes and the signed conditional gap
+restore by the same factor. Conditional localization follows by inserting
+the indicator of the old event on both sides; integrability follows from
+compactness on the localized side and a true envelope-moment proof on
+the original side. Countably many integer radii exhaust each path.
+
+ball_reduction performs the genuine iid extension for r=(s+k-n)_+,
+preserves the old observations and filtration and gives the exact equality
+between the conditional signed gap on the event and the pullback of the
+old conditional expectation. The actual spectral_fixed invokes it,
+with R=||x0||+(n+r)eta enclosing the complete padded prefix almost surely.
+Ball.complete_window supplies the genuine full deterministic-start compact
+run by completing the earlier prefix; it agrees at every used window date
+with the restarted normalized trajectory. The fixed cancellation lemma
+is applied on that compact run; gap_conditional, conditional_units and the
+product pullback transport the actual bound to the original loss and history.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+spectral:ball-values
+  Lean: LastIterate.Spectral.Ball.restricted_values; LastIterate.Spectral.Ball.prox_travel
+  True full-domain minimizers stay feasible for the restricted comparison, from the proximal support and Lipschitz sample data. On each starting-history ball the old states and the true proximal minimizers at all admissible smoothing parameters lie in the enlarged compact domain.
+
+spectral:ball-restart
+  Lean: LastIterate.Spectral.Ball.restart_on_ball; LastIterate.Spectral.Ball.empty_event_of_empty_domain
+  All future path comparisons are preserved; the alternative branch is a measurable exact proximal kernel. No claim of deterministic initialization at the shifted date. On the event follow the original shifted learner, and on its complement start at a feasible anchor and use exact sample proximal updates.
+
+spectral:ball-units
+  Lean: LastIterate.Spectral.Ball.normalized_ball; LastIterate.Spectral.Ball.loss_units; LastIterate.Spectral.Ball.scale_steps; LastIterate.Spectral.Ball.restored_value; LastIterate.Spectral.Ball.risk_units
+  Uncentered sample losses are rescaled, and their actual integral is the rescaled objective; both individual envelope values restore in original units. Scaling position, risk and stepsize by one common positive spatial factor gives a compact diameter-two feasible domain, unchanged Lipschitz constant and exact proportional Moreau values.
+
+spectral:ball-conditional
+  Lean: LastIterate.Spectral.Ball.conditional_units; LastIterate.Spectral.Ball.exhaust_radii
+  Conditional equality on the old measurable event uses conditional expectations of indicators and integrability of the true signed difference. Identify the conditional signed envelope difference on the predictable ball and exhaust the space over integer radii.

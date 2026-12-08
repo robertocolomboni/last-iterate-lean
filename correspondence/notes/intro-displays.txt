@@ -1,0 +1,15 @@
+Normalized units and deterministic-cell tracking
+================================================
+
+Tracking on a fixed cell and conversion of normalized envelope values back to physical units are distinct assertions. The former estimates an actual path conditional on its starting date. The latter identifies the scaled minimizing point and minimum value under positive space and loss rescaling; it does not change the sample or dates.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+orbit:tracking-fixed
+  Lean: LastIterate.FiniteSampleRun.tracking_fixed_window
+  Only the fixed-date conditional tail at normalized unit G. This is the stopped-martingale argument on one deterministic cell; the boxed result separately implements pasting and conditional moments. For fixed s and k, the conditional maximum from the actual W_s is estimated by exp(-(9/512)b^2) for b>=4. The full boxed theorem pastes these deterministic cell bounds across a stopping date and an adapted lag; they are not the same endpoint.
+
+intro:physical-lag
+  Lean: LastIterate.Illustrations.physical_lag_units
+  For every real a>0 and ambient x the returned prox is the physical one and the displayed number is IsLeast in the physical image; specialize to x=W_t. No change of dates or lags.

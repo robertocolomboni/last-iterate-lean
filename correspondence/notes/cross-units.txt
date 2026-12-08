@@ -1,0 +1,31 @@
+Cross units
+===========
+
+Set r=B/2 and use the affine
+maps W0+r*x, r^(-1)*(w-W0); the normalized feasible domain is the exact
+preimage. These maps invert for all inputs. The normalized sampled loss is
+(loss(W0+r*x,z)-loss(W0,z))/(r*G), not an unrelated postulated risk.
+Its joint measurability/constrained convexity/Lipschitz constant, zero
+integrable anchor, closed convex domain and diameter 2 are proved. Original
+initial seed, filtration information and sample law remain unchanged.
+Dividing the actual squared-distance inequality by r^2 gives the normalized
+run with eta'=eta*G/r and unit Lipschitz constant.
+
+Compute the actual population integral and its minimum using existence of a
+minimizer on the nonempty compact original domain, together with the exact
+bijection of feasible points. The terminal normalized excess is exactly
+the original one divided by eta*G^2; 2/(eta'*sqrt(n))=B/(eta*G*sqrt(n)).
+Apply cross_pac to this very experiment and multiply back, obtaining the
+precise tail bounded-domain confidence estimate. Coarse mean only: the separate bounded-domain refined expectation estimate requires the
+refinement theorem; raw_mean_conversion also supports that substitution.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+bounded:normalize
+  Lean: LastIterate.Normalization.bounded_normalization
+  One joint result on the real affine transformation of the original finite experiment, population loss, step, domain bounds and terminal values. On a closed bounded convex set in a proper real normed space, take r=B/2. The transformed learner and centered sample losses obey the actual source estimates, including the terminal risk and tracking identities.
+
+units:pac
+  Lean: LastIterate.bounded_domain_cross_pac
+  Exact original-units bounded-domain confidence estimate, plus the quadratic mean from crossing only; this does not certify the logarithmically improved bounded-domain refined expectation estimate. The original bounded-domain confidence estimate is the confidence clause of bounded_domain_cross_pac, with exactly B squared over n eta and eta G squared times the two dimension penalties. The additional coarse mean does not replace the bounded-domain refined expectation estimate.

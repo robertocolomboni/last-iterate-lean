@@ -1,0 +1,38 @@
+Cross pac
+=========
+
+NormalizedRiskRate unfolds to true population excess at W n divided by eta.
+The same scalar C is quantified before all spaces, laws, learners,
+dimensions, horizons, steps, confidence and data. Source G=1 and diameter
+at most 2. d,n are positive, as required for log(ed/delta), A, and the
+nonempty horizon. The finite learner has a fixed initial point, fresh iid
+finite sample and independent seed, and the actual samplewise step on all
+comparators; individual sample-loss magnitudes need not be bounded.
+No StandardBorel hypothesis on the sample law and no assumed concentration.
+
+Direct theorem call: panel_local (actual boxed stopped AND fixed theorem)
+at the numerical motion scale; use its fixed-window projection on each
+correct predictable first-crossing cell. The scalar NumericalConfig record
+contains deterministic inequalities only. numerical_config constructs it:
+row coefficient fixed after c,C; logarithmic travel bounds fixed after Q;
+then one sufficiently large common scale and a single level multiplier via
+comparison_calibration. It controls all floor/ceil cases and the final
+cutoff, angular fit and tail union simultaneously, and bounds 4L by the
+stated threshold, uniformly in the confidence and independent of the run.
+Midcut and variation enter through their actual deterministic-window
+specializations; the protocol construction enters through the same two
+proved components (real Borel commitment selectors and stage_partition).
+The cone contradiction and bad starts / cut tail are genuine proof uses.
+
+True terminal excess is integrable; layer cake gives mean <=5K(A^2+d^2).
+Enlarging the universal tail constant K to 5K gives exactly one constant
+for both clauses. d*sqrt(d) is manuscript d^(3/2). No improved d^2/log(ed)
+expectation, unbounded-domain theorem, or model-to-step assertion is claimed
+by this mapping. Those have separate later nodes.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+cross:pac
+  Lean: LastIterate.cross_pac
+  Expand NormalizedRiskRate. One universal positive C before all learner data and confidence levels, actual terminal normalized excess, the full A squared plus d squared plus d sqrt(d) log(ed/delta) tail, and quadratic-in-d mean with the same C. Expand NormalizedRiskRate in ChoiceToRisk. For each normalized learner the final risk uses the population integral and its true feasible infimum, divided by eta; actual all-confidence tail and expected excess have one common universal C. The proof constructs the product experiment and all deterministic parameters rather than assuming a comparison success bound.

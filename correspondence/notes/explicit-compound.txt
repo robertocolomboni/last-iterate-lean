@@ -1,0 +1,178 @@
+Common witnesses in compound lemma statements
+=============================================
+
+Each compound endpoint below binds one run, law, parameter selection or common full-measure event for the clauses that share it. A product of separately quantified assertions would not by itself give the required common witnesses. All constituent implications are proved and instantiated on the indicated data, not inserted as assumptions on a learner.
+
+1. aux:population-descent (ExplicitOrbit.lean)
+The population ProxObjective and eta are fixed once. For every feasible
+z and step i the three-point inequality and full 1/eta decrease are
+asserted on precisely o.orbit eta z. The proof constructs the finite
+ExactProximalRun of this canonical orbit and uses proximal_three_point
+and decrement. The third clause specializes the same objective to
+the initial forecast with pairwise diameter two and positive n,
+using forecast_initial_cap. Its bound is A^2/2 with A=2/(eta sqrt n).
+The three-point/decrement clauses need no diameter or stochastic premise.
+
+2. aux:suffix (ExplicitOrbit.lean)
+The population objective and actual finite i.i.d. one-step run are
+shared. The first clause quantifies all stopping times and all positive
+lags measurable there, no later than half the remaining horizon. Each
+of the three selected quantities has the proved conditional Lp norm
+bound on the same full-measure event, with the midpoint slope and
+lookBeta intact. The normalization divides by eta sqrt(j), a positive
+history-measurable factor, inside the conditional norm as in orbit_midcut.
+The second clause binds every deterministic k in [1,n] and every p>=2
+and is the actual terminal positive forecast difference in the same
+run. The diameter assumption is only needed for the second clause.
+The common numerical multiplier 200000000000000 dominates 730000 for
+the first clause and is exactly the checked second multiplier. This
+instantiates the existential universal C of the paper, not a change
+to any printed numerical coefficient.
+
+3. aux:sign-scalar (ExplicitSigns.lean)
+One sequence of independent copies, centered integrable law and
+direction determines S_j and a_j. The monotone, m/n square-root and
+one-sided probability clauses all refer to those exact quantities.
+The projection measure and iid_abs_sum_fin_eq identify a_j with
+blockAbs of this one law; blockAbs_monotone gives the first assertion.
+The growth and probability proofs then use the same finite prefixes.
+The explicit K=8, gamma=1/4 and p=1/384 are unchanged.
+
+4. aux:tail-start (ExplicitTailStart.lean)
+The actual NumericalConfig for n,d,A,delta is proved to exist.
+The theorem is valid for every such configuration, so it does not
+replace the selected parameter values by unrelated witnesses. It
+exhibits the stronger all-visit event, the paper's early-first-crossing
+or late-visit union (with the stronger closed slope threshold), the
+actual first-crossing rejection event, and their common exponential
+bound which is at most delta/4. It uses the genuine levels 2L+i*h,
+cutoff, forecast, and firstCross definitions. The event implication
+uses firstCross_spec and the level lower bound, not a union over dates.
+
+5. aux:tail-comparison (ExplicitTailComparison.lean)
+PaperStageConclusions writes the actual variation, support slope,
+motion, nonempty retained set, exact padded-row identification, older
+hull membership and risk/chord conclusions, and no other crossing
+on a single path. The old-hull premise is the prescribed risk cap
+on each actual stored convex hull; it suffices without any extra
+assumption on a terminal direction. Nonempty true lists have exactly
+the padded row's range, by the separately proved real_row_range.
+stage_conclusions_of_outcome derives all these on the same event
+as stage_success: local_exists_candidate and local_hull_chord test
+the same LocalConclusions and same actual sampled row; the prefix
+and certified commitment give membership in the actual earlier hull;
+older_hull_risk uses the same forecast and level separation. The
+first-crossing separation is proved for every other actual crossing,
+including if the closing date lies beyond the opening cutoff.
+TailComparisonAt and tail_comparison_at bind a single configuration,
+product law and certified measurable commitment maps. The numerical
+inequalities, local conditional event and global active-cell event
+are asserted for that same data. The global estimate is the genuine
+stage_partition, with all_active_of_variation supplying the
+no-overlap consequence when all eligible levels are reached.
+The public aux_tail_comparison first obtains the universal
+sign/panel constants and the numerical existence theorem, and proves
+the explicit joint property for EVERY calibrated configuration when
+there can be a comparison. It uses no separate existential choices
+of v, B, event, direction, or process for the different local clauses.
+The global union clause is additional, and uses the same selector
+and configuration. Its event need not be identical to an individual
+local exception (the paper bounds those separately).
+
+6. aux:expect-charge (ExplicitCharge.lean)
+The written type binds one actual finite run and one configured set
+of constants of the refined protocol. The local-panel property and
+scalar room are the proved inputs used in configured_rate;
+there are no extra assumptions about the stochastic learner.
+The proof picks one measurable certified commitment selector g.
+For every ordinal and calendar opening cell, cell_success produces
+one measurable Bad event, its conditional probability bound, and
+the common cellGood conclusion. Choice binds the entire single
+family Bad; both subsequent clauses use this family, not new events.
+selected_open_exception proves its masked selection at the actual
+first-crossing stopping time has the very same conditional bound.
+The proof uses the actual history-cell indicator identity with empty
+events outside the opening cells (no horizon multiplicity factor).
+The final implication takes the complement of those same selected
+exceptions, the genuine admissible first crossings, and the high
+terminal forecast. The first-crossing visit and lag validity follow
+from the actual forecast motion and iid bank support, not additional
+path conditions. charge_path uses the identical run, constants,
+selector, actual permanent records and cellGood conclusions to give
+normalized energy >= alpha L/10. Multiplication by eta gives exactly
+the physical endpoint inequality (alpha/10)*eta*L <= eta*energy.
+
+7. aux:boundary-example (ExplicitBoundaryDrift.lean)
+One fixed loss, feasible interval and deterministic point-mass law
+are used for every k>=2. The time-independent model, continuity,
+convexity, touch and minorization, actual feasible sequence, unique
+minimizer of the genuine objective, period, missing lower bound and
+canonical step are all asserted with the SAME k. The terminal
+expectation is 1-1/k, and the same family rules out every uniform
+C/sqrt(n) estimate. The proof invokes the existing concrete construction
+and not an abstract recurrence with unattached objective conditions.
+
+8. aux:envelope-drift (ExplicitBoundaryDrift.lean)
+One finite window (s,h,k), one objective and one run define all
+envelopes Y_i and severities A_i. On one full-measure event every
+one-step conditional drift, the stronger signed sum retaining every
+negative term, and the printed harmonic-log consequence hold together.
+The finite intersection is ae_all_iff, conditional_signed_drift
+supplies each actual comparison, signed_segment is the tower sum,
+and elementary_segment drops only the nonnegative severities. This
+is in physical eta-units, so eta=1 is literally the printed formula.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+cross:numerical-prob
+  Lean: LastIterate.Cross.confidenceLog_budget; LastIterate.Cross.numerical_split; LastIterate.Cross.numerical_prob; LastIterate.Cross.confidence_log_facts
+  The chosen order and actual rounded row count jointly pay the entire original error budget at every confidence. The same numerical configuration and actual protocol prove the exact joint comparison properties. The separate probability and local angular budgets are kept explicitly.
+
+cross:numerical-config
+  Lean: LastIterate.Cross.numerical_config
+  The actual numerical calibration, retaining the separate delta/4 and per-comparison budgets and the exact local angular coefficient. The same numerical configuration and actual protocol prove the exact joint comparison properties. The separate probability and local angular budgets are kept explicitly.
+
+cross:protocol
+  Lean: LastIterate.Cross.protocol_control; LastIterate.Cross.stage_partition
+  With the fixed actual selector and panel property, paste every active comparison cell into the common protocol success event. The same numerical configuration and actual protocol prove the exact joint comparison properties. The separate probability and local angular budgets are kept explicitly.
+
+aux:population-descent
+  Lean: LastIterate.Manuscript.aux_population_descent
+  One objective, eta and canonical orbit; the three-point inequality and descent are joint, and the initial forecast is the same objective's bounded specialization.
+
+aux:suffix
+  Lean: LastIterate.Manuscript.aux_suffix
+  One run and population forecast, explicit stopped conditional Lp quantities and deterministic terminal bound with a single dominating numerical constant.
+
+aux:sign-scalar
+  Lean: LastIterate.Manuscript.aux_sign_scalar
+  The very same iid sequence and direction define all partial sums and absolute means; monotonicity, square-root growth and the positive-projection event are joint.
+
+aux:tail-start
+  Lean: LastIterate.Manuscript.aux_tail_start
+  The actual calibrated family of levels and cutoff, stronger all-visit event, paper's early/late union and first-crossing event with their common bound at most delta/4.
+
+aux:tail-comparison
+  Lean: LastIterate.Manuscript.aux_tail_comparison
+  The universal panel constants and every actual calibrated configuration give the explicit joint TailComparisonAt and PaperStageConclusions on a single conditional good event.
+
+aux:expect-charge
+  Lean: LastIterate.Manuscript.aux_expect_charge
+  One selector and one exception family, with the actual opened-event conditional bound at each selected stopping time and the physical charging implication on its complement.
+
+aux:boundary-example
+  Lean: LastIterate.Manuscript.aux_boundary_example
+  One deterministic instance per k, all update and loss properties and the terminal excess for that same path, plus failure of the uniform canonical-step rate.
+
+aux:envelope-drift
+  Lean: LastIterate.Manuscript.aux_envelope_drift
+  All one-step drift inequalities, the signed sum and the harmonic-log bound on the same full-measure event for one objective and window.
+
+cross:stage-explicit
+  Lean: LastIterate.Manuscript.stage_conclusions_of_outcome
+  On the same stage outcome, the actual retained set is nonempty, prior hull representatives belong to their hulls, the risk and chord bounds hold, and no other first crossing occurs during the interval.
+
+refine:exception-selected
+  Lean: LastIterate.Manuscript.selected_open_exception; LastIterate.Manuscript.selected_exception_bound
+  The selected exceptional event on each actual open cell has conditional probability bounded by the same epsilon in the stopped history.

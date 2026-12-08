@@ -1,0 +1,48 @@
+Refinement history
+==================
+
+IndependentRecords constructs F_i joined with the sigma fields of all
+auxiliary records at dates <=i. Each record may depend on F_i and the
+independent seeds; in general that record is NOT independent of F_i. To
+prove conditional-law preservation, first intersect a learner event and
+a seed event, and apply independence to the integrable learner observable
+multiplied by the learner-event indicator. Extend to the joined sigma field
+by pi-system induction, using Bochner integral additivity. The tower then
+gives the same conditional expectation on every intermediate field, hence
+on the genuinely progressively revealed records. The hypothesis is
+independence of all auxiliary seeds from the whole learner field. At finite
+horizon the latter contains all learner states and samples. Applying the
+result to bounded indicator observables also gives the conditional-law claim.
+
+MeanSupport uses the real FiniteSampleRun probability space, its simultaneous
+step inequality, old-state measurability, and fresh-sample risk replacement.
+Expanding squared distances and dropping the nonnegative displacement
+square gives the empirical comparison. Conditional bilinear pull-out yields
+the conditional mean support for one fixed comparator. A countable dense
+family in the feasible subtype and continuity put ALL comparators on one
+probability-one event (not one exceptional set for each comparator).
+The original-unit error is eta/2; division by eta gives 1/2 in the paper.
+No bounded-domain/integrable-loss-along-the-random-path assumption is added.
+
+RunGrids constructs the actual progressive filtration, proves L² and
+adaptedness of the normalized states, and applies the stopped cancellation
+and terminal replacement to this run. Conditional norm contraction applied
+to the pathwise unit velocity shows innovations have norm at most two.
+The conditional mean of velocity is the original one under independent
+auxiliary seeds. Cancellation itself only requires adaptation to the revealed
+filtration when innovations are defined with respect to that filtration.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:filtration
+  Lean: LastIterate.Refinement.revealed_update_expectation
+  Preserves the conditional law of every integrable full-learner observable, including all indicator tests, given records measurable from the old history and independent auxiliary seeds. Use the learner's full finite-horizon field, independent auxiliary seed field and each record's generated sigma field. All integrable full-path observables, including real indicator tests of next-state events, have the original conditional expectation.
+
+refine:support
+  Lean: LastIterate.Refinement.augmented_mean_support
+  True enlarged-history conditional mean and simultaneous supporting inequality from the raw step and data law. The original-unit error is eta/2. Write X=W/eta and divide F and its support inequality by eta. The half-unit error and normalized conditional motion are exact, and all feasible comparisons use one common event.
+
+refine:innovation
+  Lean: LastIterate.Refinement.scaled_noise_bound
+  The normalized learner motion minus its actual conditional mean has norm at most two. Take the progressively enlarged filtration and unit-scaled W. Conditional norm contraction and the actual unit motion bound do not require auxiliary-seed independence for this norm estimate.

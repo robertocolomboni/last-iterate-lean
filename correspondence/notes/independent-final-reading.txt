@@ -1,0 +1,68 @@
+Fresh population risk, degenerate scales and empirical means
+============================================================
+
+Returning W0 suffices when D=0 or G=0; it does not follow that every subsequent admissible update must itself have zero risk. A fresh observed loss is integrable because an integrable anchor and the deterministic path displacement bound give a majorant. Its conditional mean, given the seed and prefix, is population risk at that actual iterate. Convexity and the Lipschitz bound pass to each finite empirical mean, with no assertion that an empirical minimizer always exists. Uniform sampling of a finite family gives the arithmetic mean objective; drawing iid is distinct from reshuffling.
+
+Universe scope: the integrated infimum/supremum is formed in one fixed
+mathematical universe (WorstCase.Space.carrier : Type). This is the usual
+set-theoretic reading, without a standard Borel or countability assumption.
+The individual upper estimates and measurable update constructor are
+universe-polymorphic. UniverseTesting moves the two hard laws to ULift Bool
+in any observation universe and allows a seed in any independently chosen
+universe, preserving the product law, true risk and quantile. We do not
+claim to encode every larger space in a smaller one.
+
+PublicInput contains the arbitrary measurable observation space, H, the
+restriction of the loss to H, and the starting hypothesis. d,n,D,G and eta
+are fixed for a given learner. Learner is ONE function from PublicInput to
+a Procedure, with one seed distribution and one prefix-adapted trajectory
+function per public input. No part of Instance, its proof data, or its law
+is an input to the learner. identical_public_input shows that even different
+total extensions of the same feasible loss (used by the integral library)
+cannot be distinguished by a learner. Independent seeds may vary with the
+public problem, but never with two hidden laws on that problem.
+
+Instance adds a probability law, actual PopulationLossOn assumptions,
+closedness and convexity, an attained minimum, and infDist of the start to
+the actual minimizer set <= D. Feasibility of the public start makes H
+nonempty. Hypotheses live in EuclideanSpace R (Fin d) with its Borel
+sigma-algebra. Observation and seed carriers are arbitrary types in Lean's
+base universe, without finiteness, countable generation, topological or
+standard-Borel assumptions.
+
+The canonical probability space is the product of the fixed seed law and
+the n-fold i.i.d. product law. sampling derives its coordinate marginals,
+mutual independence, and independence of the seed from the full sample sigma
+field. finite_sample_run links these data, the actual prefix-adapted map and
+the simultaneous one-step requirement to the project's FiniteSampleRun,
+without assuming a fresh-noise oracle. The zero-based observation padding
+after n is never used in the path or proof. Admissible quantifies over ALL
+admissible instances for the same procedure, with deterministic initial
+state almost surely and the pathwise inequality simultaneously for all
+comparators; it does not assume a form of update or any risk bound.
+
+worstMean and worstQuant are the real supremum over the range of actual
+Bochner expected excess and actual sInf upper quantiles, respectively.
+deterministic_cap proves 0<=excess<=DG+n*eta*G^2 for every instance via
+HasSteps.population_excess_cap. Together with measurability this gives
+integrability and bounded-above performance sets. In particular, no
+boundedness-of-supremum or supplied witness-membership assumption is needed.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+population:degenerate
+  Lean: LastIterate.PopulationLossOn.zero_initial_when_degenerate
+  Deterministic public output W0 has zero excess, since its gap is nonnegative and bounded by GD. A constant public output is statistically optimal if either scale vanishes. No claim about the subsequent behavior of all adapted updates.
+
+avg:raw-fresh
+  Lean: LastIterate.FiniteSampleRun.raw_fresh_risk
+  Independence of the old iterate and current observation, original-integrable raw loss and exact conditional unbiasedness given the actual prefix and independent seed. Only a single integrable anchor in PopulationLossOn. Same finite iid/seed experiment, integrable raw loss from one anchor, equality of its conditional expectation to the actual population risk at the old hypothesis.
+
+population:empirical
+  Lean: LastIterate.FiniteSum.empirical
+  For each sample with any repetitions and k>0, the actual finite average is convex on H and G-Lipschitz, with no claim that an ERM exists. The actual average for any realized list is convex and G-Lipschitz on H; no minimizer of the empirical risk is asserted.
+
+related:finite-sum
+  Lean: LastIterate.FiniteSum.uniform_tuned; LastIterate.FiniteSum.risk_eq_average; LastIterate.FiniteSum.of_components
+  An actual uniform component law, iid sample stream, literal mean objective and one fixed-dimensional constant preceding the number of components and horizon. No assertion about reshuffling. Independent uniformly drawn finite components, actual arithmetic mean and its infimum, and one positive d-dependent constant prior to both component count and sample horizon.

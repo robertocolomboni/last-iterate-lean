@@ -1,0 +1,25 @@
+Deterministic sharp and mean
+============================
+
+ExactProximalRun.sharp_comparator retains the terminal squared displacement
+with coefficient n^2 in the deterministic orbit energy. The final
+supporting residual gives eta(F_n-F_u) <= ||W_n-W_(n-1)|| ||W_n-u||.
+Completing the square in the terminal distance and n times the terminal
+displacement supplies the exact factor four. The inequality holds for
+every feasible comparator; choose an actual nearest population minimizer
+within D. For a deterministic sample law the population loss is the fixed
+objective, so this is the stated excess. The bound is uniform in d and
+eta and is smaller than D^2/(n eta)+eta G^2; thus deterministic losses alone
+cannot disprove the proposed stochastic curve, which remains open.
+
+The stronger sharp_attained constructs a deterministic affine loss on a
+half-line with slope D/(2n eta), the same exact proximal steps, and final
+gap D^2/(4n eta). The equality example need not belong to every fixed
+Lipschitz-budget class; it is not invoked for the quoted upper bound.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+prox:deterministic-sharp
+  Lean: LastIterate.ExactProximalRun.sharp_comparator; LastIterate.ExactProximalRun.sharp_attained
+  Constant-step sharp upper plus a matching one-dimensional feasible affine example. Not a claim about variable steps or the external performance-estimation certificate. The quoted deterministic sharp coefficient is one quarter; it is attained in dimension one.

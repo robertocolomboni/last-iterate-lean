@@ -1,0 +1,149 @@
+Statistical lower bounds and stopping-time specializations
+==========================================================
+
+Statistical minimax and fixed-step sharpness use different admissible learners. For the unrestricted statistical benchmark the full-sample learner uses the same public problem and independent seed under both testing laws. Adding DG to Gzw on [-D,D] makes every sample loss nonnegative and shifts the population infimum and risk equally. NonnegativeMinimax.restricted_performance covers learners supplied only on nonnegative public inputs; no extension to signed losses is needed for the lower bound. For fixed-step sharpness the admissibility criterion is instead the common probability-one, all-comparator one-step inequality. The two hard instances are the slow deterministic linear risk and a clipped adverse-suffix risk. On all actual iterates its gap equals Gw/2; forcing the adverse displacement requires only the finite comparator B, not an affine extension hypothesis.
+
+Confidence-independent steps are random variables determined by the independent seed before the observations. In the average lower bound the median split is at D/(G n^(3/4)). A Dirac observation forces the slow regime; an adverse prefix of length n-1 forces the other. The possible confidence levels are 1/8 and 4^(-n); the proof gives the strict failure probability and uses the cap r_n(delta)<=DG instead of first showing equality in the saturated regime. For the bounded-domain last-iterate result the same public interval and law of the chosen step are used for the two observation laws. In the median split with block length k the bad suffix is independent of the step; the moderate and full confidence ranges follow using different choices of k, not a different rule depending on realized observations. Lower bounds concern the real worst risk and quantiles in their stated order of infimum and supremum.
+
+Finite records revealed to an enlarged history may depend on previous observations. Independent random seeds do not make the records independent of those observations. Fixed-date estimates are pasted on measurable stopping-date/lag cells. The normalized conditional envelope budget is estimated using the true earlier history; it is not a guarantee conditional on eventual acceptance. For the exact normalized and physical-energy routes, see proof-route-details.txt.
+
+AffineMinimax.sharp_affine proves the lower halves of both comparisons for
+every d,n>=1, D,G>0 and 0<delta<=1/8. The constants are explicit: 1/32
+times DG/sqrt(n) for expectation and 1/8 times
+DG*min(1,sqrt(log(e/delta)/n)) for the manuscript upper quantile.
+The upper bounds from averaging and the later hinge example are not claims
+of these files.
+
+FullLearner assigns to each WorstCase.PublicInput a FullProcedure, with
+one seed law and a measurable map from seed x entire n-sample to H.
+There is no adaptedness, trajectory, stepsize, or one-step condition.
+Neither the map nor the seed law is indexed by the hidden sampling law.
+The n-sample law is the product of the observation law; its product with
+the independent seed law defines the actual performance experiment.
+worstExpected and worstQuantile take Suprema over WorstCase.Instance,
+and sharp_affine takes Infima over this entire full-sample learner type.
+The supremum uses nonnegative extended reals: an unrestricted learner
+can have an infinite worst mean. For the constructed bounded loss gaps
+performance_lower proves integrability and invokes the actual Bochner
+expectation identity. The per-instance quantile is SmallStep.upperQuantile
+(not a testing-error surrogate). An event of probability strictly greater
+than delta is needed here; equality would not suffice.
+
+The two instances share the same segment in R^d isometric to [-D,D],
+zero start, sign-valued data and scalar affine sample loss G*z*w.
+affine_data verifies the learning assumptions; affine_risk and affine_excess
+compute the integrals and optimal values; endpoints_exact proves that the
+opposite endpoints are the unique actual minimizers, exactly distance D
+from the start for positive bias. hard_instance uses a single midpoint
+decision event, assigning ties to the positive-bias error region.
+
+AffineTesting computes each singleton product mass and the exact product
+affinity (sqrt(1-rho^2))^n. finite_testing proves Cauchy-Schwarz on the
+smaller and larger point masses, whose sums are 1-TV and 1+TV;
+totalVariation_eq and product_totalVariation identify the actual half-L1 TV
+and its bound sqrt(1-(1-rho^2)^n). Controlling the two biased errors then
+gives the larger error >= (1-rho^2)^n/4. seeded_probability/seeded_testing
+integrate the same seed decision conditional on each finite sample atom;
+no finite seed, deterministic estimator, or supplied testing bound is
+assumed. chosen_error_strict proves this error is >delta for
+rho=(1/4)*min(1,sqrt(log(1/delta)/n)). The choice delta=1/8 yields
+the expectation claim by the event lower bound and Markov's inequality.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+thm:sharp
+  Lean: LastIterate.Nonnegative.sharp_complete
+  Both full and nonnegative-only learner classes, same worst mean/quantile scaling and constants. The upper rates and constants are unchanged. The lower proof uses actual nonnegative clipped and slow witnesses; the theorem quantifies over both whole and restricted learner classes.
+
+sharp:small
+  Lean: LastIterate.Nonnegative.lower
+  Both lower bounds for the actual nonnegative subclass. The two nonnegative witnesses and actual suprema give the displayed lower bounds with numerical constants 1/16 and 1/40.
+
+sharp:ray
+  Lean: LastIterate.SmallStep.ray_force; LastIterate.SmallStep.forced_gain; LastIterate.SmallStep.clipped_force
+  Forced gain with a finite comparator at the clipping point. The slow affine comparator and the finite comparator at B=(n+1)eta G both give precisely the needed displacement conclusions; the signed-ray version is also retained for the average.
+
+minimax:nonnegative
+  Lean: LastIterate.Nonnegative.nonnegative_minimax
+  Actual restricted infima, exact additive offset and same statistical two-law experiment. The affine testing instance is shifted by DG. The population optimum shifts by the same amount. Lower bounds quantify over all restricted full-sample learners; upper bounds restrict a concrete full learner.
+
+intro:integrated-cross
+  Lean: LastIterate.Illustrations.integrated_bounded_pac; LastIterate.Illustrations.confidence_log_integral; LastIterate.Manuscript.integrated_unbounded_pac
+  Extends to the original unbounded problem before integrating the confidence tail. After localization the proof applies the actual unbounded PAC and integrates its rescaled tail, keeping only the coarse d-squared factor.
+
+dim:physical-best-step
+  Lean: LastIterate.Illustrations.physical_best_step; LastIterate.Illustrations.physical_tuned_witness; LastIterate.Illustrations.physical_rate_le_formula
+  Positive n,d,D,G. The same rate holds below the gap of a deterministic full-space example for each step and below the infimum over all positive steps of the actual worst mean. The actual deterministic/full-space stationary-selector lower bound is stronger than the new explicit eta G squared height term and gives the optimized lower bound; the separate deterministic upper comparisons are cited literature context.
+
+refine:interval-records
+  Lean: LastIterate.Refinement.IntervalRecords.live_count; LastIterate.Refinement.IntervalRecords.live_separation; LastIterate.Refinement.IntervalRecords.live_union; LastIterate.Refinement.MultiIntervals.union_separated; LastIterate.Refinement.MultiIntervals.unionGrid_mem; LastIterate.Refinement.MultiIntervals.union_count; LastIterate.Refinement.ordered_selection_pairs
+  The new union and separation/count statement allows several intervals at the same date; the consecutive selection requirements imply the pairwise conditions. The general union of predictable grids allows multiple selected intervals at one date; the existing one-interval record construction remains a special case.
+
+prop:average-confidence
+  Lean: LastIterate.ConfidenceScalar.average_confidence
+  All adapted one-step trajectories of one law-blind seeded rule, same observation space [-1,1], c=1/32. Public half-line, full observation interval [-1,1], W0=D, common seed and step measurable before the sample, adapted trajectories and simultaneous comparator inequality for all laws with zero optimal. The two exact laws yield c=1/32 and the stated confidence alternatives.
+
+avg-conf:slow
+  Lean: LastIterate.ConfidenceScalar.slow_ray_path; LastIterate.ConfidenceScalar.average_ge
+  Exact deterministic path and old-iterate average lower bound. The deterministic comparator bound and arithmetic average lower bound are proved for arbitrary realized constant eta and simultaneous one-step inequalities.
+
+avg-conf:adverse
+  Lean: LastIterate.ConfidenceScalar.negative_ray_prefix; LastIterate.ConfidenceScalar.arithmetic_average; LastIterate.ConfidenceScalar.seeded_adverse
+  Exact displacement and prefix event, independent of step. Actual independent seeded product probability, exact negative-slope movement, and the n old-iterate arithmetic average; no terminal iterate is inserted.
+
+prop:constant-confidence
+  Lean: LastIterate.ConstantConfidence.constant_confidence_cost
+  Actual infimum over public-input step laws for both actual algorithms, eventual uniform two-sided comparisons. Uniform cost is an infimum over step laws indexed only by the public problem; covers both method predicates, every adapted path and every admissible supporting slope, all bounded instances, both confidence ranges, with one upper constant per d and numerical lower constant 1/128.
+
+constant-conf:upper
+  Lean: LastIterate.ConstantConfidence.fixed_bounded_probability; LastIterate.ConstantConfidence.polynomial_calibration; LastIterate.ConstantConfidence.full_calibration
+  Both exact step choices and log-region arithmetic. The main PAC applied to the same fixed-law trajectory plus the deterministic diameter cap. Both deterministic step choices are realized by public policies.
+
+constant-conf:lower
+  Lean: LastIterate.ConstantConfidence.policy_lower_at_k; LastIterate.ConstantConfidence.affineRun_actual; LastIterate.ConfidenceScalar.bounded_lower_at_k
+  Same median split and exact two observation laws/strict probability events. Any positive step distribution is realized by an actual seed on the common interval; both methods have the clipped affine update and the same two hidden law choices. Strict tail event rules out any smaller uniform factor.
+
+constant-conf:grids
+  Lean: LastIterate.ConstantConfidence.polynomial_grid; LastIterate.ConstantConfidence.full_grid
+  Exact floors and both confidence levels, no asymptotic assumption left unproved. The two literal floors are selected as in the manuscript. The two confidence alternatives are in the respective ranges and the root comparisons give the eventual rate.
+
+intro:average-conf
+  Lean: LastIterate.ConfidenceScalar.average_confidence
+  Same result as the appendix proposition. Exact proposition on the unbounded domain, not a bound for only deterministic eta.
+
+intro:constant-conf
+  Lean: LastIterate.ConstantConfidence.constant_confidence_cost
+  Same result as the appendix proposition. The actual bounded class and both methods, not optimization of an upper bound alone.
+
+cor:classical
+  Lean: LastIterate.ClassicalSteps.classical_methods
+  Both actual public methods exist. Universal last-iterate results with the two prescribed steps, all confidence levels, unrestricted minimax and positive fixed-step worst-case comparisons. Follows main and thm:sharp. The classical-methods theorem proves stronger fixed, tuned and worst-case results, while this source node asserts their inheritance only.
+
+aux:excursion
+  Lean: LastIterate.Manuscript.aux_excursion
+  The same nearest feasible minimizer, all n+1 actual iterates, all a>=2; the Lean bound even uses the closed exceedance event and the explicit constants 1 and 9/512.
+
+aux:bounded
+  Lean: LastIterate.Manuscript.aux_bounded
+  Both the exact displayed mean and confidence bounds with a single universal constant. Sample law, adaptation, simultaneous steps and diameter B are unchanged.
+
+aux:checkpoint
+  Lean: LastIterate.Manuscript.aux_checkpoint
+  The same deterministic starting date and remaining horizon, actual population orbit, maximum variation through h and residual at h, with the same dependence on N/k.
+
+aux:tail-geometry
+  Lean: LastIterate.Manuscript.aux_tail_geometry
+  The actual m=6d comparison path with the stated risk, bank, angular and variation conditions cannot have terminal forecast above 4L.
+
+aux:envelope-row
+  Lean: LastIterate.Manuscript.aux_envelope_row
+  Actual v,m,y and envelope/support rows for any selected cell. Both explicit errors are nonnegative and their conditional sum, and each of the three fourth moments, are bounded using the p=2 and p=4 cases.
+
+aux:envelope-pairs
+  Lean: LastIterate.Refinement.multi_grid_pairs
+  Conditional and unconditional pair sum over the entire union of every opened grid, including singleton records; the actual energy proof uses this bound. Full union of all selected lags; actual row products and conditional cancellation, not independence of terminal vectors. Both unconditional and initial-stopped-history bounds count every opened grid, even a singleton.
+
+aux:hinge-statistical-lower
+  Lean: LastIterate.Manuscript.aux_hinge_statistical_lower
+  Exact two regimes DG<=2 or d>=2, true hinge-instance infima over full learners and the same numerical rates (1/64 and 1/16).

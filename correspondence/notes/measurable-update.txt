@@ -1,0 +1,40 @@
+Measurable update
+=================
+
+Hypotheses: a nonempty closed convex domain in finite-dimensional real
+Euclidean space, a positive stepsize, previous iterate known to the learner,
+and a finite jointly measurable random model. On a good sample the model is
+l.s.c. and convex, between the stated lower cone and the actual sample loss.
+No boundary continuity or population minimizer is assumed for the model.
+
+1. ProxExistence: on a good sample coercivity confines the search to a compact
+   ball; l.s.c. yields an exact minimizer. The proximal three-point inequality
+   implies uniqueness. This alone would not imply an adapted random update.
+2. exists_relInterior_search: use a fixed dense sequence of the relative
+   interior. For a boundary comparator x, mix it with an interior point with
+   arbitrarily small positive weight. Convexity bounds the model's increase,
+   and the quadratic penalty is continuous. At the mixed point the model
+   is continuous relative to the relative interior, so a countable test
+   point attains any strict objective threshold above the value at x.
+3. prefixChoice: among the first n+1 tests keep the earlier index in a tie.
+   The index and the selected point are measurable on the learner's actual
+   sigma-field. As the search grows, every objective threshold above the
+   minimum is eventually met. Three-point optimality bounds the squared
+   distance to the true minimizer by 2 eta times the remaining objective
+   gap; these measurable approximations converge to the unique update.
+4. exists_measurable_modelStep uses their measurable limit with a default on
+   nonconvergence. It equals the exact minimizer on every good sample, even
+   if the model assumptions hold only almost surely. This constructs a
+   measurable version without requiring the sigma-field to be complete.
+5. exists_adapted_model_path starts at the deterministic hypothesis and
+   iterates this construction with each next sigma-field, using monotonicity
+   of the history to make the previous iterate measurable there. The path
+   is extended constantly after the finite horizon; this places no extra
+   distributional or model assumptions on unobserved times.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+update:wellposed
+  Lean: LastIterate.exists_relInterior_search; LastIterate.exists_measurable_modelStep; LastIterate.exists_adapted_model_path
+  A fixed countable search in the relative interior, convergence by the three-point inequality, and finite induction construct measurable exact updates on the original sigma-fields. Valid on every realization with the manuscript model bounds; no completion or measurable-good-set assumption. Set each information sigma-field equal to sample-and-seed history; Fin n is represented by indices i<n. The path is measurable without completing that sigma-field and its update is unique on every good realization, hence almost surely as in the paper. The countable search uses the relative, not ambient, interior.

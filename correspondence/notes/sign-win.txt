@@ -1,0 +1,37 @@
+Sign win
+========
+
+Signs/Crossing.lean computes the finite walk's maximum recursively, including
+the empty prefix, on the explicit independent product law. crossing is the
+actual probability of strictly exceeding the level. Fubini splits off one
+fresh coordinate. The finite Doob argument for the positive part is proved
+by conditioning on the next increment until the first crossing: the terminal
+positive-part expectation dominates the capital already attained, by
+centering/Jensen. Its expectation at zero equals E|S_n|/2. Monotonicity
+from the growth module therefore gives a conditional fresh-window crossing
+probability <=1/2 for all remaining lengths. On the first crossing of level H,
+the position is <=H+1 a.s.; using the fresh bound there and conditioning on
+one more increment before crossing H proves the restart inequality, without
+assuming independence at random indices. Its induction yields the claimed
+geometric maximal tail 2^-r at r(a+1).
+
+Signs/Win.lean integrates the geometric tail on the finite arithmetic
+layers with weights 2r+1. The sum of (2r+1)2^-r over the finite layers is
+at most 6. Positive terminal values are bounded by n a.s. because each of
+the n increments is <=1 a.s.; this justifies all squared integrals despite
+the possibly unbounded negative tail. Hence E[(S_n)_+^2]<=6(a+1)^2<=24a^2.
+paley_zygmund_bound proves the usual second-moment/threshold inequality by
+the quadratic Cauchy–Schwarz bound on the threshold event. At threshold
+E[(S_n)_+]/2=a/4 this gives the displayed numerical p.
+
+The vector endpoint pushes the true Borel vector law forward along its
+continuous linear projection; iIndepFun and the finite joint HasLaw formula
+transfer the probability back to the given experiment. Nothing here asserts
+the later simultaneous sign:theorem.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sign:win
+  Lean: LastIterate.Signs.sign_win_projection_fin
+  Probability at least 1/384 for the quarter-mean directional win, with the true essential-supremum normalization and no finite-variance input. Product-law first crossing, overshoot and restart give the second moment needed for Paley–Zygmund. Under essential projection supremum one and absolute-sum expectation at least one, the probability of a positive projection at least one quarter of that absolute expectation is at least 1/384 for the fixed direction.

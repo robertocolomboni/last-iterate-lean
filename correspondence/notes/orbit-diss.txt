@@ -1,0 +1,52 @@
+Orbit diss
+==========
+
+The export LastIterate.FiniteSampleRun.orbit_diss in Tracking/Diss.lean
+uses the original finite normalized sample-prox run, the raw centered
+population loss assumptions, closed convex feasible set, positive step,
+stopping time σ, and a strictly positive Fσ-measurable integer K with
+σ+K≤n. The population objective is constructed by p.proxObjective; none of
+the residual, tracking, motion, moment or recursion bounds are hypotheses.
+The theorem states the three separate conditional Lp-norm conclusions
+simultaneously, for each real p≥2, with universal C=7600. The stopped
+stronger maximum estimate is FiniteSampleRun.orbit_diss_max.
+
+Proof components:
+* Displacement.lean: scalar norm of x-prox_t x is 1-Lipschitz, monotone in
+  positive t, at most t*slope at a feasible point with a support, and has
+  the short-step bound at the end of a 36-times-longer proximal orbit.
+  Positive-step equality of the total displacement definition is proved.
+* Lookback.lean: implements actual integer lags 36^j m, cumulative span,
+  halting with k≤N≤38k, exact β=log(2)/log(36) and geometric discount.
+* DissPath.lean: pathwise normalized lookback contraction 1/2 and unwind
+  from the last admissible lag. Contains both a deterministic window-motion
+  estimate and the residual inequality. Fits every observed path.
+* CondBounds.lean and DissAggregate.lean: deterministic future-window
+  tracking moments conditioned in the earlier sigma-algebra, plus finite
+  weighted conditional domination by a RANDOM majorant. Derived using
+  convexity, actual integrability and conditional expectation monotonicity.
+* DissSize.lean: actual finite supremum of distances, two actual Moreau
+  displacements, their max, measurability, and deterministic a.e. size cap
+  for integrability. Cap is not a stochastic-rate hypothesis.
+* DissWindow.lean: combines the above and tracking to obtain the fixed-
+  window p-th moment retaining the F_s-measurable starting displacement.
+* DissStopped.lean: integrable scalar-field selection, restricted conditional
+  expectations on each (σ,K) cell, countable recombination; applies to the
+  p-th power and takes a 1/p power. The final theorem really conditions at
+  Fσ and does not substitute random indices in a fixed-window inequality.
+* Diss.lean: passes to each quantity by monotonicity of conditional powers;
+  the second quantity has W_n literally. The maximum covers all dates
+  i=n-K,...,n, i.e. an inclusive index j=0,...,K.
+
+Scope: as in this appendix G=1; no dimension bound enters this lemma.
+The number 7600 is universal and deliberately not optimized. Holds without
+standard-Borel assumptions on the sample space. The a.e. set may depend on
+p, exactly as in a conditional Lp statement for each p. This lemma does
+not by itself establish orbit:variation, orbit:steep, or the final risk.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+orbit:diss
+  Lean: LastIterate.FiniteSampleRun.orbit_diss
+  All three conditional moment inequalities for sigma a stopping time and positive K measurable there. Keeps the original initial residual multiplied by (K/(n-sigma))^beta, beta=log(2)/log(36), universal C=7600. No fixed-start or deterministic-lag replacement. For the normalized data take the paper's stopping time, its information-measurable positive m, and N=n-s. All three actual final-window quantities have the stated conditional Lp norm, retaining the same discounted initial residual and the same beta. The numerical 7600 instantiates a universal constant, not a change to an explicit coefficient.

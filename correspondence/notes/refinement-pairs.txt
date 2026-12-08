@@ -1,0 +1,69 @@
+Refinement pairs
+================
+
+Indices are the positive integer lags in all grids opened by the protocol,
+even if their candidates are later rejected. In chronological order the prior
+lag M is numerically larger than the later lag N. S = GridRecords.live is a
+random finite subset of [1,n]. The usable factor-two separation is required
+between all distinct elements of S, not merely within each grid. At this level
+the protocol supplies separation and |S|≤cap; neither is inferred from a cap
+on the number of eventually accepted comparisons.
+
+distinct_row_test tests the later supporting inequality at precisely
+the earlier average of the same loss. The exact multiplier is (ω/N)√N/√M.
+Only subsequently drop the nonnegative h_N−h_M. SeparatedLags sums this weight
+in each direction (each sum ≤3) to give |product| ≤ signed product plus a total
+charge 6 Σ(C+E). Products and averages are not truncated.
+
+SignedPairs rewrites the entire selected signed noise sum as a
+fixed finite array. Each entry uses terminal_signed_replacement, not an
+independence claim for the terminal residual. The remaining term is bounded
+by 3/√N times the actual terminal displacement norm times the noise norm.
+conditional_signed_pairs supplies the one-sided inequality used in the pair assembly. The two-sided intermediate assertion, with the absolute value outside the signed conditional mean, is conditional_abs_signed_pairs (see refinement-pair-moments.txt). Neither argument assumes independence of the terminal displacement.
+
+stopped_open_eq proves a localized tower identity tested on sets
+in the initial stopped field. On an opening event E at time s, τ≤s; this
+is not assumed on its complement. A lag contributes at its first opening
+even in case of repeated records. The first-open partition makes summing
+reveal-time moment bounds legitimate when the number of selected lags is
+random. Finally expand the square of the sum of all lag vectors to handle
+the subtracted self-products. conditional_original_pairs gives Eτ Σ|<v,y>|
+≤K cap when the actual local conditional cost is at most K at reveal. Its
+cost is the correlated terminal product plus ‖v‖²/2 plus 6(C+E). Integrability
+of the pair sums is proved from L² adapted coordinates; no pair-size estimate
+is assumed. The two support rows and the combined local norm/error
+budget are premises of this theorem. Refinement/RunRows derives the
+pathwise rows from the actual learner. Refinement/RunPairs subsequently
+discharges these and the local costs for the displayed manuscript pair
+inequality; see refinement-pair-moments.txt. The energy estimate then uses the interval grids and conditional envelope increments.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:geometric-weights
+  Lean: LastIterate.Refinement.row_weight; LastIterate.Refinement.column_weight
+  Both geometric weight sums bounded by three, including gaps between different grids. Take the finite set of distinct lags from all started grids; no particular value of the common ratio is required besides factor-two separation.
+
+refine:cross-rows
+  Lean: LastIterate.Refinement.distinct_row_test; LastIterate.Refinement.distinct_rows_absolute
+  Exact original inner product and constant six, conditional on the actual two inequalities for a common loss. The exact cross-lag row coefficient is retained before dropping the nonnegative envelope difference; absolute-value costs are the sum of the two negative-part charges.
+
+refine:terminal-coefficient
+  Lean: LastIterate.Refinement.GridRecords.terminal_coefficient; LastIterate.Refinement.GridRecords.terminal_noise_bound
+  Exact sum over earlier live lags and the remaining terminal displacement, norm bound three. A uniform bound three follows for all factor-two separated finite lag sets; the theorem also keeps the actual terminal displacement vector.
+
+refine:signed-pairs
+  Lean: LastIterate.Refinement.GridRecords.conditional_signed_pairs
+  One-sided signed sum bound needed by the absolute-pair argument; no claim here of an independent terminal term or of a separate reverse one-sided bound. For the explicitly scoped upper inequality: true stopped conditional expectation, normalized noise, and joint terminal residual product. The magnitude statement is conditional_abs_signed_pairs.
+
+refine:opening-charge
+  Lean: LastIterate.Refinement.GridRecords.stopped_opening_charge
+  The localized tower and unique first reveal give a conditional sum up to the actual random count of distinct started lags. First-open partition permits the same lag in multiple opened grids. Stopping before the reveal is needed only on its actual opening event.
+
+refine:self-products
+  Lean: LastIterate.Refinement.pair_self_lower
+  The exact half-square bound follows from the nonnegative squared norm of the sum of the untruncated vectors. Expand the squared norm of the sum of all individual lag vectors; every distinct earlier-later pair is counted exactly once.
+
+refine:pair-assembly
+  Lean: LastIterate.Refinement.GridRecords.conditional_original_pairs
+  Produces the true conditional bound from two support rows and reveal-time norm/error moments. The inputs are supplied by the row and local moment estimates. Scoped conditional implication given the row inequalities and their local conditional charges, not a stand-in for constructing the support rows or proving the boxed energy estimate.

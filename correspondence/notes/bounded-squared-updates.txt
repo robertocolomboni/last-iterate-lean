@@ -1,0 +1,46 @@
+Bounded squared updates
+=======================
+
+The Euclidean projection is applied to x-eta*grad itself. For the implicit
+step the positive quadratic form is norm(v)^2+eta*inner(feature,v)^2,
+and the unconstrained point is shifted by the normalized residual times
+the current feature. metric_identity and metric_minimizer give exact
+equivalence to sample proximal minimization. If that point is feasible
+it is already the constrained solution. No convex projection in another
+metric is substituted and no arbitrary boundary subgradient is silently
+identified with the actual gradient.
+
+For a real prescribed stationary rule at this public regression problem,
+prescribed_family inserts precisely this rule in a single public classical
+learner for all hidden laws; the generic choice on all other public inputs
+is measurable there too. Thus the two tuned risk bounds are an actual
+specialization of classical_methods. Rules are chosen before seed and
+sample law; the output is the actual terminal state on the canonical iid
+experiment. For arbitrary positive eta, fixed_rule_rates uses the user's
+initial D, not an enlarged D=2S, if a smaller distance certificate exists.
+Only the upper bounds specialize law-by-law. No fixed-step lower bound or
+all-law statistical minimax lower bound is asserted for a particular law.
+degenerate_gap covers S=0 and L(LS+B)=0 without a division by that scale.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+app:squared-calculus
+  Lean: LastIterate.Applications.Squared.frechet_gradient; LastIterate.Applications.Squared.slope_bound; LastIterate.Applications.Squared.implicit_residual; LastIterate.Applications.Squared.stationarity; LastIterate.Applications.Squared.metric_minimizer; LastIterate.Applications.Squared.metric_pos; LastIterate.Applications.Squared.feasible_implicit
+  The actual squared loss has the stated gradient, explicit rescaled proximal direction, and constrained minimization in the positive rank-one metric, not Euclidean clipping. The metric is I+eta aa*, the test vector is the unconstrained residual-normalized step, and feasibility alone makes it the minimizer; neither a Euclidean clipping claim nor an unrestricted G-Lipschitz bound is used.
+
+app:squared-domain
+  Lean: LastIterate.Applications.Squared.population
+  On the full feature ball times response interval the loss is measurable jointly, integrable at a feasible anchor and L(LS+B)-Lipschitz on H. All laws on the full bounded observations and all feasible w of norm at most S: the on-H gradient norm bound is L(LS+B), with an integrable anchor. No assumption that losses are bounded outside H.
+
+app:squared-rules
+  Lean: LastIterate.Applications.Squared.kernels; LastIterate.Applications.Squared.public_step
+  Construct both actual measurable, law-independent updates: the projected gradient itself and the rank-one-metric projected implicit point. Both kernels are measurable for each fixed public input before choosing a law. The flag selects the actual projected gradient or the exact constrained sample prox, not merely a choice of a generic boundary support.
+
+app:squared-fixed
+  Lean: LastIterate.Applications.Squared.fixed_rule_rates; LastIterate.Applications.Squared.degenerate_gap
+  At arbitrary positive step the same procedures have the fixed-class upper bounds with the actual initial-distance parameter, and excess is identically zero for zero slope or singleton radius. The fixed-d constant precedes n, eta, the law and algorithm branch; uses the certified initial minimizer distance D. The zero loss-slope and singleton-radius cases have identically zero gap.
+
+app:squared
+  Lean: LastIterate.Applications.Squared.squared_application; LastIterate.Applications.Squared.rule_rates
+  For every hidden law on the original sample ball and interval, the two actual last iterates relative to the best feasible predictor attain the tuned expectation and confidence bounds of the classical corollary. The domain can be any bounded nonempty closed convex subset, not necessarily the whole parameter ball. Both displayed algorithms use the actual data gradient or metric-rescaled implicit update. Their rates follow on the original canonical iid law via the public-input classical result.

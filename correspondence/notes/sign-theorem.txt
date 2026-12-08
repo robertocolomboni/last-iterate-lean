@@ -1,0 +1,85 @@
+Sign theorem
+============
+
+Endpoints:
+  LastIterate.Signs.sign_theorem_complete         Signs/Complete.lean
+    Entire boxed statement; a single (c,C,alpha,Q) carries the three explicit
+    OneSidedSignConclusions projections fixedDates, conditionalDates,
+    reversedSuffixes. Each universally quantifies the original probability
+    space and actual data. The same canonical finite-product-space constants
+    are transferred to arbitrary sample universes, without three choices.
+  LastIterate.Signs.sign_theorem                  Signs/Theorem.lean
+  LastIterate.Signs.sign_theorem_finite           Signs/Theorem.lean
+  LastIterate.Signs.FiniteSignBound.suffix        Signs/Suffix.lean
+  LastIterate.Signs.FiniteSignBound.independent_dates
+  LastIterate.Signs.FiniteSignBound.independent_dates_sequence
+                                                 Signs/RandomDates.lean
+
+The leading quantifiers choose numerical c,C,alpha>0 and integer Q>=8,
+before q, r, law, sample space, date windows, t, or direction. Hypotheses
+are independent copies of a centered Bochner-integrable Euclidean vector,
+t real >=1, r>=C(q+1), and t Q^i <= k_i < 2t Q^i (i here zero-based).
+Outside ONE measurable event of failure probability <=exp(-cr), the cardinality
+of actual prefix dates with -b_X(v) <= <v,S_{k_i}> is >=alpha*r for EVERY
+direction with b_X(v)<top, including b=0. The upper support and threshold
+are extended reals in the statement. No bounded support is imposed on
+increments and no L2 hypothesis is used. The finite version needs no
+infinite extension of its iid supply. FiniteSignBound is defined by this
+full conclusion; sign_theorem_finite proves its existence and the addenda
+use those very same constants.
+
+DateBlocks / DateGeometry / DateSamples:
+* Identify regrouping a finite product by its dependent disjoint row blocks,
+  prove joint independence of the resulting actual row sums, their exact
+  projected masses, and their positive small-ball bound from sign:win.
+* Prove subadditivity of projected first absolute moments by splitting the
+  original sum. Use first-moment monotonicity and sign:growth, the true
+  date spacings, and increasing block lengths to bound each row's projected
+  mass between half and all of its date-prefix scale.
+
+EffectiveDirections:
+* A finite essential supremum b is real and nonnegative by centeredness.
+  b=0 forces zero mean absolute projection. The finite-dimensional L1
+  envelope ensures all zero-mass directions annihilate all sample scores
+  on ONE event, the role of the orthogonal complement of the effective
+  span; there is no intersection of uncontrolled direction-indexed null
+  sets. All remaining directions are normalized by dividing by b. Only
+  the a.s. cap <=1 is needed for sign:win on the normalized law.
+
+ExceptionalDates / PrefixEstimates / MidpointCounts / DateConstants:
+* Choose Q=L^4, L an integer >=8; the printed quarter powers become integer
+  powers L^(j-i). Charge an earlier row's exceptional dates to their last
+  distance; #exceptional*log L <= sum_i log max(1,L_i).
+* At nonexceptional j, sum the earlier contributions: 16 bounds K sqrt(2)
+  with K=8; the geometric remainder is <=2/L. Choose L so this is at most
+  gamma_1 a_{k_j}/4. Passing regular late rows yield nonnegative prefixes.
+* With the source midpoint h=ceil(r/2), apply sign:rows to the tail exactly
+  when the midpoint row mass is >=1; discard at most pr/16 exceptional
+  dates from >=pr/8 passing rows.
+* Otherwise the midpoint prefix scale is <2. In the first floor(h/2)
+  dates, 4(h-j)>=r. The same sign:products event controls every L_i by
+  exp(C0*r), so |prefix|<=1 at all those dates once L is chosen. At least
+  r/8 dates remain. Both numerical conditions on L, minimum r, and the
+  union of the two failure tails are proved, not assumed.
+* Nested.lean combines both cases at p=1/384, gamma=1/4 and alpha=p/16.
+  A rescaling equality returns the original thresholds for every direction.
+
+Addenda:
+* Suffix.lean proves a finite reversal identifies prefix sums with the
+  sums over the true terminal intervals of the original sequence.
+* RandomDates.lean constructs countably many measurable sample-law events
+  for eligible integer date vectors; independence gives the conditional
+  fiber probability via Fubini (condExp_independent_pair). Pullback may be
+  only null-measurable for merely integrable maps; a measurable superset
+  with equal probability, plus the null set of invalid dates, preserves
+  the conclusion. The full-sequence form derives the uniform finite cut
+  from the geometric windows rather than assuming it. Conditioning is a
+  genuine conditional-expectation inequality on the sigma-field of the
+  observed dates, not merely an unconditional average.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sign:theorem
+  Lean: LastIterate.Signs.sign_theorem_complete
+  One choice of c,C,alpha and integer Q works for fixed dates, the conditional failure indicator given independent random dates and genuine reversed suffix sums. All directions with b(v)<infinity are controlled simultaneously under arbitrary integrable centered iid laws. Take the indexed row vectors, full iid sequence and deterministic or independent random dates on the given probability space. All three variants use the same constants. Prefixes and suffixes count genuine sample sums, with the extended-real essential supremum including the zero-support case.

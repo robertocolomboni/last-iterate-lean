@@ -1,0 +1,52 @@
+Fresh sample
+============
+
+Proof DAG:
+  1. For measurable independent T,S and a measurable real F on their
+     product, the joint law is the product of the marginal laws. Integrability
+     of F(T,S) under P therefore implies product-law integrability.
+  2. The candidate g(T) averages F(T,z) against the marginal law of S. It is
+     history measurable by measurability of parameter integrals and integrable
+     by Fubini. Every event in comap(T) is T⁻¹(t). Pullback of t × univ under
+     (T,S) is exactly that event; Fubini on this rectangle proves matching
+     integrals there. The uniqueness theorem for conditional expectation then
+     yields condExp_independent_pair, not just an equality of expectations.
+  3. Taking T = id into the same underlying sample space equipped with the
+     past σ-algebra gives condExp_fresh_sample. It works even if the past is
+     not countably generated and S takes values in an arbitrary measurable
+     space; no standard-Borel sample space or regular conditional law is used.
+  4. Use F(ω,z)=loss(W(ω),z)-loss(u,z) with W past-measurable, feasible by its
+     subtype. Loss measurability on H × Z suffices. Both slices are integrable
+     under the sample marginal by the anchor theorem, so their integral is
+     the difference of population risks. For an actual minimizer u this is
+     the excess risk by the attained-infimum theorem. This gives
+     PopulationLossOn.condExp_loss_sub_eq_excessRisk; integrating gives
+     integral_excessRisk_eq_integral_loss_sub. Integrability of excess risk
+     follows from integrable_condExp via integrable_excessRisk_fresh.
+  5. The integrability input in 1 and 4 is only the observed loss difference,
+     not the two raw losses along a random trajectory. The separately proved
+     integrable_loss_sub_of_dist_bound obtains it from a deterministic a.s.
+     bound on comparator distance and the manuscript's sample Lipschitz bound.
+
+Application / boundary: the specialization takes Measurable S, marginal
+P.map S = μ, the actual σ-algebra independence Indep m (comap S mZ) P, and
+Measurable[m] W, not an asserted conditional mean or asserted product law.
+This module does not derive independence from a specific i.i.d. index family,
+construct random iterates or establish their measurability from argmin data.
+It does not require bounded individual losses, finite-dimensionality, or an
+interchange of an infimum with an expectation.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+avg:integrable
+  Lean: LastIterate.integrable_sample_gap
+  Lipschitz sample gap bounded in terms of actual motion. This is integrability, not a PAC excursion lemma. The observed difference, not either absolute loss along the random path, is integrable by the Lipschitz radius bound.
+
+avg:history
+  Lean: LastIterate.sampleHistory_indep
+  Finite-prefix independence from iid observations and independence of the seed from the whole sample. Not a stopping-time extension. The independent seed sigma-field and mutual independence of the finite IID sample imply next-draw independence of the entire old prefix. Pairwise independence is not substituted.
+
+avg:fresh
+  Lean: LastIterate.FiniteSampleRun.observed_increment
+  Actual finite experiment: derives integrability from motion, fresh independence from iid observations and an independent seed, then identifies the conditional expectation. The old iterate is measurable at the indicated history; conditional integration against the actual sample law yields the excess above the chosen fixed population minimizer.

@@ -1,0 +1,15 @@
+One step
+========
+
+The starting point is minimization of the actual model plus the quadratic penalty, not the one-step inequality as a premise. On the segment from its minimizer to a feasible comparator, convexity and the squared-norm identity imply the strong-convexity gap, after taking the mixing coefficient to zero. Rearranging, using the samplewise two-sided model condition, and completing the square give the bound with coefficient eta^2 G^2. The event is fixed before quantifying over comparators: even a future-dependent comparator can be tested on that event without intersecting uncountably many probability-one sets.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+trajectory:motion
+  Lean: LastIterate.HasSteps.motion; LastIterate.modelSteps_ae
+  Single-step motion and transfer from AE proximal model runs. The pathwise theorem does not require a particular learner. Use the old iterate as comparator on the simultaneous event; nonnegative step and slope give the unsquared displacement bound ηG. No fresh independence is used here.
+
+models
+  Lean: LastIterate.one_step; LastIterate.one_step_ae
+  For given model minimizers; AE is outside all times and feasible comparators. Does not itself construct an adapted random minimizer. Instantiate the Hilbert space by Euclidean d-space, the abstract sample and model by the current observation and rule, and the model-step fields by feasibility, convexity, actual update and the two model inequalities. Independence and adaptation are unnecessary here. The exact eta^2 G^2 remainder and the simultaneous almost-sure quantifiers are unchanged.

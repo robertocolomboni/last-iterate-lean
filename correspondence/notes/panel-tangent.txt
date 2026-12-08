@@ -1,0 +1,117 @@
+Panel tangent
+=============
+
+Specialize E to Euclidean d-space. The input is the manuscript's original
+probability law and sample loss, not a pre-selected vector oracle. H is
+bounded, closed and convex; its nonemptiness already follows from the
+integrable anchor in PopulationLossOn. The fixed finite set consists of
+points of H. The Borel map pick takes v0 only. Its fields h(a,.) are Borel
+on the original data space, bounded by one and support the ORIGINAL sample
+loss at a, simultaneously for all w in H. The mean is its Bochner
+integral under the original law. Both sides of the displayed affine
+sandwich hold for every comparator with the coefficient exactly 3.
+Nothing about independence is needed until this lemma is used at a
+pre-sample choice. The theorem does not purport to prove that application.
+
+1. SampleLaw, Extension: normalize at the fixed reference, use the uniform
+metric on C(H,R), a countable-dense evaluation criterion, Arzela-Ascoli
+and the actual pushforward measure. Uniform limit functions need not be
+sample outcomes: their Lipschitz and convex properties are proved by
+closed constraints. The infimal extension is convex and jointly continuous
+in point and parameter. See sample-extension.txt for the construction.
+2. AnchorSupports and Selection: the whole global subdifferential is in
+the unit ball (test at a+g). Global supports exist by the proved
+bounded relative-support existence on the full space, via Moreau gradients.
+Its graph is an intersection of closed inequalities. A Borel maximizer
+is constructed for every fixed test direction over the full compact fiber.
+We prove the needed measurable-maximum result rather than postulate a
+choice axiom about measurable functions. The observation space is arbitrary.
+3. WeakCompact: a.e. constrained L² classes are convex and norm-closed
+(an L² limit has an a.e. convergent subsequence), bounded, hence weakly
+compact by Hilbert reflexivity and Banach-Alaoglu. The Bochner integral
+is a bounded linear map, norm at most one on this probability space.
+Weak continuity and finite dimensionality of the target show its image
+itself is compact; no closure of unattained mean supports is substituted.
+4. Directional, MeanExtension and Interchange: near-point supporting
+planes sandwich the positive difference quotients. Any subsequential
+limit of the bounded near-point slopes supports the loss at the anchor.
+The fixed-direction measurable maximizer attains the limiting scalar.
+It suffices to test steps 1/(i+1), rather than name the derivative on
+the entire right-hand filter: every global population support bounds
+each such quotient from below and this single common sequence already
+separates all competing supports. The uniform bound ||v|| permits dominated
+convergence before the integral. The extended mean agrees with the true
+risk on H. Integration proves one inclusion. Hahn-Banach separation and
+the maximizing selection prove the converse: every global mean-risk
+support lies in the set of actual integrals. No differentiation under an
+unjustified envelope or equality of two different extensions is assumed.
+5. NormalCone and AnchorMean: we prove the needed indicator sum rule
+by separating the open epigraph of the finite continuous mean extension
+from the graph of the given relative support over H. The vertical
+coefficient is nonzero (evaluate one unit above the contact point);
+normalizing it yields the ambient support and the remaining outward
+normal. Conversely, adding any outward normal preserves the relative
+supporting inequality. Applying the decomposition to a minimum-norm
+RELATIVE support gives the paper's lower bound. The mean vector itself
+need not be a minimum-norm support. The L² representative is repaired
+on a measurable null superset using a second selector before composition
+with the actual sample map, so the output supports every sample.
+6. FiniteAnchors and Forecast.Slope: the relative minimum-slope
+sublevels are closed by compact projection, hence the slope is Borel.
+Its graph is merely totally bounded (we never assume it is closed).
+Take centers on the graph at radius min(epsilon,epsilon/(1+diam H))
+and select the first admissible center in a fixed enumeration.
+This possibly finer net obeys both paper tolerances. The 3 epsilon
+terms cover population-value change, new distance and change in slope.
+Finite choices and all sample fields precede the choice of v0.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+panel:sample-law
+  Lean: LastIterate.Panel.sampleMap_compact_closure; LastIterate.Panel.sampleParameter_hasLaw; LastIterate.Panel.sampleSpace_extension_convex; LastIterate.Panel.parameterExtension_continuous
+  Actual pushforward of the paper's law to the compact uniform closure, even when the original observation space is only measurable. All limit functions preserve the required properties. Center on the actual compact feasible domain, push the random continuous function into its compact closure, and transfer its law. Convexity and joint continuity also hold for limiting functions that are not realized samples.
+
+panel:fibers
+  Lean: LastIterate.Panel.supportFiber_closed_graph; LastIterate.Panel.supportFiber_nonempty; LastIterate.Panel.global_support_norm_le
+  At each fixed ambient anchor, all global supporting vectors lie in the unit ball; the graph is closed over the space of normalized sample losses. Closed sections of this compact ball are compact. At each fixed anchor the global supporting-vector graph is closed, its fibers nonempty and contained in the closed unit ball. Compactness follows here in finite dimension; relative boundary normals are not claimed to be bounded.
+
+panel:l2
+  Lean: LastIterate.Panel.weak_compact_selections; LastIterate.Panel.selectionSet_convex
+  The generic result covers any closed convex uniformly bounded fibers on a probability space. L² is not assumed finite dimensional. Nonemptiness for the particular subgradients requires a selector. Convex norm-closed selections are L2 equivalence classes satisfying the fiber constraint almost everywhere. The unit bound under the probability measure makes the selection set bounded and hence weakly compact in the Hilbert space.
+
+panel:mean-compact
+  Lean: LastIterate.Panel.compact_means
+  The set of integrals itself is compact, via weak continuity of the bounded linear map and finite dimensionality of the target. Integration on L2 is bounded linear and weakly continuous; its image on the weakly compact selection set is compact in finite-dimensional target norm. No pointwise compactness of an arbitrary sequence of selectors is assumed.
+
+panel:argmax
+  Lean: LastIterate.Panel.exists_measurable_directional_support
+  For each direction the Borel choice maximizes over the entire ambient subdifferential, not a discrete subset. The choice is defined everywhere on the actual compactum. Fix anchor and test direction first. A Borel selector on the compact sample-parameter space attains the true support maximum in that direction at every parameter; simultaneous selection over all directions is not required.
+
+panel:direction-test
+  Lean: LastIterate.Panel.testQuot_tendsto; LastIterate.Panel.testQuot_bound
+  The positive test sequence reciprocal(i+1) suffices to identify the supporting derivative. Convexity and bounded supports suffice; no differentiability premise. Positive difference quotients for the actual extension converge to the directional support maximum with absolute bound by the norm of the direction; this supplies domination for passage to the mean.
+
+panel:mean-agrees
+  Lean: LastIterate.Panel.meanExtension_agrees
+  Uses the original pushforward law and integrability at each feasible x, not merely abstract equality in distribution. Integrate the centered extension and restore the genuine integrable anchor offset. On every feasible point the resulting ambient mean extension agrees with populationRisk, not just up to an unspecified constant.
+
+panel:anchor-plane
+  Lean: LastIterate.Panel.anchor_mean_plane
+  The same mean of actual Borel bounded sample subgradients both supports F on H and dominates the affine lower plane with the minimum relative slope at the anchor. At a fixed anchor the selected sample vectors are measurable, bounded by one and support their samples; the constrained normal decomposition of their mean gives the tilted affine floor. Individual sample vectors need not be minimum-norm relative supports.
+
+panel:slope-borel
+  Lean: LastIterate.ProxObjective.slope_measurable; LastIterate.ProxObjective.slope_lowerSemicontinuous
+  No interior assumption on the domain; projects a closed relative-support graph restricted to a compact ball. Relative support slope on the feasible subtype has closed sublevels and is Borel for an arbitrary qualifying ProxObjective; specialize to the population objective of the actual sample losses.
+
+panel:anchor-net
+  Lean: LastIterate.Panel.slope_graph_choice; LastIterate.Panel.finite_graph_choice
+  Any compact metric X and Borel slope into [0,1]; choose points of the actual graph and a Borel finite-valued map with both prescribed tolerances. slope_graph_choice applies this construction to the exact minimum relative slope. Use total boundedness of the graph of point and relative slope in the compact product to choose finitely many centers on the graph; the first eligible center defines a Borel map with the required separate location and slope tolerances.
+
+panel:interchange
+  Lean: LastIterate.Panel.subdifferential_interchange
+  Equality of sets for the actual mean extension and the actual L² classes. No closure on the right. Borel representatives on the original sample space are obtained at the next step. At the paper's deterministic feasible a the actual subdifferential equals the set of integrals for the compact function-space law. The result even allows ambient a. Closedness, directionwise maximization and dominated convergence are all proved.
+
+panel:tangent
+  Lean: LastIterate.Panel.panel_tangent
+  For every positive epsilon a finite deterministic anchor set, a Borel choice from the old point only and Borel fields on the original observation space. The same mean plane satisfies both inequalities for every feasible w, with exactly 3 epsilon and the original minimum relative slope. Take E equal to real Euclidean d-space. The integrable feasible anchor gives nonemptiness. The selected vector supports the original sample loss even pointwise for every z; its actual mean dominates the minimum-relative-slope minorant with exactly 3 epsilon. The same finite set, selector and fields work for every initial v0 and every comparator w.

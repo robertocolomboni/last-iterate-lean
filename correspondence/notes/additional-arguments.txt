@@ -1,0 +1,77 @@
+Model hypotheses, tuning and auxiliary probability arguments
+============================================================
+
+ModelInput is an input record, not a theorem declaring that arbitrary
+models have the required properties. It includes authentic joint
+measurability on the filtration after the current observation and H,
+lower semicontinuity there, independent initial information, the correct
+radius and each constrained prox update. model_run proves that such a run
+has all the abstract hypotheses of main, which itself never assumes it is
+model-generated. HasSteps puts the two universal quantifiers (time,
+feasible comparator) inside one probability-one event. Paper.Data states
+the closed convex domain, nonemptiness and attained minimum separately
+from the sample-loss integrability anchor. All are over the actual law.
+
+Fixed-dimension tuning: last_iterate_tuned instantiates the
+unrestricted main at D/(G sqrt n) and D/(G sqrt(n log(e/delta))). The
+constant is chosen before n, the law, D, G and delta. When log(e/delta)
+is at least n, the pathwise terminal cap pays 2DG instead. There is no
+assumption that the iterates arise from a classical algorithm.
+
+Future sample tuple: fresh_tuple_at_stop conditions jointly
+on the complete stopped field; the statement holds for every measurable
+set in the finite product sample space. The independently chosen seed is
+included. At fixed time this is fresh_block; the stopped calculation is
+a measurable partition by the start and nonnegative selected offset.
+
+Boundary supports: boundary_support proves that the ambient
+infimal extension itself gives the supporting inequality on H with a
+unit-norm bound, including the relative boundary. Lower semicontinuity
+uses compact support balls and the closed support graph. The firm
+resolvent inequality gives nonexpansiveness of both prox and residual;
+proxDisplacement_mono adds the two minimizing inequalities.
+
+Optimal Khintchine constant: the paper cites the numerical
+value rather than supplying its proof. The verifier does not assume the
+citation. For an even observable on the finite fair sign cube, induction
+on its coordinates bounds twice its variance by the discrete energy.
+The even observable |sum sign_i x_i| has second moment sum x_i^2 and
+energy at most that sum, as changing one sign moves the sum by 2|x_i|.
+This yields E|sum sign_i x_i| >= sqrt(sum x_i^2)/sqrt(2). The downstream
+block calculation uses the weaker numerical 1/2, deduced from the sharp
+inequality; the article only requires a positive universal coefficient.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+model:data
+  Lean: LastIterate.Paper.Data; LastIterate.PopulationLossOn; LastIterate.populationRisk; LastIterate.excessRisk
+  The law and jointly measurable on-domain loss, its per-sample convexity, uniform Lipschitz bound, integral and excess above the feasible infimum. The actual integral on H under the common law; joint measurability on H x Z and one integrable feasible anchor imply all feasible slices integrable. Attainment and closedness are not inferred from boundedness.
+
+model:update
+  Lean: LastIterate.Paper.ModelInput; LastIterate.ProximalModelStep
+  The deterministic realization: feasibility, convexity, true constrained minimization of the quadratic-regularized model, and both bounds simultaneously at all comparators. The same observations, filtration, positive step, joint random-model measurability and lower/upper model inequalities. Lower semicontinuity is used for well-posedness and need not be imposed a second time once the minimizer already exists.
+
+step:hyp
+  Lean: LastIterate.HasSteps; LastIterate.FiniteSampleRun
+  On the real experiment the steps field places the entire HasSteps contract on one probability-one event, without requiring model generation. One full-measure event for every time and comparator, not a separate event for each comparator.
+
+main:tuning
+  Lean: LastIterate.last_iterate_tuned
+  Both rates at the paper's two prescribed positive steps for arbitrary adapted one-step runs. The common constant depends only on d. Includes the pathwise cap at confidence with log(e/delta)>=n and the boundary n=1. Both prescribed steps in the actual unconstrained-in-diameter model; the upper cap is invoked exactly in the very-small-confidence regime.
+
+ext:khintchine
+  Lean: LastIterate.Signs.l1_khintchine_optimal; LastIterate.Signs.l1_khintchine_two_of_optimal
+  The optional numerical constant 1/sqrt(2) as well as the weaker 1/2 actually used in the block argument. Derived on the actual independent uniform sign cube from its even Poincare inequality, not assumed as a citation. Both the value c=1/sqrt(2) and the numerical lower constant actually used are proved. This is the fair-sign lower inequality, not a claim about integrability of a block fourth moment.
+
+prox:boundary
+  Lean: LastIterate.Panel.boundary_support
+  The actual infimal extension is convex and one-Lipschitz and agrees everywhere on H. A global support of this specific extension restricts to a bounded relative support, giving the boundary-safe minimum norm and its lower semicontinuity. The infimal unit-Lipschitz convex extension, restriction of its ambient supports including at the boundary, and lower semicontinuity of the minimum relative support norm.
+
+prox:residual
+  Lean: LastIterate.ProxObjective.proxDisplacement_lipschitz; LastIterate.ProxObjective.proxDisplacement_mono; LastIterate.ProxObjective.proxDisplacement_le_slope
+  Includes all positive time parameters, the minimum relative support slope at a feasible point, firm contraction of both maps and the original two-minimizer comparison. Displacement monotonicity and comparison to the minimal relative support for positive time.
+
+prob:stopping
+  Lean: LastIterate.FiniteSampleRun.fresh_tuple_at_stop
+  The joint probability of every measurable event on the whole future tuple, conditional on the stopped field, is its actual independent product law, for arbitrary sample spaces. A history-chosen nonnegative offset is also allowed. The finite fresh product law conditionally on the full stopped history, with optional history-chosen offset. Set the offset to zero for the immediate future examples.

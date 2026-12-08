@@ -1,0 +1,244 @@
+Crossing protocol: dates, geometry and probability budgets
+==========================================================
+
+The per-comparison and exceptional-start budgets are different. NumericalConfig provides both, as well as the local angular coefficient, before the terminal union bound.
+
+Numeric. NumericalProbability bounds the four per-level summands each by
+exp(-s), with the genuine ceiling row count. Keeping e in s=log(100 e d/delta)
+gives exp(-s)<=delta/(250d): hence the cost 4 exp(-s) is <=delta/(60d),
+and the combined bad-start mass <=(1+24d)exp(-s)<=delta/4. SplitBudget
+exports these SEPARATE table allocations. NumericalConfig itself
+needs just their aggregate; either proof retains the prescribed order
+of constants. Its cutoff moment order is u=M s instead of ceil(s), which
+is allowed by the all-real-p>=2 lemma and gives at least as strong a
+tail. NumericalTravel keeps both integer floors and the ceiling min(n,...).
+
+Time and data. All first ordinary crossings are defined independently of
+whether the comparison is successful; c+1 is a genuine finite no-hit
+sentinel. A bad first crossing is early or steep, and the two-width band
+uses the path jump <=2. The admissible masks are in the opening field.
+The success-path proof can halt at the first overlap: a variation bound
+on the preceding actual interval forbids it. The argument does not
+assert identity with an arbitrary further restart after an overlap on
+already-failing paths. The sample learner is unchanged on a larger
+probability space. A row exists per stage AND possible positive base t.
+Only earlier stages are included in the initial information. The current
+row is independent jointly of this and the entire sample sequence, so no
+freshness is deduced by conditioning on a chosen or passing row.
+
+History and geometry. Padding a nonempty finite row repeats a passing
+point and does not change its convex hull; if empty the construction takes
+the fixed feasible fallback. Prior centers/rows at the current anchor
+are censored until their own reveal/closing dates, even on failed paths.
+The actual proximal center is known at n-J, while x=W_n need not be.
+No same-level bank is read when making any preceding commitment. The
+local retained count is strict, gamma<=1, hence at least one point passes.
+For an arbitrary earlier hull point, choose simplex weights representing
+it, apply the average score, and convert to a true individual retained
+candidate with inner product <=eta||x-y|| (even if x=y). The previous
+low-risk gap is extended by convexity. The cone identity normalizes
+nonzero chord generators, with zero handled by the pointed hull; there
+is no replacement of a cone projection norm by absolute cosine.
+
+Only the last representative is chosen at W_n. The earlier certificates
+are specifically evaluated at the NEXT anchor. The deterministic
+six-dimensional-count contradiction is reconciled with the actual
+activation path before any probability conclusion. For k=n the last
+increment and initial forecast handle the event without inventing a
+positive comparison window. The good-cell exception is counted over
+mutually disjoint opening dates first, then over levels, and not across
+all calendar dates at full cost. Pullback along the first projection
+preserves the original terminal law. Finally G=1, diameter<=2 gives
+integrability of actual terminal excess, and layer cake on its positive
+tail, with d>=1, supplies one universal constant for both conclusions.
+
+The censored earlier prefix is valid everywhere, measurable by n-J, and
+agrees with the one global earlier sequence on each active cell. Actual
+centers are proximal forecasts and actual records filter the true risks;
+padding changes no candidate set if a point passes. StagePanel applies the
+fixed conditional panel theorem to these real records and lag law, not to
+an externally promised suitable experiment. The natural start mask, not
+the success or terminal event, is used for the conditional motion estimates.
+
+StageSuccess excludes three measurable events: the local panel exception,
+the full opening-to-closing forecast variation test, and the J-span motion
+test. This last test yields both the center's relative slope and its
+terminal distance bound with B=4 exp(1) 4380000 sqrt(u). StagePartition
+first sums disjoint dates separately in each level's own filtration, then
+sums over levels. ProtocolControl gives the resulting bound without a
+horizon multiplier, with constants/selector coming from the proved panel
+and commitment theorems. No independence between rejected stages is used.
+
+GeometryAssembly separately derives the near-minimal terminal score of
+every nonlast representative from its certificate at the next center.
+It selects a genuine minimizing last representative and uses the earlier
+hull risk, terminal separation, minimax and six-level geometric budget.
+Its hypotheses still include pointwise local chord and low-risk assertions.
+The proof of cross:pac combines retained risk, local outcomes, global activation and the numerical budgets with the terminal event.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+cross:numerical-dates
+  Lean: LastIterate.Cross.travel_bounds
+  Logarithmic horizon costs of the actual span, cutoff and maximal variation are controlled for all admissible dates. The deterministic logarithmic travel bound holds for every integer R obeying the ceiling upper bound and every eligible calendar date; apply to the actual ceiling R and min cut.
+
+cross:local-to-chord
+  Lean: LastIterate.Cross.local_exists_candidate; LastIterate.Cross.local_hull_chord; LastIterate.Cross.real_row_range
+  The strict count makes the actual retained list nonempty; barycentric weights at an arbitrary point of the earlier hull yield coefficient one on the terminal chord. Strict retained count and gamma at most one give a nonempty set at the real risk threshold. Any earlier hull point supplies barycentric weights and one passing row with the stated signed product and exact coefficient one.
+
+cross:successful-geometry
+  Lean: LastIterate.Cross.impossible_local_panels
+  Use only the local panel conclusions, true row risk and the actual certificates to prove the contradiction; no separate existence of geometric witnesses. The true filtered row is identified exactly after nonemptiness. Older hull risk, local certificates and six times d successful levels are incompatible with a high terminal state; no assumption selecting near-minimizers is made.
+
+cross:successful-path
+  Lean: LastIterate.Cross.successful_path
+  An actually high terminal outcome with eligible first crossings can satisfy the simultaneous successful protocol assertions only on an impossible path; activation and nonoverlap are proved. Under all actual first hits, height spacing, valid bank samples and successful active outcomes, an overlap cannot occur. The contradiction applies pathwise even though the successful outcomes use the terminal point.
+
+cross:configured-tail
+  Lean: LastIterate.Cross.configured_tail
+  Transfer the finite lag extension back to the original law, bounding the actual terminal learner risk by the full three-source probability budget once deterministic numerical conditions hold. Includes k=n. Given the proved uniform panel and deterministic scalar configuration, integrate true first-stage exceptions under the auxiliary law and project back. Positive part of the last increment also handles k=n without an active panel.
+
+cross:actual-mean
+  Lean: LastIterate.Cross.terminal_excess_integrable; LastIterate.Cross.terminal_joint
+  The actual terminal excess of the given run is integrable; a uniform tail yields both source conclusions with a single enlarged constant. Terminal excess divided by eta is integrable on the true bounded learner. Tail integration uses the uniform-in-delta bound, not a single chosen quantile, and enlarges to the same 5C for confidence and mean.
+
+cross:configured-rate
+  Lean: LastIterate.Cross.risk_with_config; LastIterate.Cross.uniform_risk_of_config
+  Explicitly consume every deterministic configuration field, including the scalar sum of the exponential budgets. The full unconditional theorem still needs the independent universal calibration theorem. Consume all the proved numerical inequalities, then enlarge the threshold 4L by its upper bound; the inclusion for strict upper tails has the correct direction. The outer PAC theorem supplies calibration and the fixed panel.
+
+cross:locked-prefix
+  Lean: LastIterate.Cross.panelPrefix_adapted; LastIterate.Cross.panelPrefix_on_cell
+  The censored list available at the anchor equals the earlier global choices on every actual active cell. For arbitrary stopping records and Borel maps, censor each prior row at its own closing date. At the current anchor the masked prefix agrees on each active cell with the global protocol representatives.
+
+cross:bank-support
+  Lean: LastIterate.Cross.bank_support; LastIterate.Cross.pastRun_reads
+  All rows simultaneously lie in their geometric bins almost surely, and old rows are readable in every later stage history. A single probability-one event includes every row, base and bin in the integer half-open range; prior-stage rows are measurable at every date under the enlarged seed.
+
+cross:cell-dates
+  Lean: LastIterate.Cross.stage_dates
+  True rounded dates put every panel test between the admissible start and its closing date, with a positive valid bank index. At each actual date with k<n the base t is positive, every 2tQ^b is at most J, 2J at most n-s, and opening, anchor, close occur in order with the stated logarithmic span.
+
+cross:actual-records
+  Lean: LastIterate.Cross.stageRecord_adapted; LastIterate.Cross.stageCenter_adapted; LastIterate.Cross.stageRecord_mem
+  The actual risk-retained old records are observed by their closing date and the actual orbit center already at its anchor. Prior rows are measured at their closing date in the stage filtration that is allowed those older bank values. Centers use the actual proximal forecasts at the anchor; padded records are always feasible.
+
+cross:actual-history
+  Lean: LastIterate.Cross.stageActive_adapted; LastIterate.Cross.stageActive_slope; LastIterate.Cross.stagePrefix_adapted; LastIterate.Cross.stagePrefix_mem
+  Actual first-crossing masks imply their slope test and the genuine earlier prefix is both feasible and anchor-measurable. Active cells use only ordinary history and enforce sigma_s at most z. In the prior-row extension the actual full prefix is known by the anchor and each entry lies in H, including fallback paths.
+
+cross:actual-panel
+  Lean: LastIterate.Cross.actual_stage_run; LastIterate.Cross.stage_panel
+  Apply the fixed-panel uniform law on the actual masked product learner using the previous prefix, current uniform row and proved motion tail. The real learner is pulled back unchanged; the prefix and independently uniform current row instantiate the fixed panel on the start mask. Boundedness applies to the feasible domain, not to raw losses.
+
+cross:anchor-geometry
+  Lean: LastIterate.Cross.stage_variation; LastIterate.Cross.anchor_geometry
+  An interval variation test covers every intermediate date; one endpoint motion bound gives both distance and relative slope for the next commitment. The opening-to-close sup controls all required windows. End-span motion at arbitrary scale J>0 implies both actual terminal distance and constrained support slope at the same J-step orbit forecast.
+
+cross:stage-success
+  Lean: LastIterate.Cross.stage_success
+  One conditional exception per opening gives interval-wide variation, anchor geometry and the local comparisons simultaneously. The conditional bad set adds panel, variation and J-span motion exceptions before any terminal or acceptance test. A stage outcome on the active complement yields anchor geometry and local rows simultaneously.
+
+cross:stage-partition
+  Lean: LastIterate.Cross.partition_conditional; LastIterate.Cross.stage_partition
+  Disjoint first-crossing cells charge epsilon once per level on the product experiment even though each stage uses its own filtration. Each level may have its own enlarged filtration. At that level distinct date cells imply distinct values of one crossing time, so their total probability is at most one; the full budget is m epsilon.
+
+cross:committed-rows
+  Lean: LastIterate.Cross.impossible_committed_rows
+  Earlier true Borel commitments and a true last minimizer imply the terminal cone contradiction from the explicit risk, motion and local chord inequalities. The certificate of each nonfinal row is tested at the next anchor. Replace only the final representative by a terminal minimizer. With the separated risks and exact chord test, 6d vectors contradict the 4d cone bound.
+
+cross:first-adaptation
+  Lean: LastIterate.FiniteSampleRun.first_forecast_crossing_stopping
+  Direct stopping-time specialization to the normalized learner. Apply firstCross_stopping to the genuinely adapted population forecast up to the actual cut; no stopping of any terminal success test.
+
+cross:bank-seed
+  Lean: LastIterate.FiniteSampleRun.with_independent_bank
+  A jointly independent auxiliary sigma-field enlarges the seed while preserving every original run clause. Any bank field jointly independent of seed and finite observations can enlarge the seed. Pairwise independence of the observations from the bank alone is not used.
+
+cross:bank-product
+  Lean: LastIterate.FiniteSampleRun.pullback; LastIterate.FiniteSampleRun.product_bank
+  Construct the same learner and observations on an actual independent product space. A measure-preserving pullback preserves the full finite run. Apply to the first product projection, then include the bank field; no assumption on regular conditional laws.
+
+cross:bank-law
+  Lean: LastIterate.Cross.rowLaw_probability; LastIterate.Cross.bankLaw_probability; LastIterate.Cross.bankRow_law; LastIterate.Cross.bankRow_fresh
+  A finite product of uniform rows indexed by stage and every positive possible base lag; current row is fresh even against all learner data and earlier rows. Apply the arbitrary-row-law product result with one geometric uniform product on real integer lags for each (level,t); current row is independent even of full base-space information and the earlier bank jointly.
+
+cross:panel-motion
+  Lean: LastIterate.Cross.panel_motion_failure
+  Exact panelMotion normalized by eta sqrt(ju), with constant 4380000 before the e-Markov multiplier. No unconditional small-motion hypothesis. Use each 1<=j<=J and only a predictable opening mask with slope bounded there. The norm-and-residual motion bound pays exp(-u) at e times 4380000 eta sqrt(ju).
+
+cross:filter-padding
+  Lean: LastIterate.Cross.candidateRow_range; LastIterate.Cross.candidateRow_empty; LastIterate.Cross.candidateRow_measurable
+  Fill failed slots by a passing point or by the fixed singleton when none pass; actual set unaffected. Only a passing element may fill empty slots when some candidate passes; otherwise the fixed feasible point fills them. The represented set, not its multiplicities, is what enters the hull.
+
+cross:record-censor
+  Lean: LastIterate.Cross.readBy_measurable; LastIterate.Cross.readBy_eq
+  Generic bounded stopping-date record, returning fallback everywhere it is not yet available; does not by itself stitch the stochastic protocol. Arbitrary stopped records are read only when valid and revealed no later than the query date. At an eligible true crossing this coincides with the actual stored record.
+
+cross:first
+  Lean: LastIterate.Cross.firstCross_le; LastIterate.Cross.firstCross_stopping; LastIterate.Cross.firstCross_visit; LastIterate.Cross.firstCross_after_interval
+  The extra date c+1 denotes no crossing and is never counted as a hit. Overshoot and closure are on the true forecast path. For any real adapted path use no-hit sentinel c+1. A genuine upcrossing from strictly below with jumps at most two has overshoot at most two, and the next higher level cannot be hit through a low-variation close.
+
+cross:bad-start
+  Lean: LastIterate.FiniteSampleRun.bad_first_crossings
+  True first-crossing rejection probability at most exp(-L/10^12)+4m exp(-z²/10^13); not yet a total terminal probability. The outer event is charged once and the late slope event once per width-two band, on the actual stopped forecast. The source's sigma>z violation is contained in the proven steep upper tail including equality.
+
+cross:dates
+  Lean: LastIterate.Cross.six_lookBeta; LastIterate.Cross.cutoff_bounds; LastIterate.Cross.date_room; LastIterate.Cross.damped_slope
+  Take integer a=6, preserving original floors, ceiling and geometric ratio; bound the true attenuated slope. Fix the permitted a=6 with a beta>1, keep the genuine floor/floor/ceiling and k=min(n,...); positivity and damped slope are proved only where a window is required.
+
+cross:bank
+  Lean: LastIterate.Cross.pastRun; LastIterate.Cross.currentRow_indep_experiment
+  Older rows and the raw learner seed give an honest finite run and are jointly independent of the current row with all observations. The enlarged stage seed reveals preceding stages only. The particular current row is independent jointly of this seed and all actual learner observations before selecting any outcome.
+
+cross:room
+  Lean: LastIterate.Cross.level_multiplier; LastIterate.Cross.comparison_calibration
+  For every preceding numerical constant obtain C0 before A,d and confidence. Explicit z=h/(1000 C sqrt u), u=C s; simultaneous slope, angular, logarithm, and A² bounds. For every universal starting coefficient choose C0 once for all A,d,s; h=L/(6d+1) and z=h/(1000 C sqrt u) satisfy both angular and variation room, as well as cut and steep thresholds.
+
+cross:window-tail
+  Lean: LastIterate.Cross.masked_moment_tail; LastIterate.Cross.variation_failure; LastIterate.Cross.motion_failure
+  The conditional probability of the actual predictable slope mask intersected with a large motion/variation is at most exp(-u). Apply conditional Markov to nonnegative powers on predictable masks for true variation and scaled terminal dissipation. No small slope or conditional bound is asserted off the opening cell.
+
+cross:active
+  Lean: LastIterate.Cross.activeCell_adapted; LastIterate.Cross.all_active_of_variation
+  The proof construction stops at the first overlap; an overlap including closing date certifies failure of the previous active variation bound, so this is equivalent on all good paths. Define active cells with stopping-time tests. On a path with true hits and successful variation no overlap can occur; paths after the first already-failed overlap need not simulate further comparisons.
+
+cross:filtered
+  Lean: LastIterate.Cross.filteredRow_measurable; LastIterate.Cross.filteredRow_exact
+  Actual filtered W at n-K, clamped from below on out-of-support entries for everywhere measurability; on valid rows the original set is unchanged. On valid sampled lags the exact represented row is the set at true risk at most the opening value plus h/8. On all paths the read rule uses no iterate later than n-t.
+
+cross:predictable
+  Lean: LastIterate.Cross.commitment_maps; LastIterate.Cross.repSeq_agrees; LastIterate.Cross.repSeq_measurable
+  Select Borel maps before observing samples. Earlier representatives are recursively predictable when the input records are, and agree when the input prefix agrees. Borel commitment maps are fixed before the auxiliary observations; recursive representatives depend only on their input prefix. Identical revealed prefixes give identical representatives without any future restriction.
+
+cross:old-risk
+  Lean: LastIterate.Cross.risk_hull; LastIterate.Cross.older_hull_risk
+  The actual convex risk yields F(q)-eta h/2 from the stated spacing and variation data. Convex sublevels extend row risk to the entire earlier hull. The constant h/2 uses one overshoot two, the h/8 filter, variation v and positive eta; no change of the inequality sign.
+
+cross:last-min
+  Lean: LastIterate.Cross.exists_terminal_minimizer
+  True attained infimum of the terminal cone score on the actual hull; empty previous list allowed. The compact nonempty final candidate hull has an actual minimizer at x; the separated older hull may be empty. No stopped-history measurability is claimed or needed for this final choice.
+
+cross:fail-sum
+  Lean: LastIterate.Cross.probReal_masked_condExp; LastIterate.Cross.sum_crossing_failures; LastIterate.Cross.sum_level_failures
+  The weighted bound on each predictable start mask sums to epsilon per level and m epsilon total. The actual local failures must still be supplied by the full assembly. Prove one masked integration inequality at arbitrary past fields. For each level, first-crossing date cells are disjoint; sum the resulting conditional exceptions over levels without a horizon factor.
+
+cross:cut-tail
+  Lean: LastIterate.FiniteSampleRun.cut_failure; LastIterate.Cross.all_first_crossed_of_small_terminal
+  Use orbit_cut and Markov including k=n, under an explicit deterministic comparison between L and the logarithmic cutoff cost. The positive part of V_n minus V_(n-k) is tested using every real moment order at least two, including ceil(s0) and the larger order actually used. A high terminal and a small cut increment force all levels to have been crossed by n-k.
+
+cross:integrate
+  Lean: LastIterate.Cross.mean_le_of_linear_exponential_tail; LastIterate.Cross.mean_of_cross_confidence
+  A proved analytic implication for integrable X: the full confidence statement with C gives expectation with 5C. It does not prove that missing confidence estimate. Layer cake allows any integrable signed X and positive affine tail slope. Substituting the actual normalized terminal excess and delta=exp(-v) absorbs d sqrt(d) log(ed) in the d squared term.
+
+cross:risk-separation
+  Lean: LastIterate.Panel.Commit.terminal_risk_separation
+  Extends the retained risk sublevel to its convex hull and obtains eta L/2 from original 1-Lipschitz risk, terminal 4L and the explicit spacing condition. The terminal strict risk exceeds Fstar+4 eta L. Convexity and feasible 1-Lipschitzness give distance at least eta L/2 from every point of the retained hull, not just its vertices.
+
+cross:chord-score
+  Lean: LastIterate.Panel.Commit.score_projection; LastIterate.Panel.Commit.normalized_cone
+  Exact equality of the score to the finite positive hull projection at the normalized terminal chord; removing positive generator lengths does not change the cone, including zero generators. The positive angular score equals the norm of the projection on the positive hull of earlier chords. Normalizing generators leaves the cone unchanged, including zero generators.
+
+cross:geometry
+  Lean: LastIterate.Panel.Commit.impossible_six_levels; LastIterate.Panel.Commit.terminal_representative
+  From retained-point tests, distance bounds and near-minimality get the uniform budget contradiction. This is the geometric part; constructing the successful stochastic histories is not assumed proven. With a high terminal state, minimax supplies cost 2/L on each nonempty retained hull, and near-minimality adds its signed excess. Projection norms at most 1/(4 sqrt d) contradict 6d successive vectors.

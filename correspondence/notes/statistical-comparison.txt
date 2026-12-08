@@ -1,0 +1,51 @@
+Statistical comparison
+======================
+
+The scalar least-squares statistical minimax result is a comparison with all learners, not an optimization over the two displayed constant-step methods. The two one-dimensional specializations are proved directly for the prescribed bounded data; a general regularized ERM or general least-squares theorem is not needed.
+
+statistical_comparison is not a comparison between two constant-step algorithms.
+Its minimax is an infimum over all measurable functions of an independent
+seed and the complete record of n square-valued observations. For each
+learner the supremum is over ALL probability measures on that square.
+The constants hold for every positive sample size and for every seed
+probability space; the deterministic upper learner ignores its seed.
+
+The upper bound is re-proved on the actual domain: ridge clips
+sum x*y/(1+sum x^2) to [-1,1]. ridge_min verifies that it minimizes
+sum of half-squared losses plus w^2/2 (the cited regularizer after
+multiplication by n). Removing example i costs at most
+4*x_i^2/(1+sum x^2), including either clipped endpoint. Sum this
+inequality and integrate on the iid n+1 product; delete_expectation
+identifies the held-out factor and the ordinary population risk. The
+bound is 9/(2(n+1)) with no distributional design condition.
+
+In the two-law lower bound specialize Shamir's pair to B=1, Y=1/2,
+alpha=1/(2n) and gamma=alpha/2. Both responses are identically 1/2;
+D0 has an occasional feature 1/2, D1 splits that probability equally
+between features 1/2 and 1. The data support is a subset of the original
+square. The corresponding minimizers are exactly 1 and 3/5.
+Bernoulli's inequality gives probability at least 1/2 to the identical
+all-zero-feature record under either law. The sum of the two half-loss
+gaps on any fixed output is at least alpha/100. Integration over that
+shared atom and the arbitrary independent learner seed yields 1/(800n)
+for at least one law. No unproved learning-theory statement is imported.
+Only the one-dimensional specialization used in the manuscript is claimed.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+app:ridge-generalization
+  Lean: LastIterate.Regression.Statistical.ridge_upper; LastIterate.Regression.Statistical.delete_expectation
+  Actual population integral under each law. The test observation is separated by a measure-preserving finite-product equivalence before the leave-one-out stability comparison is integrated. For every law on the stated bounded feature/response square the actual constrained empirical ridge optimum and the independent leave-one-out identity give 9/(2(n+1)) for population excess. This is not a rate for the online last iterate.
+
+app:rare-regression
+  Lean: LastIterate.Regression.Statistical.exact_gap; LastIterate.Regression.Statistical.paired_gap; LastIterate.Regression.Statistical.base_sample
+  The lower-bound pair has response exactly one half, zero feature with probability one minus p and the two distinct optimum predictors one and three fifths. The two rare-observation real square-loss laws give the explicit quadratic gaps at targets 1 and 3/5. Their common all-baseline data produce a law-independent output, including for any estimator with a separate seed.
+
+ext:regression
+  Lean: LastIterate.Regression.Statistical.upper; LastIterate.Regression.Statistical.lower
+  Only the external specializations actually used, explicitly re-proved: Koren-Levy Corollary 2 with d=B=1 and Shamir Theorem 3 with d=B=1, Y=1/2 and arbitrary independent learner randomness. Not a Lean verification of their higher-dimensional general theorems. Only the exact scalar bounded domain used for the comparison is claimed. Koren-Levy's ridge upper and Shamir's two-law lower are reconstructed with their different estimator quantifiers; the constants are not attributed as general theorems of those papers.
+
+app:statistical-comparison
+  Lean: LastIterate.Regression.Statistical.statistical_comparison
+  Infimum over all measurable full-sample estimators for any independent seed law, supremum over all laws on the original square, with lower 1/(800n) and upper 9/(2(n+1)) for the manuscript's half-squared loss. The infimum is over arbitrary measurable full-data estimators with any independent seed law; the square, response scaling, positive sample size and order of infimum and supremum are exactly the statistical problem of the text.

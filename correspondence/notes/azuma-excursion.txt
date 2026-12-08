@@ -1,0 +1,46 @@
+Azuma excursion
+===============
+
+Leaf estimate: convexity of exp gives an affine secant on [-b,b]; conditional
+centering cancels its linear term and cosh(x) ≤ exp(x²/2) gives conditional
+Hoeffding. This works on an arbitrary underlying measurable space. No
+conditional law on that space and no standard-Borel hypothesis are required.
+The masked increment has zero conditional mean by the conditional indicator
+identity. The time tensorization uses the tower property, factor extraction
+of the past exponential, and integrability of bounded increments. Chernoff's
+indicator bound, with t=r/(nb²), gives exp(-r²/(2nb²)). Separate *_of_mgf
+forms allow a sharp variance proxy below the absolute bound used merely for
+integrability, as needed for the manuscript's averaged-iterate PAC proof.
+
+The maximal estimate is not an application of a terminal estimate directly
+to an unstopped maximum. The proof constructs the prefix event that the
+adapted V process stayed strictly below L through i, proves its past
+measurability, identifies the first crossing k, sums the one-sided drift
+recursion through k, and proves the masked sum is frozen thereafter. Thus
+the event of any crossing forces the terminal masked sum above L-d-nc.
+This gives the conditional first-exit inequality without any bound after
+the crossing. Hypotheses require only adaptedness/integrability, centering
+and the pre-exit inequalities; no conclusion-like tail bound is assumed.
+
+For R_t=‖W_t-u‖ choose V=R², q=ηG, threshold L=D+a q√n, starting bound
+d=D² and drift q². The centered increment includes the 2η factor, hence is
+bounded by 4q R before stopping. For a≥2 the squared gap is at least
+3(a q√n)L/4 before squaring in Chernoff. The resulting explicit bound is
+exp(-9a²/512), for non-strict crossing (also implies manuscript strict tail).
+Excursion.lean instantiates this with the *actual* i.i.d. finite run via
+ExcursionData: integrability and conditional centering derive from independence
+and adaptation; step and bounds derive from sample Lipschitz and optimality.
+The initialization-centered corollary uses the triangle inequality and radius
+2D+aηG√n; W₀ is a.s. equal to the deterministic initial hypothesis x₀.
+
+Scope: real scalar bounded differences; n>0, b>0, η,G>0 in the relevant tails;
+fixed starting date with conditioning on its history, a predictable random
+first exit, fixed terminal date. This alone is not the random-start/random-lag
+or conditional moment part of orbit:tracking, nor the matrix estimate.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+trajectory:excursion
+  Lean: LastIterate.FiniteSampleRun.trajectory_excursion; LastIterate.FiniteSampleRun.trajectory_excursion_from_start
+  First crossing for the actual trajectory; C=1, c=9/512, even for a non-strict crossing event. The centered observed loss is stopped before the first radius crossing, and Azuma uses its actual predictable bound. An inclusive excursion bound for the minimizer and a bound from initialization imply the manuscript's strict events with numerical c=9/512.

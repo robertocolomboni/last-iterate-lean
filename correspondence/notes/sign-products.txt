@@ -1,0 +1,47 @@
+Sign products
+=============
+
+LastIterate.Signs.sign_products: the original independent (not necessarily
+identically distributed) integrable Euclidean random vectors, with q <= r.
+One measurable exceptional set B has P.real B <= exp(-r); for every sample
+outside B and every direction with all positive denominators, the sum of
+the log positive parts is <= (1+3*log 2)*r. Includes r=q=0.
+
+Auerbach.lean / exists_auerbach_basis: maximize the absolute determinant of
+a tuple in the norm unit ball, use a nonzero normalized comparison tuple to
+obtain a basis, and replace one column by a candidate in that ball to bound
+the coordinate functional. Empty-dimensional case included.
+
+Envelope.lean / normalized_linear_envelope: work in the finite span of the
+coordinate random variables in L1. This is canonically the quotient of the
+direction space by the null first-moment seminorm. Auerbach gives an envelope
+sum_j |b_j(omega)| of integral <= dimension <= number of coordinates. Finitely
+many a.e. representation identities give the bound for *all* real directions
+at once, including the null directions.
+
+SymmetricProducts.lean / symmetric_product_envelope: realize symmetric
+tensor coordinates as multisets of degree s on Fin q. Collecting equal
+monomials gives exactly the product of the linear projections on pairing
+with the pure tensor. Use independence of the rows (without identical laws)
+for product integrability and actual factorization of the absolute moments;
+the multiset cardinal theorem gives choose(q+s-1,s).
+
+Products.lean / projection_product_majorant: sum the finite subset envelopes,
+including the empty subset, to bound the product of max(1,L_i) simultaneously.
+The actual expected envelope is <= 2^r * choose(q+r,r) <= 2^(3r).
+sign_products then applies Markov at exp(r)*2^(3r) and takes logarithms.
+The manuscript justifies measurability of a supremum via density; Lean
+avoids introducing that supremum and uses a concrete measurable majorant
+with the same expectation estimate, adjoining a single measurable null
+set to its exceptional event.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sign:tensor
+  Lean: LastIterate.Signs.symmetric_product_envelope
+  Symmetric degree-s monomials indexed by multisets, with dimension bound choose(q+s-1,s). Integrability and factorization follow from independence, not from assumed higher moments. Uses a measurable majorant controlling all directions. After quotienting out the null L1 directions, the symmetric degree-r product space contributes the binomial dimension. A single full-measure set handles all directions, with only the specified block independence.
+
+sign:products
+  Lean: LastIterate.Signs.sign_products
+  A single exceptional set works for all directions with positive denominators. Independent integrable nonidentical vectors allowed; exact C0=1+3 log 2, failure at most exp(-r) for q<=r. Uses the symmetric tensor majorant, subset product expansion and Markov. Independent integrable q-dimensional random vectors may have distinct laws; a single measurable exceptional set is uniform in v for all positive denominators. The exact deterministic bound (1+3 log 2)r and exp(-r) probability hold. A measurable envelope bounds the same symmetric tensor suprema before applying Markov.

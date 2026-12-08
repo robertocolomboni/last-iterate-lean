@@ -1,0 +1,23 @@
+Coordinate change
+=================
+
+The map x ↦ W₀+rx with r=B/2 identifies the two feasible sets in both directions. Differences scale by r, squared distances by r². Subtract ℓ(W₀,z) before dividing the sample loss by rG: the subtracted quantity cancels within every observed comparison, and its true expectation cancels again when taking excess over the transformed infimum. The step becomes ηG/r, not η/(rG); the seed and sample coordinates do not change. Terminal excess divided by the normalized step is exactly original excess divided by ηG². True optimal risk is identified by the bijection, not assumed invariant as a number under centering. Hence the dimension and confidence factors in the bounded-domain rates survive multiplication by ηG². Degenerate constant-loss cases do not use a division by G.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+units:coords
+  Lean: LastIterate.Normalization.normalized_population; LastIterate.Normalization.normalized_convex; LastIterate.Normalization.normalized_closed; LastIterate.Normalization.normalized_diameter
+  The explicitly centered sample losses are jointly measurable, convex and one-Lipschitz on the actual rescaled closed convex set of diameter at most two. With e=W₀ and r=B/2 the pullback set and centered sample loss on it have diameter ≤2 and Lipschitz constant one. The harmless case G=0 is handled separately from division.
+
+units:run
+  Lean: LastIterate.Normalization.scaled_run
+  The original finite learner under the affine coordinate change obeys the normalized step inequality, with exactly its original seed and data. The same sample and seed give a run with η′=ηG/r; the general lemma accepts every positive r before substituting B/2. The comparison ranges over the whole pullback set.
+
+units:true-excess
+  Lean: LastIterate.Normalization.scaled_optimum; LastIterate.Normalization.scaled_excess; LastIterate.Normalization.terminal_units; LastIterate.Normalization.tracking_units
+  The true population integral and its attained optimum transform together, giving V and A with their original scaling factors. Changing variables also transforms the infimum over H, not merely F(x). This gives Vₙ=Δ(Wₙ)/(ηG²) and A=B/(ηG√n).
+
+units:expected
+  Lean: LastIterate.bounded_expected
+  Original B,G and eta on the actual bounded feasible domain. The bound is B squared over n eta plus eta G squared times d squared over log(e d). Apply the inverse change of units to the actual bounded-domain expected excess; the original diameter B reappears and the factor d²/log(ed) is unchanged.

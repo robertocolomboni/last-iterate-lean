@@ -1,0 +1,26 @@
+Refinement fourth
+=================
+
+The ramp weight is min(1,(j+1)/ceil(N/2)) at lag-relative offset j; the
+actual vector is the normalized sum of these weights times the centered
+displacement of the actual normalized learner. FourthStep expands the
+square and fourth power in a real inner product space. The degree-four
+increment is at most 4*||S||²*<S,g>+40(1+||S||²). The leading linear
+term is conditionally centered at its own date by bilinear pull-out;
+the tower sends this cancellation to the starting history. FourthMoment
+inducts simultaneously: E_s||S_k||² <= 4k; E_s||S_k||⁴ <= 80k².
+NoiseMoment establishes adaptation, the zero mean and the <=2 norm bound
+for the true weighted increments. Divide by N² to undo the normalization.
+Finally, the start and lag are allowed to be random using conditional
+expectation locality on their measurable finite-horizon cells. It proves
+E_tau||m_N||⁴<=80; zero is excluded as an invalid lag, and the bound is
+independent of the dimension, sample, grid rule, horizon and step size.
+No assertion about v_N, y_N or the errors C_N and E_N follows solely
+from this martingale calculation.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:noise-fourth
+  Lean: LastIterate.Refinement.noise_fourth_at_stop; LastIterate.Refinement.noise_fourth_at
+  True ramp-weighted normalized innovations; the conditional fourth moment is at most 80 at a deterministic reveal date or at a stopping-time-chosen admissible lag. Take the opened interval selection time and any positive integer lag fixed there. The actual scaled learner and disclosed auxiliary history give the source's martingale vector and its dimension-free conditional fourth moment.

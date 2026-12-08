@@ -1,0 +1,68 @@
+Sign sharpness
+==============
+
+Statement. For any probability space and mutually independent sequence of
+observations sharing normalized Lebesgue volume on the closed Euclidean
+unit ball in dimension q, whenever 1 <= r <= q, the probability that some
+unit v satisfies <v,S_{t Q^i}> < -b_X(v) for every 0 <= i < r tends to 1.
+The observations are not assumed to live on a canonical product space.
+Any integer Q >= 1 works, hence also the numerical Q in the preceding
+theorem. The event uses the very same EReal-valued projectionEssSup as
+that theorem; it is not a surrogate event with a relaxed threshold.
+
+1. For d=r-1<q, exists_measurable_orthogonal_unit (module SharpDirection;
+   namespace LastIterate.Signs, like all other names below) constructs
+   the actual first nonzero coordinate residual: run Gram–Schmidt on
+   the d rows followed by the coordinate vector; its last output is the
+   projection onto their orthogonal complement. Its Borel measurability
+   is proved by the Gram–Schmidt recursion, including zero denominators.
+   If all coordinate residuals vanished, the d rows would span the q
+   dimensional ambient space. Nat.find chooses the first nonzero output
+   measurably, and normalizing gives an everywhere-unit direction.
+2. independent_future_orthogonal_unit (module SharpBlocks) uses actual increments
+   between successive selected dates, with indices in the disjoint
+   intervals [k_i,k_{i+1}). They are functions of the observations in
+   [k_0,k_d), independent of the tuple at [0,k_0). Their resulting unit
+   direction is independent of S_{k_0}; summing the zero projections
+   proves that all selected prefix projections coincide pointwise.
+3. SharpBall proves that normalized volume of the closed unit ball is a
+   probability measure preserved by every orthogonal transformation.
+   A fixed unit projection has essential supremum exactly one: it is
+   almost surely bounded by one, and each open cap below height one
+   contains an open interior subset of positive Lebesgue measure. A
+   reflection proves mean zero, the bound gives all finite moments,
+   and the positive cap rules out almost-sure constancy/zero variance.
+4. uniformUnitBall_prefix_projection_identDistrib (module SharpProjection) applies
+   a reflection to every coordinate of the actual iid prefix product law.
+   independent_unit_prefix_projection_tail integrates the resulting
+   fixed-direction identity against the independent random unit direction
+   and obtains an exact equality of tail probabilities. The root uses
+   the first standard Euclidean coordinate as in the manuscript.
+5. iid_sum_abs_gt_one_tendsto (module SharpCLT) applies mathlib's proved scalar
+   central limit theorem with nonzero variance; the limiting Gaussian
+   has zero mass at zero. Continuous mapping (absolute value), Slutsky
+   (subtract 1/sqrt(n)), and portmanteau on (0,infinity) prove that the
+   unnormalized sum escapes [-1,1] with probability tending to one.
+6. On this event the root orients the unit vector so each prefix has
+   projection strictly less than -1. The essential support from step 3
+   is one, so the witness belongs to the source event. Its probability
+   is between the fixed first-coordinate escape probability and one.
+   The companion measurability lemma writes the event on the finite
+   tuple of sums as an arbitrary union of open sets (finitely many
+   strict tests for each fixed direction) and pulls it back through the
+   a.e.-measurable tuple; completions need not be assumed.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+sign:sharp-direction
+  Lean: LastIterate.Signs.exists_measurable_orthogonal_unit
+  Every array of d<q vectors has an everywhere measurable choice of unit vector orthogonal to every row: choose the first nonzero Gram-Schmidt residual of a standard coordinate vector. When fewer than q vectors have been seen, a Borel unit direction annihilating all of them is obtained by the first nonzero residual. This includes rank-deficient and all-zero prefixes.
+
+sign:sharp-rotation
+  Lean: LastIterate.Signs.uniformUnitBall_prefix_projection_identDistrib; LastIterate.Signs.independent_unit_prefix_projection_tail
+  Reflections preserve the normalized ball law and hence every finite iid prefix law; integrating over an independent random unit direction gives precisely the common fixed-direction tail. Isotropy identifies the projected prefix laws in deterministic equal-norm directions. Independence then permits a random unit direction constructed from a disjoint block, without treating a prefix-dependent direction as fixed.
+
+sign:sharpness
+  Lean: LastIterate.Signs.sign_dates_sharpness; LastIterate.Signs.nullMeasurableSet_unitBallDateFailure
+  For every 1<=r<=q and integer Q>=1, the strict all-date failure event uses the original iid uniform-ball increments and the same extended-real essential support. Its probability tends to one and it is completed-measurable. Use the numerical integer Q of sign:theorem, which is at least eight; no other constants are used. Centering, positive variance, exact support normalization and independent measurable orthogonal selection are proved. The event is strictly below minus the actual support at every original prefix.

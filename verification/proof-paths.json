@@ -1,0 +1,1550 @@
+{
+  "scope": "Selected transitive dependencies through proof bodies of the public Lean library.",
+  "paths": {
+    "LastIterate.Manuscript.aux_population_descent": [
+      "LastIterate.ProxObjective.orbit_run",
+      "LastIterate.proximal_three_point",
+      "LastIterate.ExactProximalRun.decrement",
+      "LastIterate.forecast_initial_cap"
+    ],
+    "LastIterate.Manuscript.aux_suffix": [
+      "LastIterate.FiniteSampleRun.orbit_midcut",
+      "LastIterate.FiniteSampleRun.orbit_cut"
+    ],
+    "LastIterate.Manuscript.aux_sign_scalar": [
+      "LastIterate.Signs.iid_abs_sum_fin_eq",
+      "LastIterate.Signs.blockAbs_monotone",
+      "LastIterate.Signs.sign_growth_projection_fin",
+      "LastIterate.Signs.sign_win_projection_fin"
+    ],
+    "LastIterate.Manuscript.aux_tail_start": [
+      "LastIterate.Cross.numerical_config",
+      "LastIterate.Cross.numerical_split",
+      "LastIterate.Cross.firstCross_spec",
+      "LastIterate.FiniteSampleRun.bad_level_visits",
+      "LastIterate.FiniteSampleRun.bad_first_crossings"
+    ],
+    "LastIterate.Manuscript.aux_tail_comparison": [
+      "LastIterate.Manuscript.tail_comparison_at",
+      "LastIterate.Manuscript.stage_conclusions_of_outcome",
+      "LastIterate.Panel.panel_local_fixed",
+      "LastIterate.Cross.numerical_config",
+      "LastIterate.Cross.stage_success",
+      "LastIterate.Cross.stage_partition",
+      "LastIterate.Cross.real_row_range",
+      "LastIterate.Cross.local_hull_chord",
+      "LastIterate.Cross.older_hull_risk",
+      "LastIterate.Cross.firstCross_after_interval",
+      "LastIterate.Cross.all_active_of_variation"
+    ],
+    "LastIterate.Manuscript.aux_expect_charge": [
+      "LastIterate.Refined.cell_success",
+      "LastIterate.Refined.charge_path",
+      "LastIterate.Manuscript.selected_open_exception",
+      "LastIterate.Manuscript.selected_exception_bound",
+      "LastIterate.condExp_selected_window_indicator",
+      "LastIterate.Cross.commitment_maps",
+      "LastIterate.Cross.firstCross_visit",
+      "LastIterate.Cross.bank_support"
+    ],
+    "LastIterate.Manuscript.aux_boundary_example": [
+      "LastIterate.BoundaryExample.model_convex",
+      "LastIterate.BoundaryExample.model_touches",
+      "LastIterate.BoundaryExample.model_minorizes",
+      "LastIterate.BoundaryExample.unique_step",
+      "LastIterate.BoundaryExample.expected_terminal_excess",
+      "LastIterate.BoundaryExample.no_uniform_rate"
+    ],
+    "LastIterate.Manuscript.aux_envelope_drift": [
+      "LastIterate.Refinement.conditional_signed_drift",
+      "LastIterate.Spectral.signed_segment",
+      "LastIterate.Spectral.elementary_segment"
+    ],
+    "LastIterate.Nonnegative.sharp_complete": [
+      "LastIterate.Nonnegative.sharp_restricted",
+      "LastIterate.Nonnegative.lower",
+      "LastIterate.SmallStep.sharp_clipped_embedded",
+      "LastIterate.SmallStep.clipped_force",
+      "LastIterate.WorstCase.sharp"
+    ],
+    "LastIterate.Nonnegative.nonnegative_minimax": [
+      "LastIterate.Nonnegative.shifted_hard_instance",
+      "LastIterate.Nonnegative.shifted_excess",
+      "LastIterate.AffineTesting.seeded_testing",
+      "LastIterate.MinimaxUpper.expected_upper",
+      "LastIterate.MinimaxUpper.quantile_upper"
+    ],
+    "LastIterate.ConfidenceScalar.average_confidence": [
+      "LastIterate.ConfidenceScalar.slow_ray_path",
+      "LastIterate.ConfidenceScalar.negative_ray_prefix",
+      "LastIterate.ConfidenceScalar.seeded_adverse",
+      "LastIterate.ConfidenceScalar.arithmetic_average"
+    ],
+    "LastIterate.ConstantConfidence.constant_confidence_cost": [
+      "LastIterate.ConstantConfidence.fixed_bounded_probability",
+      "LastIterate.ConstantConfidence.policy_lower_at_k",
+      "LastIterate.ConstantConfidence.affineRun_actual",
+      "LastIterate.ConfidenceScalar.bounded_lower_at_k",
+      "LastIterate.ConstantConfidence.polynomial_calibration",
+      "LastIterate.ConstantConfidence.full_calibration",
+      "LastIterate.ConstantConfidence.polynomial_grid",
+      "LastIterate.ConstantConfidence.full_grid",
+      "LastIterate.last_iterate_confidence"
+    ],
+    "LastIterate.Refinement.multi_grid_energy": [
+      "LastIterate.Refinement.multi_grid_energy_raw",
+      "LastIterate.Refinement.MultiIntervals.energy_eq",
+      "LastIterate.Refinement.MultiIntervals.positive_live_subset",
+      "LastIterate.Refinement.pre_energy_with_pairs",
+      "LastIterate.Refinement.preBound_general"
+    ],
+    "LastIterate.Refinement.multi_grid_energy_raw": [
+      "LastIterate.Refinement.multi_grid_pairs",
+      "LastIterate.Refinement.MultiIntervals.energy_eq",
+      "LastIterate.Refinement.MultiIntervals.positive_live_subset",
+      "LastIterate.Refinement.rowPairs_mono",
+      "LastIterate.Refinement.pre_energy_with_pairs",
+      "LastIterate.Refinement.run_truncated_matrix_with_pairs"
+    ],
+    "LastIterate.Refinement.multi_energy_stopped_tight": [
+      "LastIterate.Refinement.multi_grid_energy_raw",
+      "LastIterate.Refinement.MultiIntervals.union_count",
+      "LastIterate.Refinement.preBound_profile",
+      "LastIterate.Refinement.many_calibration"
+    ],
+    "LastIterate.Refinement.multi_energy_stopped": [
+      "LastIterate.Refinement.multi_grid_energy",
+      "LastIterate.Refinement.MultiIntervals.union_count",
+      "LastIterate.Refinement.many_calibration"
+    ],
+    "LastIterate.Refinement.multi_grid_pairs": [
+      "LastIterate.Refinement.MultiIntervals.union_separated",
+      "LastIterate.Refinement.run_original_pairs"
+    ],
+    "LastIterate.Refinement.envelope_row_on_cell": [
+      "LastIterate.Refinement.run_population_rows",
+      "LastIterate.Refinement.run_local_cost",
+      "LastIterate.Refinement.opening_fourths",
+      "LastIterate.Refinement.noise_fourth_at"
+    ],
+    "LastIterate.Manuscript.integrated_unbounded_pac": [
+      "LastIterate.last_iterate_confidence",
+      "LastIterate.Cross.mean_of_cross_confidence"
+    ],
+    "LastIterate.PopulationLossOn.shifted_average_guarantees": [
+      "LastIterate.FiniteSampleRun.shifted_average_risk_ae",
+      "LastIterate.HasSteps.shifted_average_chain",
+      "LastIterate.shifted_average_sub",
+      "LastIterate.endpoint_displacement_le_sum",
+      "LastIterate.HasSteps.motion",
+      "LastIterate.PopulationLossOn.average_guarantees"
+    ],
+    "LastIterate.PopulationLossOn.ambient_extension": [
+      "LastIterate.PopulationLossOn.ambient_loss_measurable",
+      "LastIterate.PopulationLossOn.dense_ambient_formula",
+      "LastIterate.Panel.extend_convex",
+      "LastIterate.Panel.extend_lipschitz",
+      "LastIterate.Panel.extend_agrees"
+    ],
+    "LastIterate.PopulationLossOn.ambient_support_of_relative": [
+      "LastIterate.PopulationLossOn.ambient_loss_agrees"
+    ],
+    "LastIterate.FiniteSampleRun.conditional_sample_support": [
+      "LastIterate.FiniteSampleRun.conditional_support_fixed",
+      "LastIterate.FiniteSampleRun.raw_fresh_risk",
+      "LastIterate.condExp_fresh_sample",
+      "LastIterate.FiniteSampleRun.fresh_indep",
+      "LastIterate.HasSteps.from_start"
+    ],
+    "LastIterate.FiniteSampleRun.conditional_ambient_support": [
+      "LastIterate.PopulationLossOn.ambient_population",
+      "LastIterate.PopulationLossOn.ambient_support_of_relative",
+      "LastIterate.PopulationLossOn.ambient_risk_agrees",
+      "LastIterate.FiniteSampleRun.conditional_support_fixed_on",
+      "LastIterate.FiniteSampleRun.raw_fresh_risk",
+      "LastIterate.FiniteSampleRun.fresh_indep"
+    ],
+    "LastIterate.one_step": [
+      "LastIterate.proximal_three_point",
+      "LastIterate.proximal_penalized_gap",
+      "LastIterate.proximal_three_point_core"
+    ],
+    "LastIterate.Applications.bundle_fixed_sharp": [
+      "LastIterate.Applications.bundle_admissible",
+      "LastIterate.Applications.bundle_model",
+      "LastIterate.one_step",
+      "LastIterate.WorstCase.sharp"
+    ],
+    "LastIterate.Applications.Composite.composite_fixed_lower": [
+      "LastIterate.Applications.Composite.zero_admissible",
+      "LastIterate.Applications.Composite.partial_run_steps",
+      "LastIterate.Applications.partial_step",
+      "LastIterate.WorstCase.sharp"
+    ],
+    "LastIterate.Illustrations.matching_regimes": [
+      "LastIterate.Illustrations.best_sandwich",
+      "LastIterate.Illustrations.physical_best_step",
+      "LastIterate.Spectral.spectral_global",
+      "LastIterate.Dimension.selected_run",
+      "LastIterate.WorstCase.finite_sample_run"
+    ],
+    "LastIterate.SmallStep.TruncatedRay.truncated_embedded": [
+      "LastIterate.SmallStep.TruncatedRay.truncated_sharp",
+      "LastIterate.SmallStep.sharp_small",
+      "LastIterate.SmallStep.TruncatedRay.coin_fits",
+      "LastIterate.SmallStep.TruncatedRay.slow_fits",
+      "LastIterate.SmallStep.TruncatedRay.floor_minimizer",
+      "LastIterate.SmallStep.TruncatedRay.trunc_eq_affine"
+    ],
+    "LastIterate.last_iterate_tuned": [
+      "LastIterate.last_iterate_complete",
+      "LastIterate.HasSteps.population_excess_cap"
+    ],
+    "LastIterate.Paper.model_run": [
+      "LastIterate.modelSteps_ae",
+      "LastIterate.one_step_ae"
+    ],
+    "LastIterate.Signs.centered_block_growth": [
+      "LastIterate.Signs.l1_khintchine_optimal",
+      "LastIterate.Signs.Cube.parity_energy"
+    ],
+    "LastIterate.Applications.Composite.composite_lower": [
+      "LastIterate.AffineMinimax.sharp_affine"
+    ],
+    "LastIterate.FiniteSampleRun.fresh_tuple_at_stop": [
+      "LastIterate.FiniteSampleRun.fresh_block",
+      "LastIterate.condExp_selected_window_indicator"
+    ],
+    "LastIterate.Spectral.spectral_global": [
+      "LastIterate.last_iterate_expected",
+      "LastIterate.HasSteps.population_excess_cap",
+      "LastIterate.Spectral.spectral_fixed",
+      "LastIterate.Spectral.window_terminal",
+      "LastIterate.Spectral.horizon_original",
+      "LastIterate.Spectral.profile_double",
+      "LastIterate.Spectral.unit_run",
+      "LastIterate.Spectral.tuned_balance"
+    ],
+    "LastIterate.Refinement.integrated_tail": [
+      "LastIterate.Refinement.absorb_scaled_tail",
+      "LastIterate.Refinement.gaussian_union_error",
+      "LastIterate.Refinement.logarithmic_cut_error",
+      "LastIterate.Refinement.level_scale",
+      "LastIterate.Refinement.closed_tail_integrable"
+    ],
+    "LastIterate.Refinement.refined_calibration": [
+      "LastIterate.Refinement.sampling_room",
+      "LastIterate.Refinement.logarithmic_payment",
+      "LastIterate.Refinement.level_scale",
+      "LastIterate.Refinement.refine_log_square",
+      "LastIterate.Refinement.quantitative_level_room"
+    ],
+    "LastIterate.Regression.squared_last": [
+      "LastIterate.Regression.slow_witness",
+      "LastIterate.Regression.slow_iterate",
+      "LastIterate.Regression.noise_witness",
+      "LastIterate.Regression.second_formula",
+      "LastIterate.Regression.noise_step",
+      "LastIterate.Regression.noise_gap",
+      "LastIterate.Regression.tuned_rate",
+      "LastIterate.Regression.upper_raw",
+      "LastIterate.Regression.fit",
+      "LastIterate.Regression.model_step",
+      "LastIterate.Coordinates.run",
+      "LastIterate.last_iterate_expected"
+    ],
+    "LastIterate.Scalar.Product.bounded_box": [
+      "LastIterate.Scalar.Product.centered_meas",
+      "LastIterate.Scalar.Product.risk_split",
+      "LastIterate.Scalar.Product.excess_split",
+      "LastIterate.Scalar.MomentLoss.scalar_envelope"
+    ],
+    "LastIterate.Scalar.MomentLoss.scalar_envelope_pac": [
+      "LastIterate.Scalar.scalar_calibration",
+      "LastIterate.Scalar.clamped_alternative",
+      "LastIterate.Scalar.MomentLoss.learner_upper_tail",
+      "LastIterate.Scalar.MomentLoss.mirror_allowed",
+      "LastIterate.Scalar.MomentLoss.path_le",
+      "LastIterate.Scalar.MomentLoss.projected_upper_tail",
+      "LastIterate.Scalar.Chain.first_entry_bound",
+      "LastIterate.Scalar.Chain.miss_succ",
+      "LastIterate.Scalar.Chain.after_entry",
+      "LastIterate.Scalar.Chain.mean_stationary",
+      "LastIterate.Scalar.Chain.coupled_order",
+      "LastIterate.Scalar.MomentLoss.entry_tail",
+      "LastIterate.Scalar.MomentLoss.largest_floor",
+      "LastIterate.Scalar.MomentLoss.missed_path",
+      "LastIterate.Scalar.MomentLoss.noise_hoeffding",
+      "LastIterate.PopulationLossOn.sample_noise_mgf",
+      "LastIterate.Scalar.Chain.total_hoeffding",
+      "LastIterate.Scalar.MomentLoss.stationary_tail_exists"
+    ],
+    "LastIterate.Scalar.MomentLoss.stationary_tail_exists": [
+      "LastIterate.Scalar.Backward.stationary_law",
+      "LastIterate.Scalar.Backward.past_independent",
+      "LastIterate.Scalar.Backward.past_law",
+      "LastIterate.Scalar.Backward.shift",
+      "LastIterate.Scalar.Backward.stage_antitone",
+      "LastIterate.Scalar.upper_from_above",
+      "LastIterate.Scalar.MomentLoss.stationary_geometric_tail",
+      "LastIterate.Scalar.MomentLoss.stationary_excess_stoploss",
+      "LastIterate.Scalar.MomentLoss.stationary_integral_drift",
+      "LastIterate.Scalar.MomentLoss.level_sample_mean",
+      "LastIterate.Scalar.MomentLoss.level_drift",
+      "LastIterate.Scalar.upper_floor_max",
+      "LastIterate.Scalar.upper_one_step"
+    ],
+    "LastIterate.Scalar.MomentLoss.scalar_envelope": [
+      "LastIterate.Scalar.MomentLoss.path_le",
+      "LastIterate.Scalar.MomentLoss.one_side",
+      "LastIterate.Scalar.MomentLoss.reflected",
+      "LastIterate.Scalar.MomentLoss.mirror_allowed",
+      "LastIterate.Scalar.MomentLoss.upper_mean",
+      "LastIterate.Scalar.Chain.mean_antitone",
+      "LastIterate.Scalar.Chain.run_first",
+      "LastIterate.Scalar.MomentLoss.mean_drift",
+      "LastIterate.Scalar.Chain.mean_last",
+      "LastIterate.Scalar.MomentLoss.mean_step",
+      "LastIterate.Scalar.MomentLoss.risk_monotone_above",
+      "LastIterate.Scalar.upper_one_step",
+      "LastIterate.Scalar.allowed_nonempty",
+      "LastIterate.one_step",
+      "LastIterate.Scalar.squared_error",
+      "LastIterate.Scalar.graph_closed",
+      "LastIterate.Scalar.upper_joint"
+    ],
+    "LastIterate.Panel.panel_budget_finite": [
+      "LastIterate.Panel.panel_budget",
+      "LastIterate.Panel.cone_potential_drop",
+      "LastIterate.Panel.pairDistance_gain",
+      "LastIterate.Panel.cone_projection_maximum",
+      "LastIterate.Panel.signed_point_gain"
+    ],
+    "LastIterate.Panel.panel_minimax": [
+      "LastIterate.Panel.choose_common_chord",
+      "LastIterate.Panel.positive_hull_closed",
+      "LastIterate.Panel.scale_to_convex_hull",
+      "LastIterate.Panel.cone_projection_maximum"
+    ],
+    "LastIterate.Panel.panel_packing": [
+      "LastIterate.Panel.cone_projection_maximum",
+      "LastIterate.separated_direction_card"
+    ],
+    "LastIterate.Panel.Exposure.vector_sum_tail": [
+      "LastIterate.Panel.Exposure.centered_second",
+      "LastIterate.Panel.Exposure.expected_norm",
+      "LastIterate.Panel.Exposure.norm_subgaussian",
+      "LastIterate.Panel.Exposure.exposure_increment",
+      "LastIterate.Panel.Exposure.meanNorm_lip",
+      "LastIterate.Panel.Exposure.split_test"
+    ],
+    "LastIterate.Panel.Commit.impossible_six_levels": [
+      "LastIterate.Panel.Commit.terminal_representative",
+      "LastIterate.Panel.panel_minimax",
+      "LastIterate.Panel.Commit.count_committed",
+      "LastIterate.Panel.Commit.score_projection",
+      "LastIterate.Panel.Commit.normalized_cone",
+      "LastIterate.Panel.panel_budget_finite"
+    ],
+    "LastIterate.Localization.local_ball": [
+      "LastIterate.Localization.localize_run",
+      "LastIterate.Localization.coupled_adapted",
+      "LastIterate.Localization.sample_prox",
+      "LastIterate.exists_measurable_modelStep",
+      "LastIterate.one_step",
+      "LastIterate.Localization.project_reduces",
+      "LastIterate.Localization.project_fixed",
+      "LastIterate.optimalRisk_eq_of_min",
+      "LastIterate.FiniteSampleRun.trajectory_excursion_from_start"
+    ],
+    "LastIterate.Panel.Commit.cross_commit_predictable": [
+      "LastIterate.Panel.Commit.commit_all_lists",
+      "LastIterate.Panel.Commit.cross_commit",
+      "LastIterate.Panel.Commit.weights_choice",
+      "LastIterate.Panel.Commit.continuous_score",
+      "LastIterate.Panel.Commit.measurable_argmin",
+      "LastIterate.Panel.selector_of_closed_hits",
+      "LastIterate.Panel.Commit.separated_chord",
+      "LastIterate.ProxObjective.value_sub_le_slope",
+      "LastIterate.Panel.Commit.unit_move",
+      "LastIterate.Panel.Commit.score_move"
+    ],
+    "LastIterate.Signs.sign_theorem_complete": [
+      "LastIterate.Signs.sign_rows",
+      "LastIterate.Signs.sign_products",
+      "LastIterate.Signs.FiniteSignBound.independent_dates_sequence",
+      "LastIterate.Signs.FiniteSignBound.suffix"
+    ],
+    "LastIterate.Signs.sign_dates_sharpness": [
+      "LastIterate.Signs.iid_sum_abs_gt_one_tendsto",
+      "LastIterate.Signs.uniformUnitBall_projection_variance_pos",
+      "LastIterate.Signs.uniformUnitBall_projectionEssSup",
+      "LastIterate.Signs.uniformUnitBall_prefix_projection_identDistrib",
+      "LastIterate.Signs.independent_unit_prefix_projection_tail",
+      "LastIterate.Signs.independent_future_orthogonal_unit",
+      "LastIterate.Signs.exists_measurable_orthogonal_unit",
+      "LastIterate.Signs.measurable_gramSchmidt"
+    ],
+    "LastIterate.FiniteSampleRun.orbit_outer": [
+      "LastIterate.forecast_initial_cap",
+      "LastIterate.outerCutoff_bounds",
+      "LastIterate.FiniteSampleRun.variation_residual_window"
+    ],
+    "LastIterate.FiniteSampleRun.bad_first_crossings": [
+      "LastIterate.FiniteSampleRun.orbit_outer",
+      "LastIterate.FiniteSampleRun.bad_level_visits",
+      "LastIterate.FiniteSampleRun.orbit_steep",
+      "LastIterate.FiniteSampleRun.forecast_jump",
+      "LastIterate.Cross.firstCross_visit",
+      "LastIterate.forecast_initial_cap"
+    ],
+    "LastIterate.FiniteSampleRun.cut_failure": [
+      "LastIterate.FiniteSampleRun.orbit_cut",
+      "LastIterate.cutoffCost_le_simple",
+      "LastIterate.probReal_upper_of_quarter_moment"
+    ],
+    "LastIterate.Cross.all_active_of_variation": [
+      "LastIterate.Cross.firstCross_visit",
+      "LastIterate.Cross.firstCross_mono"
+    ],
+    "LastIterate.Cross.sum_level_failures": [
+      "LastIterate.Cross.sum_crossing_failures",
+      "LastIterate.Cross.probReal_masked_condExp"
+    ],
+    "LastIterate.Cross.panel_motion_failure": [
+      "LastIterate.Cross.motion_failure",
+      "LastIterate.FiniteSampleRun.midcut_window",
+      "LastIterate.Cross.damped_slope"
+    ],
+    "LastIterate.Cross.variation_failure": [
+      "LastIterate.FiniteSampleRun.variation_slope_window",
+      "LastIterate.Cross.masked_moment_tail"
+    ],
+    "LastIterate.Cross.pastRun": [
+      "LastIterate.FiniteSampleRun.pullback",
+      "LastIterate.FiniteSampleRun.with_independent_bank",
+      "LastIterate.Cross.priorBank_independent"
+    ],
+    "LastIterate.Cross.currentRow_indep_experiment": [
+      "LastIterate.Cross.bankRow_fresh",
+      "LastIterate.Cross.bankRow_joint",
+      "LastIterate.iIndep_with_seed"
+    ],
+    "LastIterate.Cross.filteredRow_measurable": [
+      "LastIterate.Cross.sampledPoint_measurable",
+      "LastIterate.Cross.candidateRow_measurable",
+      "LastIterate.FiniteSampleRun.forecastValue_adapted"
+    ],
+    "LastIterate.Cross.commitment_maps": [
+      "LastIterate.Panel.Commit.cross_commit_predictable"
+    ],
+    "LastIterate.last_iterate_confidence": [
+      "LastIterate.bounded_domain_cross_pac",
+      "LastIterate.Localization.local_ball",
+      "LastIterate.Localization.localization_confidence_room",
+      "LastIterate.FiniteSampleRun.trajectory_excursion",
+      "LastIterate.PopulationLossOn.exists_minimizer_dist_le"
+    ],
+    "LastIterate.last_iterate_second_moment": [
+      "LastIterate.last_iterate_confidence",
+      "LastIterate.Localization.square_tail",
+      "LastIterate.HasSteps.population_excess_cap"
+    ],
+    "LastIterate.last_iterate_expected_of_normalized": [
+      "LastIterate.last_iterate_second_moment",
+      "LastIterate.Localization.local_ball",
+      "LastIterate.Normalization.mean_to_original",
+      "LastIterate.Localization.localization_mean_room",
+      "LastIterate.Localization.coupled_mean_cost"
+    ],
+    "LastIterate.Refined.first_open_probability": [
+      "LastIterate.FiniteSampleRun.tracking_fixed_window",
+      "LastIterate.Refined.terminal_lower_of_tracking",
+      "LastIterate.Refined.weighted_failures"
+    ],
+    "LastIterate.Refined.activeRecords_moments": [
+      "LastIterate.Refined.rowRadius_energy_inputs",
+      "LastIterate.FiniteSampleRun.midcut_window",
+      "LastIterate.Refined.rescale_rowRadius"
+    ],
+    "LastIterate.Regression.Statistical.statistical_comparison": [
+      "LastIterate.Regression.Statistical.upper",
+      "LastIterate.Regression.Statistical.lower",
+      "LastIterate.Regression.Statistical.ridge_upper",
+      "LastIterate.Regression.Statistical.ridge_min",
+      "LastIterate.Regression.Statistical.delete_stability",
+      "LastIterate.Regression.Statistical.delete_expectation",
+      "LastIterate.Regression.Statistical.exact_gap",
+      "LastIterate.Regression.Statistical.base_sample"
+    ],
+    "LastIterate.Applications.Squared.squared_application": [
+      "LastIterate.ClassicalSteps.classical_methods",
+      "LastIterate.Applications.Squared.kernels",
+      "LastIterate.Applications.Squared.rule_rates",
+      "LastIterate.Applications.Squared.public_step",
+      "LastIterate.Applications.Squared.prescribed_family",
+      "LastIterate.Applications.Squared.metric_minimizer",
+      "LastIterate.Applications.Squared.population"
+    ],
+    "LastIterate.Spectral.Ball.ball_reduction": [
+      "LastIterate.Spectral.Ball.restart_on_ball",
+      "LastIterate.Spectral.Ball.conditional_units",
+      "LastIterate.Spectral.Padding.exists_extension",
+      "LastIterate.Panel.pullback_condExp"
+    ],
+    "LastIterate.Spectral.spectral_fixed": [
+      "LastIterate.Spectral.Ball.ball_reduction",
+      "LastIterate.Spectral.Ball.complete_window",
+      "LastIterate.Spectral.Ball.restart_on_ball",
+      "LastIterate.Spectral.Ball.conditional_units",
+      "LastIterate.Spectral.Padding.exists_extension",
+      "LastIterate.Spectral.spectral_fixed_core",
+      "LastIterate.Spectral.gap_conditional",
+      "LastIterate.Panel.fst_ae_iff"
+    ],
+    "LastIterate.Spectral.Ball.compact_suffices": [
+      "LastIterate.Localization.localize_run",
+      "LastIterate.Spectral.Ball.scale_run",
+      "LastIterate.Spectral.Ball.restored_value"
+    ],
+    "LastIterate.ExactProximalRun.sharp_comparator": [
+      "LastIterate.ExactProximalRun.terminal_step_energy",
+      "LastIterate.ExactProximalRun.step_support"
+    ],
+    "LastIterate.Exact.EnvelopeData.condat_unitSmooth": [
+      "LastIterate.Exact.envelope_remainder",
+      "LastIterate.Exact.EnvelopeData.centered_norm_sq"
+    ],
+    "LastIterate.Applications.Squared.fixed_rule_rates": [
+      "LastIterate.ClassicalSteps.classical_methods",
+      "LastIterate.Applications.Squared.prescribed_family"
+    ],
+    "LastIterate.Refined.actual_energy": [
+      "LastIterate.Refinement.energy_stopped",
+      "LastIterate.Refined.actual_stopped_energy",
+      "LastIterate.Refined.actual_first",
+      "LastIterate.Refined.activeRecords_moments",
+      "LastIterate.Refined.first_weighted_markov"
+    ],
+    "LastIterate.Refined.actual_partition": [
+      "LastIterate.Refined.weighted_partition",
+      "LastIterate.Refined.cell_success",
+      "LastIterate.Refined.window_envelope_good",
+      "LastIterate.Refined.actual_panel",
+      "LastIterate.Refined.protoPrefix_adapted"
+    ],
+    "LastIterate.Refined.retained_count": [
+      "LastIterate.Refined.impossible_many_local_panels",
+      "LastIterate.Refined.actual_rep_agreement",
+      "LastIterate.Refined.finalRep_cert",
+      "LastIterate.Refined.local_prefix",
+      "LastIterate.Refined.selected_row_range"
+    ],
+    "LastIterate.Refined.charge_path": [
+      "LastIterate.Refined.retained_count",
+      "LastIterate.Refined.level_charge",
+      "LastIterate.Refined.covered_by_opening",
+      "LastIterate.Cross.local_exists_candidate"
+    ],
+    "LastIterate.Refined.stochastic_tail": [
+      "LastIterate.Refined.charge_path",
+      "LastIterate.Refined.actual_energy",
+      "LastIterate.Refined.actual_partition",
+      "LastIterate.Refined.cut_tail",
+      "LastIterate.FiniteSampleRun.bad_first_crossings"
+    ],
+    "LastIterate.Refined.window_envelope_good": [
+      "LastIterate.Cross.panel_motion_failure",
+      "LastIterate.Cross.variation_failure",
+      "LastIterate.Refined.dyadic_grid",
+      "LastIterate.Refined.forecast_envelope_error",
+      "LastIterate.Refined.variation_by_envelopes"
+    ],
+    "LastIterate.cross_pac": [
+      "LastIterate.Panel.panel_local",
+      "LastIterate.Cross.numerical_config",
+      "LastIterate.Cross.uniform_risk_of_config",
+      "LastIterate.Cross.successful_path",
+      "LastIterate.Cross.stage_partition",
+      "LastIterate.Cross.mean_of_cross_confidence"
+    ],
+    "LastIterate.Cross.numerical_config": [
+      "LastIterate.Cross.numerical_prob",
+      "LastIterate.Cross.confidenceLog_budget",
+      "LastIterate.Cross.numerical_split",
+      "LastIterate.Cross.travel_bounds",
+      "LastIterate.Cross.comparison_calibration"
+    ],
+    "LastIterate.bounded_domain_cross_pac": [
+      "LastIterate.cross_pac",
+      "LastIterate.Normalization.bounded_normalization",
+      "LastIterate.Normalization.raw_tail_conversion"
+    ],
+    "LastIterate.Normalization.bounded_normalization": [
+      "LastIterate.Normalization.scaled_run",
+      "LastIterate.Normalization.normalized_population",
+      "LastIterate.Normalization.scaled_optimum"
+    ],
+    "LastIterate.Cross.uniform_risk_of_config": [
+      "LastIterate.Cross.risk_with_config",
+      "LastIterate.Cross.terminal_joint",
+      "LastIterate.Cross.mean_of_cross_confidence"
+    ],
+    "LastIterate.Cross.configured_tail": [
+      "LastIterate.Cross.successful_path",
+      "LastIterate.Cross.stage_partition",
+      "LastIterate.FiniteSampleRun.bad_first_crossings",
+      "LastIterate.FiniteSampleRun.cut_failure"
+    ],
+    "LastIterate.Cross.successful_path": [
+      "LastIterate.Cross.panelPrefix_on_cell",
+      "LastIterate.Cross.all_active_of_variation",
+      "LastIterate.Cross.impossible_local_panels",
+      "LastIterate.Cross.real_row_range"
+    ],
+    "LastIterate.Cross.impossible_local_panels": [
+      "LastIterate.Cross.local_hull_chord",
+      "LastIterate.Cross.local_exists_candidate",
+      "LastIterate.Cross.impossible_committed_rows"
+    ],
+    "LastIterate.Cross.protocol_control": [
+      "LastIterate.Panel.panel_local_fixed",
+      "LastIterate.Cross.commitment_maps",
+      "LastIterate.Cross.stage_partition"
+    ],
+    "LastIterate.Cross.stage_partition": [
+      "LastIterate.Cross.partition_conditional",
+      "LastIterate.Cross.sum_crossing_failures",
+      "LastIterate.Cross.stage_success"
+    ],
+    "LastIterate.Cross.stage_success": [
+      "LastIterate.Cross.stage_panel",
+      "LastIterate.Cross.variation_failure",
+      "LastIterate.Cross.anchor_geometry",
+      "LastIterate.Cross.stage_variation"
+    ],
+    "LastIterate.Cross.stage_panel": [
+      "LastIterate.Cross.currentRow_indep_experiment",
+      "LastIterate.Cross.panel_motion_failure",
+      "LastIterate.Cross.stagePrefix_adapted"
+    ],
+    "LastIterate.Cross.stagePrefix_adapted": [
+      "LastIterate.Cross.stageRecord_adapted",
+      "LastIterate.Cross.panelPrefix_adapted",
+      "LastIterate.Cross.stage_dates"
+    ],
+    "LastIterate.Cross.panelPrefix_on_cell": [
+      "LastIterate.Cross.repSeq_agrees",
+      "LastIterate.Cross.readBy_eq"
+    ],
+    "LastIterate.Cross.impossible_committed_rows": [
+      "LastIterate.Cross.exists_terminal_minimizer",
+      "LastIterate.Cross.older_hull_risk",
+      "LastIterate.Panel.Commit.impossible_six_levels"
+    ],
+    "LastIterate.Cross.exists_terminal_minimizer": [
+      "LastIterate.Panel.Commit.weights_choice"
+    ],
+    "LastIterate.Cross.comparison_calibration": [
+      "LastIterate.Cross.level_multiplier"
+    ],
+    "LastIterate.Cross.mean_of_cross_confidence": [
+      "LastIterate.Cross.mean_le_of_linear_exponential_tail"
+    ],
+    "LastIterate.FiniteSampleRun.orbit_steep": [
+      "LastIterate.FiniteSampleRun.steep_visit_cover",
+      "LastIterate.ProxObjective.steep_orbit_witness",
+      "LastIterate.scale_initial_residual",
+      "LastIterate.scale_forecast_travel",
+      "LastIterate.scaleDetEntry_local",
+      "LastIterate.FiniteSampleRun.steep_charge",
+      "LastIterate.ProxObjective.witnessPossibility_closed",
+      "LastIterate.FiniteSampleRun.tracking_fixed_window",
+      "LastIterate.FiniteSampleRun.charge_close_comparison",
+      "LastIterate.FiniteSampleRun.sum_steep_charge",
+      "LastIterate.charge_close_count",
+      "LastIterate.ProxObjective.exists_sublevel_projection",
+      "LastIterate.DirectionWitness.scale_ratio",
+      "LastIterate.finite_direction_cover",
+      "LastIterate.directional_lag_count",
+      "LastIterate.steep_charge_absorb",
+      "LastIterate.probReal_iUnion_geometric"
+    ],
+    "LastIterate.Schedules.all_schedules": [
+      "LastIterate.Schedules.indicator_entropy",
+      "LastIterate.Schedules.Prescription.normalized_all"
+    ],
+    "LastIterate.Schedules.polyconfidence": [
+      "LastIterate.Schedules.indicator_entropy",
+      "LastIterate.Schedules.Prescription.normalized_poly"
+    ],
+    "LastIterate.Schedules.no_uniform_constant": [
+      "LastIterate.Schedules.all_schedules"
+    ],
+    "LastIterate.Schedules.TerminalRun.rules_out": [
+      "LastIterate.Schedules.TerminalRun.calibration",
+      "LastIterate.Schedules.TerminalRun.terminal_run",
+      "LastIterate.Schedules.TerminalRun.on_suffix",
+      "LastIterate.Schedules.TerminalRun.event_mass"
+    ],
+    "LastIterate.Schedules.Adaptive.quantile_upper": [
+      "LastIterate.Schedules.Adaptive.simultaneous",
+      "LastIterate.Schedules.Adaptive.endpoint_cost",
+      "LastIterate.Schedules.Adaptive.wrong_endpoint",
+      "LastIterate.Schedules.Adaptive.majority_hoeffding",
+      "LastIterate.Schedules.Adaptive.kick",
+      "LastIterate.Schedules.Adaptive.hold"
+    ],
+    "LastIterate.Schedules.Adaptive.predictable": [
+      "LastIterate.Schedules.Adaptive.prefix_congr"
+    ],
+    "LastIterate.Refinement.selected_charge": [
+      "LastIterate.Refinement.adjacent_row",
+      "LastIterate.Refinement.discarded_increment",
+      "LastIterate.Refinement.badPair_markov",
+      "LastIterate.Refinement.event_cauchy",
+      "LastIterate.Refinement.expected_consecutive_pairs",
+      "LastIterate.Refinement.consecutive_pairs",
+      "LastIterate.Refinement.trunc_response",
+      "LastIterate.Refinement.weighted_cauchy",
+      "LastIterate.Refinement.elliptical_potential",
+      "LastIterate.Refinement.gram_leverage_le_one",
+      "LastIterate.Refinement.determinant_budget",
+      "LastIterate.Refinement.det_rank_one",
+      "LastIterate.Refinement.spectral_log_det"
+    ],
+    "LastIterate.Refinement.GridRecords.terminal_signed_replacement": [
+      "LastIterate.Refinement.GridRecords.stopped_grid_cancellation",
+      "LastIterate.Refinement.GridRecords.stopped_term_zero",
+      "LastIterate.Refinement.predictable_inner_centered",
+      "LastIterate.Refinement.innovation_centered",
+      "LastIterate.Refinement.GridRecords.pastVector_measurable",
+      "LastIterate.Refinement.GridRecords.meanStart_early",
+      "LastIterate.Refinement.GridRecords.started_eq_early",
+      "LastIterate.Refinement.GridRecords.pastVector_zero_before"
+    ],
+    "LastIterate.Refinement.grid_calibration": [
+      "LastIterate.Refinement.calibration_logs",
+      "LastIterate.Refinement.ratio_limits"
+    ],
+    "LastIterate.OraclePanel.sample_coupling": [
+      "LastIterate.Panel.panel_tangent",
+      "LastIterate.OraclePanel.samplePacket_law",
+      "LastIterate.OraclePanel.samplePacket_update",
+      "LastIterate.OraclePanel.image_given"
+    ],
+    "LastIterate.OraclePanel.sample_forecast": [
+      "LastIterate.Panel.panelLossDiff_abs_le",
+      "LastIterate.Panel.panelLossDiff_integral",
+      "LastIterate.condExp_fresh_sample"
+    ],
+    "LastIterate.OraclePanel.panel_oracle": [
+      "LastIterate.OraclePanel.oracle_fixed",
+      "LastIterate.OraclePanel.FixedOracleUniform.stopped",
+      "LastIterate.OraclePanel.FixedOracleUniform.on_cell",
+      "LastIterate.OraclePanel.joint_on_cell",
+      "LastIterate.OraclePanel.cell_packet_law",
+      "LastIterate.OraclePanel.cell_row",
+      "LastIterate.OraclePanel.cell_small",
+      "LastIterate.OraclePanel.cell_condExp",
+      "LastIterate.OraclePanel.compare_on_cell",
+      "LastIterate.OraclePanel.motion_on_cell",
+      "LastIterate.condExp_selected_window_indicator",
+      "LastIterate.Signs.sign_theorem_complete",
+      "LastIterate.OraclePanel.assemble",
+      "LastIterate.OraclePanel.budgets",
+      "LastIterate.OraclePanel.forecast_window",
+      "LastIterate.OraclePanel.chosen_sign",
+      "LastIterate.OraclePanel.chosen_noise",
+      "LastIterate.OraclePanel.signed_window",
+      "LastIterate.Panel.sampled_low_risk",
+      "LastIterate.OraclePanel.finish_oracle",
+      "LastIterate.Panel.panel_tangent_floor"
+    ],
+    "LastIterate.OraclePanel.forecast_window": [
+      "LastIterate.OraclePanel.stopped_scalar",
+      "LastIterate.OraclePanel.telescope_compare",
+      "LastIterate.ProxObjective.orbit_est"
+    ],
+    "LastIterate.OraclePanel.signed_window": [
+      "LastIterate.OraclePanel.vector_window",
+      "LastIterate.OraclePanel.predictable_slope",
+      "LastIterate.OraclePanel.kernel_block",
+      "LastIterate.Panel.Exposure.vector_sum_tail",
+      "LastIterate.condExp_azuma_terminal"
+    ],
+    "LastIterate.OraclePanel.finish_oracle": [
+      "LastIterate.OraclePanel.packet_chord",
+      "LastIterate.OraclePanel.cap_qualifying",
+      "LastIterate.OraclePanel.sum_packet_steps"
+    ],
+    "LastIterate.OraclePanel.chosen_sign": [
+      "LastIterate.OraclePanel.conditional_sign",
+      "LastIterate.OraclePanel.failure_section",
+      "LastIterate.OraclePanel.frozen_block",
+      "LastIterate.OraclePanel.step_from_kernel",
+      "LastIterate.OraclePanel.all_weights",
+      "LastIterate.Panel.condSmall_independent_choice"
+    ],
+    "LastIterate.Spectral.spectral_bounded": [
+      "LastIterate.Spectral.stopped_from_fixed",
+      "LastIterate.Spectral.bounded_fixed",
+      "LastIterate.Spectral.spectral_fixed",
+      "LastIterate.Spectral.diameter_test",
+      "LastIterate.Spectral.clip_floor",
+      "LastIterate.Spectral.test_charge",
+      "LastIterate.Spectral.clip_profile",
+      "LastIterate.Spectral.clip_profile_mono",
+      "LastIterate.Spectral.tower_add"
+    ],
+    "LastIterate.Spectral.spectral_cut": [
+      "LastIterate.Spectral.spectral_fixed",
+      "LastIterate.Spectral.stopped_from_fixed",
+      "LastIterate.condExp_selected_window",
+      "LastIterate.Spectral.gap_uniform",
+      "LastIterate.Spectral.fixed_from_transfer",
+      "LastIterate.Spectral.transfer_original",
+      "LastIterate.Spectral.Padding.exists_extension",
+      "LastIterate.Spectral.Padding.cond_le_of_product",
+      "LastIterate.Spectral.transfer_in_horizon",
+      "LastIterate.Spectral.split_geometry",
+      "LastIterate.Spectral.harm_bounds",
+      "LastIterate.Spectral.signed_segment",
+      "LastIterate.Refinement.conditional_signed_drift",
+      "LastIterate.Spectral.preliminary",
+      "LastIterate.Spectral.shrunk_grid",
+      "LastIterate.Spectral.shrunk_bridge",
+      "LastIterate.Spectral.double_residual",
+      "LastIterate.Spectral.shrunk_inputs",
+      "LastIterate.Spectral.shrink_geom",
+      "LastIterate.Spectral.one_radius",
+      "LastIterate.Spectral.one_window_grid",
+      "LastIterate.Spectral.single_count",
+      "LastIterate.Spectral.prefix_run",
+      "LastIterate.Spectral.one_profile",
+      "LastIterate.Refinement.multi_grid_energy_raw",
+      "LastIterate.Refinement.pre_energy_with_pairs",
+      "LastIterate.Refinement.multi_grid_pairs",
+      "LastIterate.Refinement.grid_calibration",
+      "LastIterate.FiniteSampleRun.diss_scaled_window"
+    ],
+    "LastIterate.Refinement.grid_interval_moments": [
+      "LastIterate.Refinement.grid_halving_count",
+      "LastIterate.Refinement.envelope_window_moment",
+      "LastIterate.Refinement.halfGap_sq_large",
+      "LastIterate.Refinement.halfGap_sq_small",
+      "LastIterate.Refinement.prox_cap",
+      "LastIterate.Refinement.bridge_halvings",
+      "LastIterate.Refinement.moreau_halving",
+      "LastIterate.Refinement.terminal_residual_le_radius",
+      "LastIterate.Refinement.integerGrid_entry"
+    ],
+    "LastIterate.Refinement.IntervalRecords.live_count": [
+      "LastIterate.Refinement.integerGrid_count",
+      "LastIterate.Refinement.grid_extent",
+      "LastIterate.Refinement.IntervalRecords.live_union"
+    ],
+    "LastIterate.Refinement.run_truncated_matrix": [
+      "LastIterate.Refinement.IntervalRecords.conditional_children_matrix",
+      "LastIterate.Refinement.conditional_sqrt_charge",
+      "LastIterate.Refinement.IntervalRecords.children_mass",
+      "LastIterate.Refinement.IntervalRecords.exact_neighbors",
+      "LastIterate.Refinement.lagIndex_next",
+      "LastIterate.Refinement.chronological_mass",
+      "LastIterate.Refinement.lagAt_prefix_sum",
+      "LastIterate.Refinement.consecutive_pairs",
+      "LastIterate.Refinement.determinant_budget",
+      "LastIterate.Refinement.trunc_response",
+      "LastIterate.Refinement.stopped_response",
+      "LastIterate.Refinement.response_local",
+      "LastIterate.Refinement.run_local_cost",
+      "LastIterate.Refinement.GridRecords.stopped_opening_charge",
+      "LastIterate.Refinement.noise_fourth_at",
+      "LastIterate.Refinement.run_original_pairs",
+      "LastIterate.Refinement.IntervalRecords.live_separation"
+    ],
+    "LastIterate.Refinement.energy_stopped": [
+      "LastIterate.Refinement.pre_energy_with_pairs",
+      "LastIterate.Refinement.multi_energy_stopped_tight",
+      "LastIterate.Refinement.multi_grid_energy_raw",
+      "LastIterate.Refinement.multi_grid_pairs",
+      "LastIterate.Refinement.preBound_profile",
+      "LastIterate.Refinement.countCap_size",
+      "LastIterate.Refinement.many_calibration",
+      "LastIterate.Refinement.IntervalRecords.separated_of_next",
+      "LastIterate.Refinement.MultiIntervals.union_count",
+      "LastIterate.Refinement.IntervalRecords.asMulti_count",
+      "LastIterate.Refinement.IntervalRecords.asMulti_energy",
+      "LastIterate.Refinement.stopped_entry",
+      "LastIterate.Refinement.entry_dominates",
+      "LastIterate.Refinement.IntervalRecords.top_count",
+      "LastIterate.Refinement.stopped_discard",
+      "LastIterate.Refinement.IntervalRecords.stopped_payload",
+      "LastIterate.Refinement.run_discard_local",
+      "LastIterate.Refinement.conditional_badPair",
+      "LastIterate.Refinement.conditional_event_cauchy",
+      "LastIterate.Refinement.opening_fourths",
+      "LastIterate.Refinement.noise_fourth_at",
+      "LastIterate.Refinement.log_grid_gap_moment",
+      "LastIterate.Refinement.IntervalRecords.energy_telescope",
+      "LastIterate.Refinement.interval_telescope",
+      "LastIterate.Refinement.IntervalRecords.sum_derived",
+      "LastIterate.Refinement.IntervalRecords.sum_row_errors",
+      "LastIterate.Refinement.energy_path_bound",
+      "LastIterate.Refinement.run_adjacent_rows",
+      "LastIterate.Refinement.adjacent_row",
+      "LastIterate.Refinement.run_population_rows",
+      "LastIterate.Refinement.radius_fourth_integrable",
+      "LastIterate.Refinement.IntervalRecords.energy_integrable",
+      "LastIterate.Refinement.IntervalRecords.matrix_integrable",
+      "LastIterate.Refinement.run_truncated_matrix_with_pairs",
+      "LastIterate.Refinement.run_original_pairs",
+      "LastIterate.Refinement.GridRecords.stopped_grid_cancellation",
+      "LastIterate.Refinement.determinant_budget"
+    ],
+    "LastIterate.Refinement.GridRecords.conditional_abs_signed_pairs": [
+      "LastIterate.Refinement.GridRecords.terminal_signed_replacement",
+      "LastIterate.Refinement.GridRecords.terminal_noise_bound",
+      "LastIterate.Refinement.GridRecords.signed_noise_eq",
+      "LastIterate.Refinement.GridRecords.stopped_grid_cancellation"
+    ],
+    "LastIterate.Refinement.selected_row_fourths": [
+      "LastIterate.Refinement.noise_fourth_at_stop",
+      "LastIterate.Refinement.lagVector_diameter",
+      "LastIterate.Refinement.norm_sub_fourth"
+    ],
+    "LastIterate.Refinement.run_original_pairs": [
+      "LastIterate.Refinement.GridRecords.conditional_original_pairs",
+      "LastIterate.Refinement.run_population_rows",
+      "LastIterate.Refinement.moreau_antitone",
+      "LastIterate.Refinement.run_local_cost",
+      "LastIterate.Refinement.both_row_variances",
+      "LastIterate.Refinement.conditional_scalar_isometry",
+      "LastIterate.Refinement.past_scalar_cross_zero",
+      "LastIterate.Refinement.local_charge_majorant",
+      "LastIterate.Refinement.lagVector_diameter",
+      "LastIterate.Refinement.noise_fourth_at",
+      "LastIterate.Refinement.row_errors_integrable",
+      "LastIterate.Refinement.GridRecords.stopped_opening_charge",
+      "LastIterate.Refinement.GridRecords.stopped_grid_cancellation"
+    ],
+    "LastIterate.Refinement.run_population_rows": [
+      "LastIterate.Refinement.normalized_common_support",
+      "LastIterate.Refinement.augmented_mean_support",
+      "LastIterate.Refinement.ramp_conditional_motion",
+      "LastIterate.Refinement.ramp_motion",
+      "LastIterate.Refinement.ramp_partial",
+      "LastIterate.Refinement.upper_row",
+      "LastIterate.Refinement.half_average_upper",
+      "LastIterate.iterateAverage_jensen",
+      "LastIterate.Refinement.moreau_spatial_split",
+      "LastIterate.Refinement.lower_row",
+      "LastIterate.Refinement.row_weight_bounds",
+      "LastIterate.Refinement.lag_floor",
+      "LastIterate.Refinement.ramp_origin",
+      "LastIterate.Refinement.weighted_square_telescope"
+    ],
+    "LastIterate.Refinement.GridRecords.conditional_original_pairs": [
+      "LastIterate.Refinement.distinct_row_test",
+      "LastIterate.Refinement.column_weight",
+      "LastIterate.Refinement.row_weight",
+      "LastIterate.Refinement.pair_self_lower",
+      "LastIterate.Refinement.GridRecords.conditional_signed_pairs",
+      "LastIterate.Refinement.GridRecords.terminal_noise_bound",
+      "LastIterate.Refinement.GridRecords.terminal_signed_replacement",
+      "LastIterate.Refinement.GridRecords.stopped_grid_cancellation",
+      "LastIterate.Refinement.GridRecords.stopped_opening_charge",
+      "LastIterate.Refinement.stopped_open_eq",
+      "LastIterate.Refinement.GridRecords.start_indicator_eq"
+    ],
+    "LastIterate.Refinement.many_calibration": [
+      "LastIterate.Refinement.many_calibration_real",
+      "LastIterate.Refinement.calibration_logs"
+    ],
+    "LastIterate.Refinement.conditional_signed_drift": [
+      "LastIterate.Refinement.signed_drift_pathwise",
+      "LastIterate.Refinement.moreau_test",
+      "LastIterate.Refinement.support_gain",
+      "LastIterate.Refinement.run_moreau_integrable",
+      "LastIterate.Refinement.prox_cap",
+      "LastIterate.PopulationLossOn.predictable_comparison_centered",
+      "LastIterate.FiniteSampleRun.fresh_indep"
+    ],
+    "LastIterate.Refinement.moreau_halving": [
+      "LastIterate.Refinement.moreau_test"
+    ],
+    "LastIterate.Refinement.augmented_mean_support": [
+      "LastIterate.Refinement.revealed_update_expectation",
+      "LastIterate.Refinement.independent_restriction",
+      "LastIterate.Refinement.simultaneous_mean_support",
+      "LastIterate.Refinement.fixed_mean_support",
+      "LastIterate.Refinement.empirical_support",
+      "LastIterate.PopulationLossOn.predictable_comparison_centered",
+      "LastIterate.Refinement.velocity_bound"
+    ],
+    "LastIterate.Refinement.run_grid_cancellation": [
+      "LastIterate.Refinement.GridRecords.stopped_grid_cancellation",
+      "LastIterate.Refinement.GridRecords.terminal_signed_replacement",
+      "LastIterate.Refinement.scaledPath_memLp",
+      "LastIterate.Refinement.scaledPath_adapted"
+    ],
+    "LastIterate.Refinement.noise_fourth_at_stop": [
+      "LastIterate.condExp_selected_window",
+      "LastIterate.Refinement.noise_fourth_at",
+      "LastIterate.Refinement.block_fourth",
+      "LastIterate.Refinement.quartic_update",
+      "LastIterate.Refinement.square_update",
+      "LastIterate.Refinement.charge_recursion",
+      "LastIterate.Refinement.scaled_noise_bound",
+      "LastIterate.Refinement.innovation_centered"
+    ],
+    "LastIterate.Signs.sign_rows": [
+      "LastIterate.Signs.countable_failure_directions",
+      "LastIterate.Signs.original_rows_countable_bound",
+      "LastIterate.Signs.paired_discrepancy_tail",
+      "LastIterate.Signs.facePatterns_card_le",
+      "LastIterate.Signs.paired_exchange_preserves"
+    ],
+    "LastIterate.HingeExperiment.sharp_hinge_interval": [
+      "LastIterate.AffineTesting.seeded_testing",
+      "LastIterate.HingeExperiment.interval_hinge"
+    ],
+    "LastIterate.HingeExperiment.sharp_hinge_plane": [
+      "LastIterate.AffineTesting.seeded_testing",
+      "LastIterate.HingeExperiment.plane_hinge"
+    ],
+    "LastIterate.FiniteSampleRun.orbit_variation": [
+      "LastIterate.FiniteSampleRun.variation_block_data",
+      "LastIterate.FiniteSampleRun.variation_residual_stopped",
+      "LastIterate.FiniteSampleRun.variation_slope_window",
+      "LastIterate.FiniteSampleRun.tracking_fixed_window"
+    ],
+    "LastIterate.Panel.panel_tangent": [
+      "LastIterate.Panel.finite_graph_choice",
+      "LastIterate.ProxObjective.slope_measurable",
+      "LastIterate.Panel.anchor_mean_plane",
+      "LastIterate.Panel.support_normal_decomposition",
+      "LastIterate.Panel.measurable_realization",
+      "LastIterate.Panel.subdifferential_interchange",
+      "LastIterate.Panel.meanExtension_agrees",
+      "LastIterate.Panel.compact_means",
+      "LastIterate.Panel.weak_compact_selections",
+      "LastIterate.Panel.testQuot_tendsto",
+      "LastIterate.Panel.exists_measurable_directional_support",
+      "LastIterate.Panel.sampleParameter_hasLaw",
+      "LastIterate.Panel.extend_joint_continuous"
+    ],
+    "LastIterate.Panel.fixed_comparison_window": [
+      "LastIterate.Panel.masked_comparison_window",
+      "LastIterate.Panel.panel_motion_exception",
+      "LastIterate.Panel.condExp_moment_tail",
+      "LastIterate.HasSteps.telescope",
+      "LastIterate.Panel.stopped_comparison_tail",
+      "LastIterate.Panel.stopped_fresh_tail",
+      "LastIterate.condExp_fresh_sample",
+      "LastIterate.condExp_azuma_terminal",
+      "LastIterate.ProxObjective.orbit_est"
+    ],
+    "LastIterate.Panel.selected_tangent_floor": [
+      "LastIterate.Panel.panel_tangent",
+      "LastIterate.Panel.panel_tangent_floor",
+      "LastIterate.ProxObjective.orbit_est"
+    ],
+    "LastIterate.Panel.fixed_slope_absolute": [
+      "LastIterate.Panel.panel_motion_exception",
+      "LastIterate.Panel.masked_slope_absolute"
+    ],
+    "LastIterate.Panel.sampled_suffix_signs_complete": [
+      "LastIterate.Signs.sign_theorem_complete",
+      "LastIterate.Panel.sampled_suffix_signs"
+    ],
+    "LastIterate.Panel.finish_local_path": [
+      "LastIterate.Panel.successful_lag_chord",
+      "LastIterate.Panel.panelScore_cap_chord",
+      "LastIterate.Panel.weakPassCount_eq_card"
+    ],
+    "LastIterate.Exact.Condat.condat_specialization": [
+      "LastIterate.Exact.Condat.noisy_step",
+      "LastIterate.Exact.Condat.weighted_identity",
+      "LastIterate.Exact.Condat.four_squares",
+      "LastIterate.Exact.Condat.UnitSmooth.lip"
+    ],
+    "LastIterate.Exact.prox_harmonic": [
+      "LastIterate.Exact.EnvelopeData.harmonic_telescope",
+      "LastIterate.Exact.EnvelopeData.harmonic_conditional",
+      "LastIterate.Exact.Condat.condat_specialization",
+      "LastIterate.Exact.EnvelopeData.condat_unitSmooth",
+      "LastIterate.Exact.EnvelopeData.variance_le",
+      "LastIterate.Exact.EnvelopeData.risk_transfer",
+      "LastIterate.condExp_fresh_sample"
+    ],
+    "LastIterate.Exact.EnvelopeData.harmonic_inf": [
+      "LastIterate.Exact.EnvelopeData.harmonic_telescope",
+      "LastIterate.Exact.EnvelopeData.psi_initial_eq"
+    ],
+    "LastIterate.entire_direction_cover": [
+      "LastIterate.separated_direction_card"
+    ],
+    "LastIterate.Refined.actual_stopped_energy": [
+      "LastIterate.Refinement.energy_stopped",
+      "LastIterate.Refined.activeRecords_moments",
+      "LastIterate.Refined.actual_first"
+    ],
+    "LastIterate.scale_comparison_exact": [
+      "LastIterate.ProxObjective.short_residual_at_orbit",
+      "LastIterate.ProxObjective.orbit_contraction"
+    ],
+    "LastIterate.Exact.prox_stability": [
+      "LastIterate.Exact.EnvelopeData.coupling",
+      "LastIterate.IsExactProx.firm_squared",
+      "LastIterate.Exact.EnvelopeData.displacement",
+      "LastIterate.Exact.EnvelopeData.expected_exchange",
+      "LastIterate.Exact.swapSample_law",
+      "LastIterate.Exact.independent_copy_exchange"
+    ],
+    "LastIterate.Exact.prox_canonical": [
+      "LastIterate.Exact.full_of_canonical",
+      "LastIterate.Exact.canonical_of_full",
+      "LastIterate.Exact.ExactCase.value_large",
+      "LastIterate.Exact.ExactCase.law_large",
+      "LastIterate.Exact.ExactCase.cap",
+      "LastIterate.HasSteps.population_excess_cap"
+    ],
+    "LastIterate.Exact.prox_envelope": [
+      "LastIterate.Exact.envelope_remainder",
+      "LastIterate.Exact.envelope_hasGradientAt",
+      "LastIterate.Exact.EnvelopeData.env_joint",
+      "LastIterate.Exact.EnvelopeData.gr_coord_measurable",
+      "LastIterate.Exact.EnvelopeData.displacement",
+      "LastIterate.Exact.EnvelopeData.surrogate",
+      "LastIterate.Exact.EnvelopeData.sample_env_lip",
+      "LastIterate.Exact.EnvelopeData.risk_transfer"
+    ],
+    "LastIterate.Dimension.dim_full": [
+      "LastIterate.Dimension.full_witness",
+      "LastIterate.Dimension.full_core",
+      "LastIterate.Dimension.rescale_univ",
+      "LastIterate.Dimension.Axes.delay_example",
+      "LastIterate.Dimension.slow_shift_univ",
+      "LastIterate.Dimension.absolute_univ",
+      "LastIterate.Dimension.Example.selected_mean",
+      "LastIterate.Dimension.Example.selected_path",
+      "LastIterate.Dimension.mean_le_selectedWorst",
+      "LastIterate.Dimension.selected_run",
+      "LastIterate.ClassicalSteps.public_slope"
+    ],
+    "LastIterate.Dimension.dim_tuned": [
+      "LastIterate.Dimension.dim_fixed",
+      "LastIterate.Dimension.tuned_at_step",
+      "LastIterate.Dimension.canonical_step",
+      "LastIterate.Dimension.height_shrink",
+      "LastIterate.Dimension.slow_affine_ball",
+      "LastIterate.Dimension.absolute_ball"
+    ],
+    "LastIterate.Dimension.dim_fixed": [
+      "LastIterate.Dimension.dim_delay",
+      "LastIterate.Dimension.absolute_ball",
+      "LastIterate.Dimension.slow_affine_ball",
+      "LastIterate.Dimension.calibration",
+      "LastIterate.Dimension.lift_record"
+    ],
+    "LastIterate.Dimension.dim_delay": [
+      "LastIterate.Dimension.Axes.delay_example",
+      "LastIterate.Dimension.exists_axes",
+      "LastIterate.Dimension.Axes.path_active",
+      "LastIterate.Dimension.Axes.path_step",
+      "LastIterate.Dimension.Axes.path_end",
+      "LastIterate.Dimension.Axes.path_injective",
+      "LastIterate.Dimension.state_injective",
+      "LastIterate.Dimension.state_bound",
+      "LastIterate.Dimension.terminal_value",
+      "LastIterate.Dimension.exists_finite_selector",
+      "LastIterate.Dimension.Example.le_unitWorst"
+    ],
+    "LastIterate.Dimension.external_path": [
+      "LastIterate.Dimension.gram_posDef",
+      "LastIterate.Dimension.exists_gram_family",
+      "LastIterate.Dimension.dir_indep",
+      "LastIterate.Dimension.phase_active",
+      "LastIterate.Dimension.word_supported",
+      "LastIterate.Dimension.word_value",
+      "LastIterate.Dimension.repeats_eps"
+    ],
+    "LastIterate.Dimension.dim_core": [
+      "LastIterate.Dimension.terminal_value",
+      "LastIterate.Dimension.steps_formula",
+      "LastIterate.Dimension.state_injective",
+      "LastIterate.Dimension.state_bound",
+      "LastIterate.Dimension.word_supported",
+      "LastIterate.Dimension.word_value",
+      "LastIterate.Dimension.core_selector",
+      "LastIterate.Dimension.exists_finite_selector",
+      "LastIterate.Dimension.value_smul",
+      "LastIterate.Dimension.gram_posDef"
+    ],
+    "LastIterate.Moments.Trajectory.of_models": [
+      "LastIterate.one_step"
+    ],
+    "LastIterate.Moments.moments_suffix_tuned": [
+      "LastIterate.Moments.moments_suffix"
+    ],
+    "LastIterate.Moments.moments_suffix": [
+      "LastIterate.Moments.Trajectory.suffix_comparison",
+      "LastIterate.Moments.Trajectory.appended_comparison",
+      "LastIterate.Moments.Trajectory.extended_measurable",
+      "LastIterate.Moments.SampleObjective.update_measurable",
+      "LastIterate.exists_measurable_modelStep",
+      "LastIterate.Moments.Trajectory.expected_step",
+      "LastIterate.Moments.Trajectory.move",
+      "LastIterate.Moments.Trajectory.state_L2",
+      "LastIterate.one_step",
+      "LastIterate.Moments.SampleObjective.observed_mean",
+      "LastIterate.condExp_fresh_sample",
+      "LastIterate.Moments.suffix_harmonic",
+      "LastIterate.Moments.suffixMean_step"
+    ],
+    "LastIterate.Moments.Rare.moments_rare": [
+      "LastIterate.Moments.Rare.second_moment",
+      "LastIterate.Moments.Rare.mean_lower",
+      "LastIterate.Moments.Rare.update_methods",
+      "LastIterate.Moments.Rare.rare_terminal",
+      "LastIterate.Moments.Rare.terminal_jump",
+      "LastIterate.Moments.Rare.confidence_rate_fails"
+    ],
+    "LastIterate.Illustrations.physical_best_step": [
+      "LastIterate.Dimension.dim_full",
+      "LastIterate.Illustrations.physical_rate_le_formula"
+    ],
+    "LastIterate.Illustrations.physical_tuned_witness": [
+      "LastIterate.Dimension.full_witness",
+      "LastIterate.Illustrations.physical_rate_le_formula"
+    ],
+    "LastIterate.Illustrations.canonical_vs_minimax": [
+      "LastIterate.WorstCase.sharp",
+      "LastIterate.MinimaxUpper.minimax_all",
+      "LastIterate.Illustrations.canonical_ratio"
+    ],
+    "LastIterate.Illustrations.integrated_bounded_pac": [
+      "LastIterate.bounded_domain_cross_pac",
+      "LastIterate.Cross.mean_of_cross_confidence"
+    ],
+    "LastIterate.Illustrations.tracking_general_step": [
+      "LastIterate.proximal_three_point"
+    ],
+    "LastIterate.Illustrations.physical_tracking_window": [
+      "LastIterate.FiniteSampleRun.tracking_fixed_window",
+      "LastIterate.IsExactProx.unique"
+    ],
+    "LastIterate.Illustrations.conditional_two_point_suffix": [
+      "LastIterate.Panel.condExp_panelSignFailure",
+      "LastIterate.Illustrations.centered_chord_cap",
+      "LastIterate.condExp_fresh_sample"
+    ],
+    "LastIterate.Illustrations.tracking_noise_centered": [
+      "LastIterate.PopulationLossOn.predictable_comparison_centered",
+      "LastIterate.HasSteps.motion"
+    ],
+    "LastIterate.Illustrations.actual_anchor_slope": [
+      "LastIterate.Panel.anchor_mean_plane"
+    ],
+    "LastIterate.Illustrations.two_point_suffix_signs": [
+      "LastIterate.Signs.sign_theorem_complete",
+      "LastIterate.Illustrations.centered_chord_cap",
+      "LastIterate.Illustrations.packet_pair",
+      "LastIterate.Illustrations.packet_properties"
+    ],
+    "LastIterate.Illustrations.two_point_suffix_chord": [
+      "LastIterate.Panel.weighted_chord_identity",
+      "LastIterate.HasSteps.telescope"
+    ],
+    "LastIterate.Illustrations.physical_lag_units": [
+      "LastIterate.Refined.rescale_prox",
+      "LastIterate.Refined.rescale_envelope",
+      "LastIterate.Refinement.moreau_test"
+    ],
+    "LastIterate.last_iterate_complete": [
+      "LastIterate.last_iterate_expected",
+      "LastIterate.last_iterate_confidence",
+      "LastIterate.one_step_ae",
+      "LastIterate.refined_expectation",
+      "LastIterate.bounded_expected",
+      "LastIterate.last_iterate_expected_of_bounded"
+    ],
+    "LastIterate.refined_expectation": [
+      "LastIterate.Refined.configured_rate",
+      "LastIterate.Refined.stochastic_tail",
+      "LastIterate.Refinement.integrated_tail",
+      "LastIterate.Refinement.refined_calibration",
+      "LastIterate.Refined.actual_energy",
+      "LastIterate.Refined.charge_path",
+      "LastIterate.Refined.level_charge",
+      "LastIterate.Refinement.energy_stopped",
+      "LastIterate.Refined.impossible_many_local_panels"
+    ],
+    "LastIterate.ClassicalSteps.classical_methods": [
+      "LastIterate.WorstCase.sharp",
+      "LastIterate.last_iterate_complete",
+      "LastIterate.ClassicalSteps.tuned_pac",
+      "LastIterate.ClassicalSteps.tuned_mean_of_fixed"
+    ],
+    "LastIterate.Refined.impossible_many_local_panels": [
+      "LastIterate.Refined.impossible_many_retained",
+      "LastIterate.Panel.Commit.count_committed",
+      "LastIterate.Panel.panel_budget_finite",
+      "LastIterate.Cross.local_hull_chord",
+      "LastIterate.Cross.exists_terminal_minimizer"
+    ],
+    "LastIterate.WorstCase.sharp_via_second": [
+      "LastIterate.WorstCase.sharp_small",
+      "LastIterate.WorstCase.mean_cap",
+      "LastIterate.WorstCase.quant_cap",
+      "LastIterate.WorstCase.fixed_probability",
+      "LastIterate.last_iterate_second_moment"
+    ],
+    "LastIterate.ClassicalSteps.classical_via_second": [
+      "LastIterate.WorstCase.sharp_via_second",
+      "LastIterate.ClassicalSteps.classical_admissible",
+      "LastIterate.ClassicalSteps.public_projected",
+      "LastIterate.ClassicalSteps.public_slope",
+      "LastIterate.ClassicalSteps.public_exact",
+      "LastIterate.ClassicalSteps.tuned_pac",
+      "LastIterate.ClassicalSteps.tuned_mean_of_fixed",
+      "LastIterate.MinimaxUpper.minimax_all",
+      "LastIterate.ClassicalSteps.sandwich"
+    ],
+    "LastIterate.Scalar.Product.scalar_product": [
+      "LastIterate.Scalar.Product.bounded_box",
+      "LastIterate.Scalar.Product.UniformData.nearest",
+      "LastIterate.Scalar.Product.JointRun.coordinate",
+      "LastIterate.last_iterate_confidence",
+      "LastIterate.Coordinates.run",
+      "LastIterate.Scalar.Product.scalar_tail",
+      "LastIterate.Scalar.Product.scalar_lp",
+      "LastIterate.Scalar.Product.lp_affine_tail",
+      "LastIterate.Scalar.Product.UniformData.total_lp",
+      "LastIterate.Scalar.Product.rates_of_moments",
+      "LastIterate.Scalar.Product.lp_markov",
+      "LastIterate.Scalar.Product.UniformData.box_cap",
+      "LastIterate.Scalar.Product.centered_meas",
+      "LastIterate.Scalar.Product.exact_component_steps",
+      "LastIterate.Scalar.Product.projected_component_steps"
+    ],
+    "LastIterate.Rotation.SampleLoss.scalar_rotation_excess": [
+      "LastIterate.Rotation.SampleLoss.scalar_rotation"
+    ],
+    "LastIterate.Rotation.SampleLoss.scalar_rotation": [
+      "LastIterate.Rotation.SampleLoss.product_population",
+      "LastIterate.Rotation.SampleLoss.recorded_path",
+      "LastIterate.Rotation.SampleLoss.path_training",
+      "LastIterate.Rotation.SampleLoss.observed_same_mean",
+      "LastIterate.Rotation.permute_iid",
+      "LastIterate.Rotation.SampleLoss.rotated_dist_L2",
+      "LastIterate.Rotation.scalar_cyclic_loss",
+      "LastIterate.Rotation.SampleLoss.fixed_replacement",
+      "LastIterate.Rotation.SampleLoss.fixed_copy_cost",
+      "LastIterate.Exact.independent_copy_exchange",
+      "LastIterate.Rotation.cauchy_square_root",
+      "LastIterate.Rotation.iid_distance_sq",
+      "LastIterate.Rotation.SampleLoss.update_measurable",
+      "LastIterate.Rotation.SampleLoss.update_move"
+    ],
+    "LastIterate.Rotation.scalar_cyclic_loss": [
+      "LastIterate.Rotation.trajectory_interval",
+      "LastIterate.Rotation.affine_continuation",
+      "LastIterate.Rotation.affine_exactProx",
+      "LastIterate.Rotation.cyclic_line",
+      "LastIterate.Rotation.smooth_cyclic",
+      "LastIterate.Rotation.scalar_rotation_threshold",
+      "LastIterate.Rotation.integrate_rotation",
+      "LastIterate.Rotation.regularProx_error",
+      "LastIterate.Rotation.regular_rotation_tendsto",
+      "LastIterate.Rotation.regular_loss_tendsto",
+      "LastIterate.Rotation.envelope_hasDerivAt",
+      "LastIterate.Rotation.envelope_error",
+      "LastIterate.Rotation.sum_full_orbit",
+      "LastIterate.Rotation.sum_above_edge_nonpos",
+      "LastIterate.Rotation.round_conjugacy"
+    ],
+    "LastIterate.Panel.panel_local": [
+      "LastIterate.Panel.panel_local_fixed",
+      "LastIterate.Panel.FixedPanelUniform.stopped",
+      "LastIterate.Panel.pointwise_outside",
+      "LastIterate.Panel.ConditionalPanelRow.on_cell",
+      "LastIterate.Panel.local_on_conditional_draw",
+      "LastIterate.Panel.patchedDraw_data",
+      "LastIterate.Panel.pullback_condExp",
+      "LastIterate.Panel.stopped_motion_on_cell",
+      "LastIterate.condExp_selected_window_indicator",
+      "LastIterate.Panel.local_assemble",
+      "LastIterate.Panel.forecast_budgets",
+      "LastIterate.Panel.selected_tangent_floor",
+      "LastIterate.Signs.sign_theorem_complete",
+      "LastIterate.Panel.sampled_suffix_signs",
+      "LastIterate.Panel.slope_window_family",
+      "LastIterate.Panel.choose_lag_exceptions",
+      "LastIterate.Panel.mean_window_family",
+      "LastIterate.Panel.sampled_low_risk",
+      "LastIterate.Panel.finish_local_path"
+    ],
+    "LastIterate.Panel.masked_slope_absolute": [
+      "LastIterate.Panel.masked_slope_window",
+      "LastIterate.Panel.stopped_slope_tail",
+      "LastIterate.Panel.condExp_vector_sum_tail",
+      "LastIterate.FiniteSampleRun.fresh_block",
+      "LastIterate.Panel.Exposure.vector_sum_tail"
+    ],
+    "LastIterate.Panel.choose_lag_exceptions": [
+      "LastIterate.Panel.condSmall_independent_choice",
+      "LastIterate.Panel.CondSmall.finUnion",
+      "LastIterate.condExp_fresh_sample"
+    ],
+    "LastIterate.Panel.sampled_low_risk": [
+      "LastIterate.Panel.condExp_independent_thinning",
+      "LastIterate.Panel.independent_thinning_tail",
+      "LastIterate.Panel.uniform_half_suffix_bad",
+      "LastIterate.Panel.uniform_lags_ae"
+    ],
+    "LastIterate.Panel.sampled_suffix_signs": [
+      "LastIterate.FiniteSampleRun.with_independent_bank",
+      "LastIterate.FiniteSampleRun.fresh_block",
+      "LastIterate.Panel.condExp_panelSignFailure",
+      "LastIterate.Panel.panelSignFailure_section",
+      "LastIterate.Panel.measurableSet_panelSignFailure",
+      "LastIterate.Panel.suffixValue_terminal"
+    ],
+    "LastIterate.Panel.successful_lag_chord": [
+      "LastIterate.Panel.telescope_weighted_suffix",
+      "LastIterate.Panel.weighted_chord_identity",
+      "LastIterate.Panel.sample_gap_support",
+      "LastIterate.Panel.panelScore_identity",
+      "LastIterate.HasSteps.telescope"
+    ],
+    "LastIterate.PopulationLossOn.expected_average_le": [
+      "LastIterate.PopulationLossOn.exists_minimizer_dist_le",
+      "LastIterate.HasSteps.motion",
+      "LastIterate.HasSteps.telescope",
+      "LastIterate.sampleHistory_indep",
+      "LastIterate.condExp_independent_pair",
+      "LastIterate.iterateAverage_jensen"
+    ],
+    "LastIterate.one_step_ae": [
+      "LastIterate.proximal_three_point"
+    ],
+    "LastIterate.exists_adapted_model_path": [
+      "LastIterate.exists_measurable_modelStep",
+      "LastIterate.exists_relInterior_search",
+      "LastIterate.measurable_prefixChoice",
+      "LastIterate.proximal_three_point",
+      "LastIterate.existsUnique_modelStep"
+    ],
+    "LastIterate.AffineMinimax.sharp_affine": [
+      "LastIterate.AffineMinimax.per_learner_statistical_lower",
+      "LastIterate.AffineMinimax.hard_instance",
+      "LastIterate.AffineMinimax.performance_lower",
+      "LastIterate.AffineTesting.seeded_testing",
+      "LastIterate.AffineTesting.chosen_error_strict"
+    ],
+    "LastIterate.PopulationLossOn.average_confidence_independent": [
+      "LastIterate.FiniteSampleRun.bounded_average_failure",
+      "LastIterate.FiniteSampleRun.stopped_noise_mgf",
+      "LastIterate.PopulationLossOn.restrict_convex",
+      "LastIterate.PopulationLossOn.exists_minimizer_dist_le",
+      "LastIterate.PopulationLossOn.expected_average_tuned"
+    ],
+    "LastIterate.Signs.sign_win_projection_fin": [
+      "LastIterate.Signs.crossing_restart",
+      "LastIterate.Signs.crossing_doob",
+      "LastIterate.Signs.positive_second_moment",
+      "LastIterate.Signs.paley_zygmund_bound"
+    ],
+    "LastIterate.Signs.sign_products": [
+      "LastIterate.Signs.exists_auerbach_basis",
+      "LastIterate.Signs.symmetric_product_envelope",
+      "LastIterate.Signs.projection_product_majorant"
+    ],
+    "LastIterate.FiniteSampleRun.orbit_diss": [
+      "LastIterate.FiniteSampleRun.diss_stopped_moment",
+      "LastIterate.orbit_diss_path",
+      "LastIterate.FiniteSampleRun.scaled_tracking_cond_moment",
+      "LastIterate.FiniteSampleRun.tracking_fixed_window",
+      "LastIterate.condExp_selected_window"
+    ],
+    "LastIterate.UniverseTesting.performance": [
+      "LastIterate.UniverseTesting.hard",
+      "LastIterate.UniverseTesting.iid_transport",
+      "LastIterate.UniverseTesting.lifted_excess",
+      "LastIterate.AffineTesting.seeded_testing"
+    ],
+    "LastIterate.UniverseTesting.lifted_minimizers": [
+      "LastIterate.AffineMinimax.endpoints_exact"
+    ],
+    "LastIterate.FiniteSampleRun.raw_fresh_risk": [
+      "LastIterate.integrable_sample_gap",
+      "LastIterate.sampleHistory_indep",
+      "LastIterate.condExp_fresh_sample",
+      "LastIterate.PopulationLossOn.integrable"
+    ],
+    "LastIterate.PopulationLossOn.zero_initial_when_degenerate": [
+      "LastIterate.PopulationLossOn.excessRisk_le_of_infDist_le",
+      "LastIterate.excessRisk_nonneg"
+    ],
+    "LastIterate.FiniteSum.empirical": [
+      "LastIterate.FiniteSum.of_components",
+      "LastIterate.FiniteSum.risk_eq_average",
+      "LastIterate.PopulationLossOn.convexOn",
+      "LastIterate.PopulationLossOn.lipschitzOnWith"
+    ],
+    "LastIterate.FiniteSum.uniform_tuned": [
+      "LastIterate.FiniteSum.of_components",
+      "LastIterate.FiniteSum.risk_eq_average",
+      "LastIterate.last_iterate_tuned"
+    ],
+    "LastIterate.Panel.Commit.certified_window": [
+      "LastIterate.Panel.Commit.cross_commit_predictable",
+      "LastIterate.Panel.Commit.certificate_level"
+    ],
+    "LastIterate.MinimaxUpper.minimax_all": [
+      "LastIterate.AffineMinimax.sharp_affine",
+      "LastIterate.PublicProx.learner_admissible",
+      "LastIterate.exists_measurable_modelStep",
+      "LastIterate.PopulationLossOn.expected_average_tuned",
+      "LastIterate.PopulationLossOn.average_pac_tuned"
+    ],
+    "LastIterate.PopulationLossOn.average_guarantees": [
+      "LastIterate.PopulationLossOn.expected_average_le",
+      "LastIterate.PopulationLossOn.average_pac",
+      "LastIterate.FiniteSampleRun.trajectory_excursion",
+      "LastIterate.FiniteSampleRun.stopped_noise_mgf",
+      "LastIterate.PopulationLossOn.sample_noise_mgf",
+      "LastIterate.FiniteSampleRun.sq_dist_step",
+      "LastIterate.condExp_azuma_first_exit"
+    ],
+    "LastIterate.ProxObjective.orbit_est": [
+      "LastIterate.ExactProximalRun.orbit_est_of_long_prox_motion",
+      "LastIterate.ExactProximalRun.terminal_tail_energy"
+    ],
+    "LastIterate.WorstCase.sharp_small": [
+      "LastIterate.SmallStep.ray_force",
+      "LastIterate.SmallStep.tail_probability",
+      "LastIterate.SmallStep.lag_bounds",
+      "LastIterate.WorstCase.finite_sample_run",
+      "LastIterate.WorstCase.bounded_performance"
+    ],
+    "LastIterate.FiniteSampleRun.orbit_tracking": [
+      "LastIterate.FiniteSampleRun.tracking_stopped_tail",
+      "LastIterate.FiniteSampleRun.tracking_stopped_moment",
+      "LastIterate.tracking_compare_step",
+      "LastIterate.PopulationLossOn.proxObjective"
+    ],
+    "LastIterate.PackingAlternative.fixed_dimension_rates": [
+      "LastIterate.Panel.panel_packing",
+      "LastIterate.Cross.stage_partition",
+      "LastIterate.FiniteSampleRun.cut_failure",
+      "LastIterate.FiniteSampleRun.bad_first_crossings",
+      "LastIterate.Panel.panel_local",
+      "LastIterate.Panel.Commit.terminal_representative",
+      "LastIterate.Cross.numerical_config",
+      "LastIterate.Cross.mean_of_cross_confidence"
+    ]
+  }
+}

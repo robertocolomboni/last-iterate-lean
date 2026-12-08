@@ -1,0 +1,11 @@
+Strict inclusion of the sample-loss oracle model
+================================================
+
+For the flat-objective example, multiply a fair sign by the indicator that the query is negative. Its expectation is zero at every query; every point minimizes the flat objective. Any single convex sample would have monotone supporting slopes at −1/2 and +1/2. A left reply of +1 has mass 1/2 and the right reply is always zero, so even an arbitrary putative joint realization of those marginal laws fails. Merely giving independent random seeds to distinct calls does not provide a common sample loss. This example proves separation, not a nonzero optimization lower bound.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+example:oracle-flat
+  Lean: LastIterate.OracleSeparation.oracle_unbiased_and_coefficients; LastIterate.OracleSeparation.no_common_sample_representation
+  The fair-sign oracle has zero mean at every x. The supports of any hypothetical common sample are monotone for the two test points, contradicting their marginal responses; no independence between the two candidate slopes is imposed. The fair sign is present only at negative queries, so the stochastic reply has mean zero for the constant objective. The two marked marginals violate monotonicity required of every common convex sample.

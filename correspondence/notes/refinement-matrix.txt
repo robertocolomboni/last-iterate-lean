@@ -1,0 +1,75 @@
+Refinement matrix
+=================
+
+GridRecords.grid s is the entire finite grid revealed at date s. Absence of
+selection is the empty set. started N is the existence of ANY revealed grid
+containing N, not a test of eventual acceptance. within_horizon and revelation
+give the union through n−N, with no presupposed measurability of that union.
+meanStart averages the first ceil(M/2) states after n−M; M >= 2N makes their
+indices strictly earlier than n−N. pastVector implements the complete B_N.
+For a square-integrable adapted path, innovation is the conditional mean of
+X_t−X_(t+1) given G_t minus that displacement. noiseMean has the manuscript's
+actual ramp weights and 1/sqrt(N). Conditional bilinear pull-out kills every
+weighted term. For a set A in the initial stopping history, integrate over
+A intersect {tau <= n-N}; off that event the entire integrand vanishes.
+terminal_signed_replacement retains the terminal displacement, which is NOT
+assumed independent of the noise. This is a cancellation identity, not a bound on its magnitude.
+
+For arbitrary real positive definite A_0 and arbitrary rank-one increments,
+determinant_budget uses the Schur rank-one determinant identity to telescope
+the log determinant. For A_0=R²I with capped vectors, leverage <=1 follows
+from weighted Cauchy and the actual quadratic form of the prefix Gram matrix.
+Summing a log tangent inequality over its positive eigenvalues bounds log det
+by the trace budget, yielding 2d log(1+N/d), including N=0, for d>0.
+The real Euclidean truncation uses a zero vector off the radius-R ball.
+consecutive_pairs sums only selected adjacent pairs, skips grid boundaries,
+and builds each inverse from *all* strictly earlier rows. A squared truncated
+cross product is bounded by R² times its original absolute inner product.
+The probability-space Cauchy bound uses the actual measurable selectors and
+square integrability; it does not impose independence of the selected pairs.
+Discard derives the bad-event probability from both fourth moments and then
+applies integral Cauchy–Schwarz. GridCharge.selected_charge combines this
+with the shared objective's upper and lower supporting rows at the earlier
+average. It derives the coefficient 2R and keeps the radius powers explicit.
+The cost is A + N L sqrt(V)/R² + 2R² sqrt(2d log(1+N/d)) sqrt(Y+M);
+here A bounds total selected row error, L bounds increment L² norm, V is
+the sum of fourth moments, Y bounds summed squared response norms, and M
+bounds the earlier original absolute products. These are the source inputs,
+not derived by this algebraic/selection-consumer theorem.
+
+Calibration uses the prescribed integer max(2,ceil((T/d)^(1/8))), not a
+continuous surrogate. For T/d>=2 it bounds N*, the R^4 matrix term, and
+the pre-tuning single-interval cost by 24000(1+g_d(T)). ManyIntervals uses
+max(2,ceil(d^(1/8))) at any positive integer dimension, including d=1:
+N<=K*(d+d²/log R) bounds the full expression by 5000K d²/log(ed).
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:open-grid
+  Lean: LastIterate.Refinement.GridRecords.started_eq_early; LastIterate.Refinement.GridRecords.pastVector_measurable; LastIterate.Refinement.GridRecords.pastVector_zero_before
+  For arbitrary progressively revealed grids and adapted path; selection is at opening, not eventual acceptance.
+
+refine:cancel
+  Lean: LastIterate.Refinement.GridRecords.stopped_grid_cancellation
+  True vector conditional expectation at an arbitrary preselection stopping history.
+
+refine:replace
+  Lean: LastIterate.Refinement.GridRecords.terminal_signed_replacement
+  Actual stopped-history identity for all started earlier lag contributions at a fixed later lag.
+
+ext:elliptical
+  Lean: LastIterate.Refinement.elliptical_potential
+  Self-contained proof of the externally cited capped Gram inequality in precisely the form used by the paper.
+
+refine:matrix-pairs
+  Lean: LastIterate.Refinement.consecutive_pairs
+  Exact Euclidean quadratic form, true truncated vectors, arbitrary eligible adjacent pairs and all earlier original products.
+
+refine:ratio
+  Lean: LastIterate.Refinement.many_calibration
+  Multigrid tuning at the supplied count, coefficient 5000K including dimension one.
+
+spectral:ratio
+  Lean: LastIterate.Refinement.grid_calibration
+  Both N* inequalities, R⁴ bound with constant 18432, and full analytic grid charge with constant 24000.

@@ -1,0 +1,202 @@
+Refined crossing protocol: conditional costs and geometric count
+================================================================
+
+At the first opening no earlier row has been revealed. actual_stopped_energy applies the energy estimate to the entire permanent opening record conditional on that history. actual_energy turns it into the probability bound by weighted Markov after rescaling by the positive stepsize.
+
+The controller is a scan over ordinary observed crossings, not a scan
+over eventual acceptances. Its gate reopens strictly after the previous
+close and never reopens after an ineligible first opportunity. The
+no-crossing sentinel c+1 represents infinity only inside the bounded
+deadline; no fictitious observation is taken there. There are at most
+20d irrevocable records. A lag has the same support before and after
+the reveal time, but is not given to the learner at either time. For a
+fixed level the proof uses a larger field containing every prior
+level's bank; the current row is jointly independent of it and all
+ordinary observations. The list is censored at the closing dates and
+depends only on actually accepted earlier rows; small variation is an
+IMPLICATION after removing the masked conditional failures, never a
+premise to a conditional-law identity.
+
+The lag radii assumed by the general grid-energy lemma at p=2,4 are
+derived from actual trajectory tracking on each selected opening. The
+signed conditional sum is replaced before taking absolute value; the
+final row-pair sum has absolute value INSIDE the sum. Only neighboring
+lags of the same grid are charged for the envelope differences. Matrix
+truncation is by norm threshold, not normalization or clipping; the
+all-pairs Gram bound uses the untruncated original absolute products.
+Signed Moreau envelope increments increase as their parameter decreases.
+
+Geometry reads the prefix of accepted labels in ordinary first-crossing
+order. Provisional points are committed only on accepting the current
+comparison; a rejection changes neither the saved list nor its pending
+hull. The high-risk contradiction tests actual low-risk filtered rows,
+and the stopped count is at most 4d, not merely below 6d. Summing over
+all openings simultaneously retains the multiplier P(first start);
+this is distinct from the probability of an acceptance. The terminal
+rate uses separate strict and nonstrict tails: their layer integrals
+agree without a nonatomicity hypothesis. The cut numerator is linear
+in A before squaring, and hence integrable in the L-tail argument.
+
+The ordinary forecast's first crossings permanently open records. The
+gate tests only prior closures, a currently hitting level, and the current
+outer/midpoint admissibility. A failed admissibility test halts the
+protocol. A rejected comparison is NOT removed. We prove coverage of all
+crossings on admissible paths, at most one record per initiating level,
+next start strictly after the previous close, and the next upper lag
+at most half the previous lower lag. Both endpoints are the largest
+powers of two below the prescribed cutoffs. We also prove P(H1) <=
+2 P(Vn >= L) on genuine predictable first cells by the proved fixed
+window tracking estimate, midpoint slope propagation and terminal support.
+
+The row radius is exactly eta^{-1} times original panel motion. Its second
+moment at each record is bounded by (4380000 sqrt(2))^2 j; its fourth,
+divided by j^2, by (4380000 sqrt(4))^4. The normalized envelope exactly
+equals the physical envelope divided by eta, by uniqueness of the true
+proximal minimizer. Motion is bounded at every dyadic endpoint by a
+conditional union over precisely 1+log(J/t)/log(2) points. Each endpoint
+controls its half-block. Testing at the forecast and minimizing its affine
+support plus penalty give both sides of the envelope comparison. The
+first-half variation costs log(N/J), not log(N/t). Thus the joint conditional
+exception in window_envelope_good bounds the whole comparison variation by
+v/4 plus the true normalized energy increment; it also controls the actual
+commitment anchor's motion. No acceptance, energy conclusion, or
+independence of a post-selection row is assumed in these results.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:first-history
+  Lean: LastIterate.Refined.actual_first
+  Stop at the first ordinary crossing, with its no-hit sentinel; the first admissible opening belongs to this stopped field, and every permanent record follows it. The first ordinary hitting time has a valid finite sentinel. The event of a genuine admissible first start lies in its stopping field and contains every actual selection; later acceptances play no role.
+
+refine:read-accepted
+  Lean: LastIterate.Refined.panelList_measurable; LastIterate.Refined.oldAt_true
+  Construct the provisional older list from the closed and actually accepted prefix at its forecast anchor. Its entries are measurable at that anchor. Any earlier stopped record can be read when already closed. Only accepted earlier records are used in the provisional construction at the current anchor; on closed records the censored and real values coincide.
+
+refine:acceptance-cell
+  Lean: LastIterate.Refined.accept_adapted; LastIterate.Refined.variation_at_close
+  The actual conjunction of opening, small forecast variation and at least one passing sampled candidate is observable at the closing date. The close sees the real nonempty passing-row test and the actual sup through n-t. Their conjunction with opening is measurable there; no small-variation or acceptance flag enters the opening history.
+
+refine:actual-prefix
+  Lean: LastIterate.Refined.protoPrefix_adapted; LastIterate.Refined.protoPrefix_mem
+  The feasible provisional list with the actual previous-bank filtration is known at n minus J; no current or later bank is used. The prior-level-bank filtration measures the genuine, feasibly padded prefix at n-J. Old acceptances are evaluated only once their rows close and no current-row coordinates appear.
+
+refine:bank-panel
+  Lean: LastIterate.Refined.actual_panel
+  Apply the fixed panel on the original trajectory with the actual independent current bank and the measurable provisional older points. The implication on small variation is outside a masked conditional exception. The conditional panel estimate is unconditional on acceptance. On the opening cell outside its exceptional set, small actual variation implies the conclusions for the real uniform current row and provisional prefix.
+
+refine:joint-cell
+  Lean: LastIterate.Refined.cell_success
+  At one true opening the logarithmic dyadic envelope error, terminal anchor motion and local small-variation panel conclusions share one conditional exception budget. A joint measurable exception pays the dyadic union plus panel and anchor motion exactly once. It is conditionally small at the opening, while the favorable variation is checked only on its complement.
+
+refine:all-cells
+  Lean: LastIterate.Refined.actual_partition; LastIterate.Refined.weighted_partition
+  Partition over the honest starting histories at each level: joint calendar failures cost at most the level count times the single-stage budget times the first-opening probability. Each level uses its own authorized private-bank history. Cell failures are charged at their ordinary first-crossing date, are disjoint within level, and remain weighted by the probability that the first comparison actually opened.
+
+refine:representative-lock
+  Lean: LastIterate.Refined.actual_rep_agreement
+  On real accepted dates the padded panel prefix agrees coordinate by coordinate with the final sequence of representatives chosen at the next accepted forecast. The sorted finite set of terminal accepted labels is used retrospectively only for verification. Every older entry in the actual predictable list equals its representative selected at the next accepted forecast.
+
+refine:selected-rows
+  Lean: LastIterate.Refined.finalRep_cert; LastIterate.Refined.selected_row_range
+  Each compressed committed representative lies in its actual retained hull and is certified at the next accepted anchor. The row range is precisely the passing low-risk sample set. The compressed representatives belong to the real retained hull and each nonlast certificate uses its next accepted anchor. On valid lag draws the row range is the exact population-risk-filtered set, irrespective of duplicate entries.
+
+refine:real-count
+  Lean: LastIterate.Refined.retained_count
+  The number actually accepted, not merely a preselected subset, is at most four times dimension on a high-terminal successful path. Under the actual ordered visits, correct opening outcomes and high terminal risk, the cardinality bounded by 4d is that of every truly accepted label, not a predetermined family of favorable comparisons.
+
+refine:real-charge
+  Lean: LastIterate.Refined.charge_path
+  The actual dyadic record energy is at least alpha L/10 when all twenty d ordinary levels are crossed admissibly with high terminal value and genuine panel estimates. Charge all 20d real ordinary hits to open records, bounding low-variation records by true acceptances. The lower bound alpha L/10 concerns normalized energy; multiply by positive eta for physical envelopes.
+
+refine:cut-second
+  Lean: LastIterate.Refined.cut_tail
+  On the true finite learner the cutoff loss has a second-moment tail with linear A in its numerator, uniform for the permitted spans. At p=2 apply the true positive-part cutoff increment. The bound is a square with numerator proportional to 1+d+log(1+L)+A, not an A-squared numerator. The deterministic span assumption is supplied in calibration.
+
+refine:stochastic-tail
+  Lean: LastIterate.Refined.stochastic_tail
+  The genuine original law has a factor 1/16 times the lower terminal tail, plus the early, steep and cutoff terms. All other inputs are deterministic numerical inequalities. The original law, after eliminating the independent bank, compares a strict 4L upper tail to the nonstrict L tail divided by 16. The other terms are the actual early/steep cost and the squared cut cost, with the non-opening k=n case included.
+
+refine:dyadic-dates
+  Lean: LastIterate.Refined.dyadic_room
+  Actual rounded powers of two, valid row widths, log(N/J) independent of the number of rows, and J/t bounded by the prescribed span. Both endpoints are actual powers of two rounded down in the order prescribed, not the integer-floor dates of the earlier PAC protocol. Positivity, J/t at most the chosen span and the independent bound on log(N/J) hold for k<n.
+
+refine:start-controller
+  Lean: LastIterate.Refined.covered_by_opening; LastIterate.Refined.opening_has_first; LastIterate.Refined.opening_separated; LastIterate.Refined.opening_measurable
+  Irrevocable first-crossing starts, strictly after the last close, with permanent halt on an inadmissible crossing. No eventual variation or acceptance test enters the record. Scan ordinary first hits after the previous close, halt permanently at an inadmissible opportunity, and record before sampling lags. The cover includes both endpoints of the interval and the following opening is strictly later than its close.
+
+refine:opening-events
+  Lean: LastIterate.Refined.opening_in_first; LastIterate.Refined.firstCell_opening; LastIterate.Refined.hits_records_count; LastIterate.Refined.stop_separation
+  Disjoint genuine first-crossing cells contain all starts, at most m records are selected, and later upper lags are at most half the preceding lower lag. For any finite ordered family with the first hitting time smallest, every opening belongs to the first admissible event and the count is bounded by the family size. For the actual rounded dates the next upper lag is at most half the previous lower lag.
+
+refine:envelope-units
+  Lean: LastIterate.Refined.rescale_prox; LastIterate.Refined.rescale_envelope; LastIterate.Refined.rescale_rowRadius
+  Exact pathwise change of units for the unique constrained proximal point, the Moreau objective and the two-term radius at each lag. Scaling both decision and objective by inverse eta transforms the actual unique prox at lag j eta into the normalized prox at j, the value into eta inverse times physical envelope and row radius into eta inverse times true panel motion.
+
+refine:opening-moments
+  Lean: LastIterate.Refined.activeRecords_exact; LastIterate.Refined.activeRecords_geom; LastIterate.Refined.activeRecords_moments
+  The real learner fixes its two endpoints permanently at a forecast crossing and satisfies the required logarithmic spans, time separation and conditional second and fourth radius moments at each record, including eventual rejections. On the predictable pick cell, the fixed interval satisfies the actual count, separation, log span and both conditional second/fourth radius bounds. They include windows that will eventually be rejected.
+
+refine:dyadic-cover
+  Lean: LastIterate.Refined.dyadic_grid
+  The integer lags between the exact endpoints are covered by half-intervals of dyadic points; the precise union size is one plus the logarithmic ratio divided by log 2. For each integer lag between the endpoints, an actual dyadic v in the window satisfies j<=v<=2j. The exact endpoint count is 1+log(J/t)/log(2), including equal endpoints.
+
+refine:envelope-comparison
+  Lean: LastIterate.Refined.forecast_envelope_error; LastIterate.Refined.variation_by_envelopes
+  The actual terminal Moreau value at lag j is within C eta u of the forecast risk. Monotonicity of these envelopes and the earlier forecast variation control the whole comparison interval. Test both the true forecast support and the physical Moreau envelope. Uniform absolute error on t through J combines with early variation and monotonicity to yield v/4 plus the increment with the smaller-parameter value first.
+
+refine:window-good
+  Lean: LastIterate.Refined.window_envelope_good
+  Masked conditional dyadic union: outside the stated logarithmic failure budget the entire comparison variation is at most v/4 plus the normalized terminal envelope increment, and the anchor motion is controlled. Union only over the dyadic endpoints on a predictable opening mask. It controls every intermediate lag and anchor motion together, with the logarithmic number of exp(-u) terms and one early-variation exception.
+
+refine:first-open-tail
+  Lean: LastIterate.Refined.first_open_probability
+  Summing the true conditional tracking tail on disjoint first-opening cells, and transporting the midpoint slope to the terminal forecast point, bounds P(first) by twice P(Vn at least L). The lemma holds for any disjoint first-opening cells with the required measurable level and slope. Tracking and genuine monotonicity of the constrained orbit slope preserve at least three quarters on each cell, hence P(first)<=2P(V_n>=L).
+
+refine:weighted-errors
+  Lean: LastIterate.Refined.weighted_failures; LastIterate.Refined.weighted_level_failures
+  First-crossing masks disjoint within each level eliminate the calendar factor, and their inclusion in the first opening preserves its probability as a multiplier of m epsilon. An arbitrary stopping calendar may be used; disjoint dates per level and inclusion of openings in the first event give m epsilon times P(first), not a conditional probability given later opening success.
+
+refine:discard
+  Lean: LastIterate.Refinement.discarded_increment
+  For any probability law with the two displayed moments the actual radius-exceedance integral is at most L sqrt(V)/R². This does not derive the moments under a random history. For nonnegative increments, the true fourth-moment bad-pair set and Cauchy bound the restricted integral by L sqrt(V)/R squared. The stopped opening-specific version is supplied separately by the proved conditional-discard modules.
+
+refine:matrix-mean
+  Lean: LastIterate.Refinement.expected_consecutive_pairs
+  Measurable selectors may depend on the path; the earlier absolute-product moment and response square moment are the two inputs. Any measurable eligible adjacent-pair mask and global moment totals give an absolute truncated cross term bounded by R sqrt(2d log(1+N/d)) sqrt(Y+M). The stopped applied version controls the corresponding genuine chronological mask separately.
+
+refine:row-charge
+  Lean: LastIterate.Refinement.selected_charge; LastIterate.Refinement.adjacent_row
+  Explicit expected neighboring row increment and its pathwise support coefficient from both objective supports, spacing, errors and moments; excludes entry gaps. The deterministic affine test gives a signed envelope change bounded by true row errors and 2R times the absolute cross product. The good-pair truncation and complementary fourth-moment cost are combined only for adjacent selected pairs.
+
+refine:sample-room
+  Lean: LastIterate.Refinement.sampling_room; LastIterate.Refinement.logarithmic_payment
+  Probability budget 10^-5/(20d+1) includes the row, sign, dyadic variation and point failure terms, with the real integer span and ceiling row count. Fix the sampling constants before dimension. Order proportional to log(ed), the actual ceiling lag count and the true dyadic-log term pay a per-comparison bound 1/(100000(20d+1)); the total log span is O(d).
+
+refine:level-scale
+  Lean: LastIterate.Refinement.level_scale; LastIterate.Refinement.refine_log_square
+  Quantified inequalities hold for every L above the stated threshold, not only at its lower endpoint. All heights L above T(1+A squared+K_d) are covered uniformly. The explicit log(ed) squared <=16 sqrt d gives the logarithm-versus-dimension comparison also at d=1.
+
+refine:calibration
+  Lean: LastIterate.Refinement.refined_calibration
+  Constants in the stated order. From any fixed panel/energy constants obtain room for the steep slope, variation, angular loss, level spacing and Markov charge with unchanged K_d. Fix sampling constants and allowed positive alpha before the small slope coefficient and final level multiplier. Room inequalities hold simultaneously for every height above its lower endpoint, not just at one selected L.
+
+refine:integrated-tail
+  Lean: LastIterate.Refinement.integrated_tail
+  Layer cake with the true original random variable, for all confidence levels in the recursive tail integration. This is the integration implication, not a theorem asserting the crossing recursion. Apply the integral recursion to any nonnegative integrable X with the prescribed tail for every sufficiently large L. Keep the weak inequality at L, strict inequality at 4L and use layer integration rather than assuming no atoms.
+
+refine:gaussian-scale
+  Lean: LastIterate.Refinement.gaussian_exponent
+  For u=U log(ed), m=20d, the printed exponent is bounded below with explicit coefficient 1/(441U), valid for all L≥T K_d. For eta-normalized h=L/(20d+1), u=U log(ed) and L at least T K_d, the true h squared/u is bounded below by T squared d squared/(441 U log(ed) cubed); the exponent sign is reversed correctly on taking exp of its negative.
+
+refine:accepted-geometry
+  Lean: LastIterate.Refined.impossible_many_local_panels
+  Arbitrary accepted length greater than four d, the actual forecast and risk tests for every retained row, forecast commitment only with a successor; optimizes the final hull representative at the terminal center. Apply the deterministic cone contradiction to the actual compressed ordered accepted sequence, of any length m exceeding 4d. All nonlast rows use the next anchor; only the terminal row may use the terminal center.
+
+refine:count-hit-charge
+  Lean: LastIterate.Refined.level_charge
+  On full coverage the true sum over all opened records is at least alpha L/10. Proves strict ordering from spacing and overshoot, bounds low/high cell multiplicities separately, allows overlapping covers. All 20d hits are covered by actual opening intervals. At most 4d low-variation openings, exact spacing and the cost v/4+E on each interval yield alpha L/10 for the true sum without charging unselected gaps.
+
+refine:protocol
+  Lean: LastIterate.Refined.stochastic_tail
+  The actual first-crossing protocol with opening/close and delay, early/steep termination, provisional hull representative, revealed candidate lags, and permanent charge of every grid including rejected ones. Its conditional tail theorem constructs the adapted process. The proof of the original-law recursion constructs gates, permanent records, at-anchor provisional lists and at-close acceptances on a product of actual independent lag rows. All openings enter energy; only accepted rows enter commitment. The terminal choice needs no predictability.

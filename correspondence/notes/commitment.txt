@@ -1,0 +1,76 @@
+Commitment
+==========
+
+Public statement: LastIterate.Panel.Commit.cross_commit_predictable
+Expand Certifies to read the pointwise numerical conclusion. PastLists is
+the countable disjoint union of the ordinary Euclidean products consisting
+of the center q, the nonempty list of candidates (length k+1), and the
+possibly empty older list (length m). The ordered lists retain
+multiplicities. Each length fiber carries its ordinary product Borel
+sigma-field. For the manuscript take the domain's measurable space to be
+the information at n-J and feed this map the two known lists and forecast.
+The center x of the comparison can be arbitrary and need not be measurable
+at that date. J, B, h, eta, every terminal center and the event are quantified
+AFTER choosing the representative. No favorable event, final iterate,
+future comparison, or deterministic upper bound on list length is needed
+for measurability. The only domain membership requirements state that q
+and the listed decisions lie in the original feasible set. ProxObjective
+is supplied by PopulationLossOn.proxObjective for the paper's actual risk.
+
+1. bary_range (namespace LastIterate.Panel.Commit; module
+   Panel/CommitWeights) identifies all convex combinations, including
+   combinations of repeated points, with the actual convex hull. Compact
+   simplex weights and joint continuity of the barycenter imply that
+   membership of the forecast in a varying hull is a closed condition.
+2. On the good parameter set the forecast lies outside both hulls and
+   the older list is nonempty. The score is the positive part of the
+   ordinary inner product of normalized chords, optimized over the older
+   hull. The supremum is an attained maximum on separated compact hulls
+   (score_is_maximum); continuity as the lists and center vary follows
+   by maximizing a jointly continuous function on the constant weight
+   simplex (continuous_score).
+3. The minimizing weight set is the nonempty compact fiber of a closed
+   graph: it is given by testing the objective against every competitor.
+   Projecting closed subsets along the compact simplex gives measurable
+   closed-set hitting. The proved selector_of_closed_hits constructs a
+   measurable choice. This proves the special case of the measurable
+   maximum theorem used by the paper, without adding that theorem as an
+   axiom or assuming a regular conditional distribution. The complementary
+   case selects exactly the first listed candidate. The selection is
+   measurable across lengths by the disjoint-union sigma-field.
+4. The sublevel set of the actual convex risk is convex. Its gap on the
+   older points therefore holds on their entire hull. ProxObjective's
+   value_sub_le_slope tests the actual minimum-norm relative support.
+   separated_chord gives the distance lower bound eta*h*sqrt(J)/(2B),
+   rules out zero denominators at both centers, and bounds the norm change
+   of each chord direction by 4*B^2/h. The step uses J>0 and eta>0 (the
+   manuscript's standing conditions); no large-h or large-J approximation.
+5. Cauchy–Schwarz bounds each inner-product change by two direction
+   errors. Taking positive parts and maximizing does not enlarge it.
+   Compare the terminal score at the selected point to the forecast,
+   apply forecast minimality, then compare back for every competitor.
+   Two comparisons at 8*B^2/h yield precisely 16*B^2/h. Taking the
+   infimum over competitors is equivalent to evaluating at a terminal
+   minimizer; Lean does not need to make a second measurable choice.
+   The score for an empty list is zero. The risk hypothesis is expressed
+   pointwise on the nonempty union, equivalently as its displayed supremum
+   bound (the lists are finite, K compact, and the risk continuous on H).
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+commit:forecast
+  Lean: LastIterate.Panel.Commit.weights_choice; LastIterate.Panel.Commit.continuous_score; LastIterate.Panel.Commit.score_is_maximum
+  A Borel selector of forecast minimizing weights, first-candidate fallback, and an attained score on separated compact lists. A Borel selector on the nonempty simplex optimizes at the forecast, not the terminal center. The bad branch chooses the designated first vertex if either hull contains the forecast or the older list is empty.
+
+commit:separation
+  Lean: LastIterate.Panel.Commit.separated_chord
+  Literal distance lower bound, positive denominators at both centers and the bound 4 B squared over h; invoked after propagating the gap to convex combinations. Apply the per-point separation at s=sqrt J after convexity extends the low-risk bound to both hulls. It gives eta h sqrt(J)/(2B), the two nonzero denominators and a direction change at most 4B squared/h.
+
+commit:angular
+  Lean: LastIterate.Panel.Commit.score_move; LastIterate.Panel.Commit.angle_move
+  The score moves by at most twice the uniform bound on the movement of the chord directions. For each pair of directions positive part changes by at most 2e, and taking a maximum preserves the same cost. Apply once each way with e=4B squared/h and compare at both centers for total cost 16B squared/h.
+
+cross:commit
+  Lean: LastIterate.Panel.Commit.cross_commit_predictable
+  Expand Certifies: one predictable representative for two actual possibly variable-length lists, with the original bound 16 B squared over h pointwise for every terminal point on the event. Instantiate the past sigma-field by the information at n-J, entering the actual forecast and both earlier lists. The same representative works for every terminal x and thresholds wherever the slope, motion and risk inequalities hold; same infimum and exact 16 B squared over h. No fixed list-length, future measurability or bounded raw sample-loss premise.

@@ -1,0 +1,38 @@
+Orbit cutoff
+============
+
+LastIterate.Forecast.Midcut exports FiniteSampleRun.orbit_midcut. With
+the raw normalized finite sample run, raw loss, closed convex H, a true
+bounded stopping time sigma, and a positive lag j measurable at F_sigma
+with j<=floor((n-sigma)/2), this states three simultaneous conditional Lp
+bounds. The two scalar displacements at W_(n-j), W_n and the actual
+inclusive maximum path motion are each divided by eta*sqrt(j) INSIDE
+the stopped moment. RHS 730000*(sqrt(p)+(2j/N)^beta*sigma_s), p>=2.
+midcut_stopped_max is the stronger joint-max version. The proof restarts
+the actual fixed-window dissipative bound at floor(N/2), propagates the
+midpoint checkpoint and squared-root tracking moments back via the tower,
+then glues over (sigma,j). This conclusion does not require a diameter cap.
+
+LastIterate.Forecast.Cut exports FiniteSampleRun.orbit_cut for deterministic
+1<=k<=n and the normalized hypothesis that every two feasible points have
+distance <=2 (a literal bounded-diameter assumption). It constructs the
+population objective and normalized forecasts and proves the UNCONDITIONAL
+real Lp moment of the positive part max(V_n-V_(n-k),0) is at most
+200000000000000*(1+log k+p+sqrt(p)*(k/n)^beta*2/(eta*sqrt n)).
+The bound rho_0<=2/(eta*sqrt n) follows from feasibility of both W_0 and
+the canonical prox output, not an additional assumption. The proof uses
+the actual conditional dissipation estimate from date 0 and the actual
+conditional residual variation bound from date n-k through n-1. The last
+jump is at most 2. The tower, integrability and last integration give the
+unconditional result. Seed information at time zero need not be trivial.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+orbit:midcut
+  Lean: LastIterate.FiniteSampleRun.orbit_midcut
+  All three conditional moments of final-window quantities at sigma-measurable j<=floor((n-sigma)/2). The eta sqrt j divisor stays inside each stopped moment and the residual is the original midpoint slope. The stopping time is bounded, the positive j is measurable in its stopped history, and j is at most half the remaining N. Both displacements and the inclusive maximal motion are normalized inside their conditional moments at eta sqrt(j).
+
+orbit:cut
+  Lean: LastIterate.FiniteSampleRun.orbit_cut
+  True unconditional moment of the positive terminal increment at deterministic lag. Same (k/n)^beta A with A=2/(eta sqrt n) under the actual pairwise diameter bound. For deterministic k between 1 and n and feasible diameter at most two, the positive terminal forecast jump has an unconditional real Lp bound. The initial residual bound follows from the feasible diameter; the seed field need not be trivial.

@@ -1,0 +1,68 @@
+Proximal orbit
+==============
+
+Interface and scope
+-------------------
+The orbit W is an ExactProximalRun on H for F with a constant positive eta
+and a positive finite horizon k. This means convexity of F on H, feasibility
+of the iterates through k, and the constrained proximal argmin at each
+successor; no support inequality, contraction, or energy bound is assumed.
+The comparator y is feasible and minimizes the one long proximal subproblem
+at W 0 with stepsize k*eta. Its actual displacement is r = norm(W 0 - y).
+There is no bounded-domain, Lipschitz, finite-dimensional, or differentiability
+hypothesis in the estimates, and no conclusions are imposed on indices after k.
+The result is for every choice of exact proximal points. ProxExistence also
+constructs the canonical map on all ambient inputs of a nonempty closed
+feasible domain in a proper inner product space. The canonical orbit theorem
+uses no selected argmins as hypotheses; PopulationLossOn.proxObjective gives
+the required objective directly for the actual integral population risk.
+
+The first conclusion quantifies over every i <= k, equivalent to the stated
+maximum bound. The second is the bound for precisely the step ending at k.
+The third concerns the distance from zero to the actual relative supports at
+W k, not a supplied scalar slope. step_support gives the endpoint support as
+(W (k-1) - W k)/eta. RelativeSupport.slope_attained proves attainment of the
+infimum whenever a relative support exists in a proper space (so, in
+particular, for this endpoint in the manuscript's finite dimension).
+
+Argument
+--------
+1. Expand the norm squares in proximal_three_point using the real inner
+   product. This derives the normalized residual as an actual constrained
+   supporting slope. Adding two such support inequalities and applying
+   Cauchy–Schwarz proves prox_support_contraction, including for inputs
+   outside the feasible set. Consecutive applications give decreasing short
+   step lengths on the specified horizon.
+2. Canonical version, as in the source: the long prox y has the relative
+   support g=(W 0-y)/(k*eta). Contraction against y with shifted input
+   y+eta*g bounds the FIRST short step of the actual second orbit from y by
+   eta*norm(g)=r/k. All subsequent steps decrease; the summed motion of this
+   orbit after i steps is at most i*r/k. The two canonical short orbits stay
+   within their initial separation r by contraction. Thus for i<=k,
+   norm(W i-y)<=2r and norm(W i-W 0)<=3r. For arbitrary finite argmin
+   paths where a second orbit is not given, the standalone wrapper instead
+   compares each step to the shifted-input support, obtaining the same 2r.
+3. For k>=2, put j=floor(k/2). Restrict the exact run to j and apply the
+   telescoped three-point bound and decreasing values versus y:
+   eta*(F(W j)-F(y)) <= r^2/(2*j). The long support at y, Cauchy–Schwarz
+   and norm(W k-y)<=2r give eta*(F(y)-F(W k)) <= 2*r^2/k.
+   terminal_tail_energy sums the k-j intervening decreases. Each is at
+   least v^2/eta, where v=norm(W k-W(k-1)). Hence
+     (k-j)*v^2 <= r^2/(2*j) + 2*r^2/k.
+   Using k<=3*j and k<=2*(k-j) gives (k*v)^2<=7*r^2, in particular
+   v<=3*r/k as stated. For k=1 the two argmins coincide, so v=r.
+4. The terminal normalized residual is an actual support of norm v/eta.
+   The minimum supporting norm is at most this value, hence <=3*r/(k*eta).
+   The auxiliary terminal_step_energy is a stronger independent induction
+   and is NOT used for the manuscript midpoint proof.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+orbit:three
+  Lean: LastIterate.proximal_three_point
+  Original comparison against every feasible v for the actual minimizer; retains the squared step. The relative proximal variational inequality holds against every feasible comparator; expanding the squared norm retains the full negative displacement term. There is no assumption that a minimizer lies in the interior.
+
+orbit:est
+  Lean: LastIterate.ProxObjective.orbit_est
+  Constructed short and long constrained proximal maps. Compares the two actual orbits, splits at floor(k/2) with k=1 separate, and divides the terminal displacement by eta. Canonical theorem uses the paper's proof, not the optional stronger energy estimate. Take F to be the integral population risk; PopulationLossOn.proxObjective establishes the canonical-map interface from paper data. All three numerators have coefficient 3, at the same endpoint and long stepsize k eta. A bound for every i at most k is the stated bound on the finite maximum. The proof uses the actual relative supports.

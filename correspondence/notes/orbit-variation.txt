@@ -1,0 +1,67 @@
+Orbit variation
+===============
+
+LastIterate.Forecast.Variation exports FiniteSampleRun.orbit_variation.
+Starting from the raw finite sample-prox run and population loss, closed
+convex H, positive eta, a genuine stopping time sigma, and a positive
+F_sigma-measurable lag j with sigma+j<=n, it proves BOTH conditional Lp
+bounds simultaneously for each p>=2. It constructs the population
+objective, the normalized excess of the N-step population forecast at
+every date, and the actual maximum of absolute variation through n-j.
+forecastCost = 1+log(N/j)+p+sqrt(p)*T. Valid constants: 5,000,000,000
+for the initial normalized residual and 1,000,000,000,000 for the
+normalized true minimum support slope after floor(N/2) proximal steps.
+The larger constant thus works for both. Constants are not optimized.
+
+Proof components (no conditional rate assumed):
+* Forecast.Support gets an actual bounded relative support at every
+  feasible point by a compact limit of positive-time Moreau gradients;
+  this covers the h=0 edge and lower-dimensional H. Forecast.Slope
+  proves lower semicontinuity on H by a closed graph projection from a
+  compact ball, hence Borel measurability of the actual minimal slope.
+* Checkpoint establishes both displayed inequalities of orbit:checkpoint
+  with constant 3 and a stronger unnormalized local-error variant.
+* Interval proves |V_(i+1)-V_i|<=2, the block variation <=6144(rho*e+e²),
+  and nonfinal residual <=16e+rho/2. Every block error is measured only
+  over the block, not over the overlapping remaining horizon.
+* Schedule builds the literal rounded K -> max(j,ceil(K/256)) partition,
+  jumping directly to j for K<512. It proves L<=1+log(N/j)/log(128),
+  all required ratios, termination, and the L=0 boundary.
+* Path proves the source pathwise reduction with actual forecast and
+  actual errors. A telescoping energy estimate for the positive part
+  of the residual minus 2^(-i)rho_0 is the geometric unrolling.
+* BlockMGF turns the verified fixed-window tracking Gaussian conditional
+  tail into E[exp(e_i²/256)|F_start]<=exp(2), while verifying endpoint
+  measurability and boundedness. Tensor uses the tower and pullout to
+  multiply these bounds chronologically: no independence of blocks.
+  It proves the subsequent ADDITIVE L+p cost. BlockData specializes both
+  to the actual partition; also derives individual sqrt(p) moments from
+  the same fixed-window primitive as the boxed orbit:tracking.
+* VariationWindow aggregates energies and discounted errors, pulling the
+  predictable random rho out of conditional moments and using finite
+  conditional Jensen. VariationStopped glues integrable scalar fields on
+  (sigma,j) cells and conditions on the genuine stopping sigma-algebra.
+* Midpoint, ConditionalPair, MidpointMoments and Variation use the checkpoint
+  through the midpoint, then restart the fixed-window residual theorem at
+  that date with min(j,remaining lag). The tower returns the resulting
+  estimate to the original date. This covers both sides of the midpoint
+  and N=1. Conditional p-th moments and past-measurable bounds are
+  derived before taking roots or assembling the stopping-time result.
+
+Scope: no finite-sample-space assumption, no bounded individual losses,
+no extra global oracle, and no dimension term. Crude deterministic caps
+appear only in proofs of integrability. For each p the exceptional null
+set is allowed to depend on p. This lemma is not the terminal risk bound.
+The separate equation orbit:cut and the level-visit lemma are not inferred
+from this entry.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+orbit:checkpoint
+  Lean: LastIterate.forecast_checkpoint
+  Literal normalized forecasts at common terminal date and the remaining-scale residual. Both displays hold, including h=0, with constant 3 where the text uses a numerical C. For every path, h<N and k=N-h both true forecasts are compared: variation is at most 3(L sqrt(N)e+(N/k)e^2), and the later scaled residual is at most sqrt(k)L+sqrt(N/k)e. No conditioning or fixed diameter is inserted.
+
+orbit:variation
+  Lean: LastIterate.FiniteSampleRun.orbit_variation
+  Actual maximum of normalized forecast variation for arbitrary stopping start and lag measurable there; both conditional Lp bounds for every p>=2, with the initial residual and the true midpoint minimum slope respectively. For the G=1 section, take the actual stopped start and its positive past-measurable lag j<=n-sigma. Both conditional Lp bounds hold for the identical finite maximum through n-j, with costs 1+log(N/j)+p+sqrt(p) times the relevant residual or midpoint slope in the final term only. A common universal constant 10^12 suffices.

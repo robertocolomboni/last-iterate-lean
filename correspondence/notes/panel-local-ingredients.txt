@@ -1,0 +1,97 @@
+Panel local ingredients
+=======================
+
+1. panel_motion_exception uses actual measurable iterates, relative
+population risks, and the original start field. Boundedness of the actual
+trajectory gives ordinary power integrability; conditional Markov uses
+the supplied moment of the exact sum (maximum motion plus initial
+residual), not a bound on the loss values. panel_tangent_floor uses the
+two orbit_est bounds at the full length and the affine lower-plane
+estimate explicitly, yielding loss of (12 K^2+3) eta u. The checked root
+selected_tangent_floor invokes panel_tangent itself: both the finite
+selector and supporting sample fields are outputs, not assumptions.
+
+2. fixed_comparison_window uses only the supplied conditional motion
+moment in addition to run, population and objective data. It produces
+one terminal-history set of conditional mass at most 2 exp(-u) outside
+which both motion and the population-risk sum against the actual iterated
+proximal forecast T^j W_s obey the source bounds. Its masked version
+charges only the given motion exception on a predictable admissible-start
+set. Both distances in the centered difference comparison are stopped
+predictably; losses may have an arbitrarily large common random offset.
+
+3. masked_slope_absolute uses the displacement from the window start in
+the predictable martingale term and controls the terminal term by the
+norm of the centered vector sum on the real future block. Its two-sided
+bound is 20 K eta j u; motion and both signs cost at most 6 exp(-u). A
+single original-run fresh-block lemma proves the entire finite product
+law. The concentration theorem is transferred through condExp of a
+jointly measurable event. The final iterate is never treated as known
+before the observations are drawn. The checked root fixed_slope_absolute
+invokes conditional Markov first and pays for both signs on the full
+starting mask, so it has no separate motion-exception hypothesis.
+
+4. choose_lag_exceptions charges each sampled coordinate once using its
+independence from the entire terminal learner field. It integrates over
+all possible values rather than paying a union bound over those values.
+sampled_low_risk separately uses the actual product of uniform integer
+half-intervals. Its bad-density event is measurable from the learner
+trajectory alone and its exception has conditional mass exp(-3 gamma
+r/4). Its conclusion takes the pointwise floor and averages on the path
+where they are needed, never as conditions on the lag distribution.
+
+5. sampled_suffix_signs adjoins the row once to the run's independent
+seed, constructs the full conditional law of J fresh actual samples,
+and pulls back a single jointly measurable all-direction failure event.
+Its checked root sampled_suffix_signs_complete itself constructs the
+sign constants from sign_theorem_complete before specializing that theorem
+to this row and suffix. Weak successes are counted
+against a finite real essential support; continuity and a dense sequence
+make the same bad event measurable. All suffixes are genuine contiguous
+intervals ending at n; row validity need hold only almost surely.
+
+6. panelScore_cap_chord and panelScore_identity cancel common offsets:
+use h-Eh together with centered differences loss(anchor)-loss(w_i).
+For a simplex vector this is exactly the relevant linear image of the
+source's full centered score, with an identical h_0 and chord cap.
+successful_lag_chord uses the all-comparator one-step law pathwise,
+averages with the actual simplex vector, and retains coefficient one on
+eta times the norm of the actual terminal-minus-weighted-point chord.
+finish_local_path intersects the two cardinal bounds, proving on a path
+the conclusion for the whole simplex, including that the chosen lag also
+obeys the risk cap. It does not construct the requisite stochastic event.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+panel:conditional-motion
+  Lean: LastIterate.Panel.panel_motion_exception
+  The raw moment is integrable by an actual trajectory cap. Conditional Markov is applied to windowMotion plus only the initial residual. No auxiliary row is added here. Conditional Markov is applied at order u to the measurable inclusive motion-plus-residual random variable, with threshold exp(1) C0 eta sqrt(j u) and one exp(-u) exceptional probability on the original start field.
+
+panel:tangent-floor
+  Lean: LastIterate.Panel.selected_tangent_floor
+  Constructs a single finite anchor family, a measurable selector and the actual supporting sample slopes. The deterministic consequence of motion is a common floor below the plane below every risk for all window iterates. The finite Borel anchor and sample supports are constructed at the full j-fold population forecast. Under the movement bound, the simultaneous affine floor on the window loses (12K^2+3) eta u; it is not the true loss at a random terminally selected anchor.
+
+panel:orthogonal
+  Lean: LastIterate.Panel.Exposure.expected_norm; LastIterate.Panel.Exposure.centered_second
+  Exact second moment in a complete real inner product space, independent of dimension; the uncentered norm mean is at most 2 sqrt(j) at the zero starting vector. For a product block of j fresh observations, integration of the cross term is zero; with a deterministic offset v the exact second moment is its squared norm plus j times the one-sample second moment. In particular the centered sum has expected norm at most 2 sqrt(j).
+
+panel:lag-noise
+  Lean: LastIterate.Panel.fixed_slope_absolute
+  Derives the genuine motion exception by conditional Markov and controls absolute terminal-paired error and displacement on a terminal-history set of conditional mass at most 6 exp(-u), per deterministic lag. Choose the full starting mask and take K=e times the given motion constant. Both signs and the true terminal point are included. One paid exception per sampled lag is formalized separately.
+
+panel:window-mean
+  Lean: LastIterate.Panel.fixed_comparison_window; LastIterate.Panel.masked_comparison_window
+  Two true exceptions of total conditional mass at most 2 exp(-u). Both predictable distances are stopped; only centered sample differences are bounded. Uses actual population risk and the actual iterated proximal forecast. Take j equal to twice the prescribed base length, take the mask univ, then divide the proved finite-sum comparison by the positive j. The fixed comparison uses only the genuine conditional moment from the statement.
+
+panel:fix-lags
+  Lean: LastIterate.Panel.choose_lag_exceptions; LastIterate.Panel.uniform_lags_ae
+  Arbitrary finite permissible values and failures measurable at full ordinary history. Independence yields no loss for the number of possible values; the product uniform row supplies almost-sure membership. Specialize the finite admissible sets to the half-intervals. The source's jointly independent row is more than is needed for selecting one fixed-lag failure per coordinate.
+
+panel:thin-lags
+  Lean: LastIterate.Panel.sampled_low_risk; LastIterate.Panel.reverse_suffix_sum
+  For the actual independent row of uniform Ico lags, half-suffix average and floor imply a strict violation count outside a conditional exp(-3 gamma r/4) event. No acceptance conditioning. Use risks of W at the original terminal-minus-lag dates, conditional on the ordinary start field. Strictly fewer than gamma times r samples exceed the threshold; this proof only assumes the floor and mean on the paths on which that implication is asserted.
+
+panel:fresh-chord
+  Lean: LastIterate.Panel.panelScore_cap_chord; LastIterate.Panel.panelScore_identity; LastIterate.Panel.panelScore_centered
+  Exact h-zero identity and cap using differences against the anchor, i.e. the quotient by common loss offsets. The centered risk gap, not a raw absolute sample loss, is bounded. For simplex weights the bounded difference coordinates reconstruct exactly the manuscript's terminal direction score. Relative sample support and finite Jensen give the same one-sided cap without bounding absolute loss values.

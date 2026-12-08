@@ -1,0 +1,47 @@
+Refinement envelope grid
+========================
+
+Define t=Nat.log (R²) (k/l), using natural division, and lag i=l(R²)^i
+for i=0,…,t. The last lag is at most k and its successor exceeds k:
+no assumption that k/l is an integer or a power is used. Strict monotonicity
+gives cardinal t+1 ≤ 1+ln(k/l)/(2 ln R), including k=l. IntervalRecords
+records optional (l,k) at each calendar date, with measurable equality cells
+revealed then. They construct GridRecords; all started lags are exactly the
+union across dates with a nonempty interval record. Cross-interval order
+2k_later≤l_earlier guarantees separation of that whole finite union. Its
+cardinality is ≤B(1+L/(2 ln R)) if at most B intervals of log span ≤L open.
+This union does not consult eventual acceptance.
+
+For b≥1 take j=ceil(b)≤k, so j≤2b. Residual monotonicity and Lipschitz
+continuity give r_b(X_n)≤r_j(X_(n−j))+D_j on the actual same trajectory.
+The squared envelope halving increment is therefore bounded by the normalized
+fourth power of that radius. For 0<b<1 the unit Lipschitz bound and proximal
+optimality yield r_b≤b and hence squared increment ≤1. The positive-scale
+envelope is continuous, including queries outside the feasible domain. For
+integrability the global bound for feasible terminal queries is also proved.
+
+BridgeHalvings is the actual telescoping comparison from b to a, stopping
+after ceil(log(b/a)/log 2) halvings. Finite Cauchy–Schwarz is applied pathwise
+then conditionally. For b/a≤8R² this gives E_s[(M_a−M_b)²]≤64 log²(2R)
+max(1,K4), under E_s[(D_j+r_j)^4/j²]≤K4 only on the opening event, not
+globally at unrelated histories. The first gap is b=k and a=lag(t)/8, not
+b=lag(t). The same bound holds for consecutive lag parameters and the last
+one is l/8. Their telescope controls the requested M_l−M_k. This proves
+the per-interval local moment/geometry ingredients. Summing the random
+entry/discard costs and identifying the chronological Gram-prefix mass
+across all realized intervals are separate obligations for boxed refine:energy.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:integer-grid
+  Lean: LastIterate.Refinement.integerGrid_count; LastIterate.Refinement.integerGrid_separated; LastIterate.Refinement.integerGrid_entry
+  Integer logarithm of k/l fixes the maximal exponent. Endpoint rounding, spacing and finite cardinality are proved. For positive integer l≤k and R≥2 use exactly l times powers of R² until the upper endpoint would be exceeded.
+
+refine:diameter-bridge
+  Lean: LastIterate.Refinement.halfGap_sq_large; LastIterate.Refinement.halfGap_sq_small
+  The terminal noninteger residual uses the ceiling lag on the same path, or the true primal Lipschitz bound for scales below one. Use monotonicity in the parameter and Lipschitz dependence on the query to move the rounded terminal residual to the true lag start plus its actual displacement maximum.
+
+refine:grid-gaps
+  Lean: LastIterate.Refinement.grid_interval_moments; LastIterate.Refinement.interval_telescope
+  True entry and adjacent increments on the exact integer grid, conditional on a possibly event-local fourth-moment premise; the pathwise sum covers the complete requested interval. For any fixed opened interval, supply its normalized radius fourth-moment bounds on its opening event. The final estimate 64 log²(2R) max(1,K4) applies to the actual first gap and every intra-grid increment.

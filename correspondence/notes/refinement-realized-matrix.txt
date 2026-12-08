@@ -1,0 +1,60 @@
+Refinement realized matrix
+==========================
+
+Order the entire realized set S of started lags decreasingly. Its index map
+and evaluation map are mutually inverse on the valid domains, and the prefix
+before N is exactly the lags M>N. Thus the original quadratic mass is
+sum_S ||y_N||² + sum_{M>N in S} |<v_M,y_N>|, exactly, even when S is empty.
+For the receiver N of a pair of consecutive exponents in one opened interval,
+its donor M=N R² has preceding rank. Proof: within its interval, an intermediate
+lag would require an integer strictly between adjacent exponents; in another
+interval, ordered separation excludes such a lag. The injective set of donor
+ranks therefore meets all hypotheses of the chronological Gram-prefix lemma.
+Ordering is used pathwise; it is never assumed predictable. The receiving
+lag's membership event is measurable by a countable union of reveal cells.
+
+For any initial stopping history, prove the second Cauchy inequality by
+conditional quadratic Jensen after this pathwise calculation. For actual
+learner vectors the original pair energy comes from run_original_pairs,
+including predictable cancellation with subsequently rejected grids retained.
+The original response energy is also derived, not postulated. With
+T_N=terminalCost_N+||v_N||²/2+6(C_N+E_N), bound
+  ||y_N||²+C_N+E_N <= 2+2||m_N||⁴+4T_N.
+At a real grid opening the fourth noise moment is at most 80. By the local
+cost inequality and the p=2 radius premise E_s[R_N²]<=LN, the combined
+charge is at most 162+800(81+13L). The first-reveal stopping tower gives
+the same constant times cap for the actual sum of all opened points.
+Since row errors are nonnegative the response energy alone is no larger.
+
+Writing K=(162+1000(81+13L))cap, the final stopped bound on the sum of
+absolute truncated products of actual neighboring pairs is
+sqrt(2 d log(1+cap/d) R² K). Multiplication by the row coefficient 2R
+gives the order R² sqrt(cap d log(1+cap/d)) in 3594. Positive d, integer
+R>=2, the actual population objective, genuine learner filtration and
+independent auxiliary records are used. For the manuscript's p=2 bound,
+L=2C1². This proves the matrix term, not the entire pre-tuning inequality:
+the thresholded discarded increments and interval entry charges must still
+be combined on the actual optional interval records.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:chronological-mass
+  Lean: LastIterate.Refinement.chronological_mass; LastIterate.Refinement.lagAt_prefix_sum; LastIterate.Refinement.lagIndex_next
+  The ordered lag list, rank and prefix sums are reconstructed from the realized finite set, including the empty case. Enumerate each finite lag set in decreasing order; both inverse identities, the strict prefix and the exact original mass hold without an adapted final rank.
+
+refine:actual-neighbors
+  Lean: LastIterate.Refinement.IntervalRecords.children_mass; LastIterate.Refinement.IntervalRecords.exact_neighbors
+  Only actual adjacent powers in one record are selected, not potential ratio matches across two records. The Gram ordering is used pathwise and no sigma-field claim is made for it. Within each fixed interval pair the donor equals R squared times the positive receiving lag; ordered interval separation excludes all intermediate ranks from other grids.
+
+refine:response-mass
+  Lean: LastIterate.Refinement.stopped_response; LastIterate.Refinement.response_local
+  Charge original residual squares and both actual nonnegative row errors together; a deterministic cap controls the sum from the initial stopping history. From the stated p=2 radius bound on the opening cells, control the combined original response squares and both row errors conditioned on an initial stopping history; in particular control the first Gram term by nonnegativity.
+
+refine:stopped-matrix
+  Lean: LastIterate.Refinement.IntervalRecords.conditional_children_matrix; LastIterate.Refinement.conditional_sqrt_charge
+  An actual conditional Jensen proof; all indices needed for coordinate measurability lie inside the horizon. The original energy bound is an input only at this generic stage. Specialize an arbitrary conditioning field to the initial stopping sigma-field. Only actual neighbors in a single grid are charged and the cap need only bound the cardinality of the realized union.
+
+refine:learner-matrix
+  Lean: LastIterate.Refinement.run_truncated_matrix; LastIterate.Refinement.run_truncated_matrix_with_pairs
+  The true truncated matrix estimate: either prove its own original pair bound or use the conditional pair bound proved on all opened grids. No additional assumption of the root theorem. With L=2C1 squared the stated radius premise supplies the required conditional second moment. Multiply the proved expected sum by the row coefficient 2R to obtain precisely the order of the third term in the pre-tuning bracket.

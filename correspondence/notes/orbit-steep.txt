@@ -1,0 +1,115 @@
+Orbit steep
+===========
+
+The charge event I_j is predictable; the terminal closeness event D_j need not be. The finite pathwise count is only for I_j ∩ D_j. A common point in the forecast sublevel, tested against two nearby subgradient directions, bounds their ratio of lags. The dyadic nature, including the possible final group n, bounds the number of groups per angular cell. The inequality (3/4)P(I_j) <= P(I_j ∩ D_j) transfers this to the expected charge count. No pathwise restriction on all I_j is asserted.
+
+Both estimates concern precisely the event of some 0<=s<n at which
+the actual normalized population forecast is in [h,h+2] and its actual
+midpoint relative slope is >=z. The second event additionally tests
+n-s<=max(1,floor(n/(1+A)^8)), A=2/(eta sqrt n). h is an arbitrary real.
+For all dates the threshold is 10^12(1+A+sqrt d); for the second it
+is 10^12(1+sqrt d). Both bounds are 4 exp(-z²/10^13). Thus C=10^12
+and c=10^-13 suffice for the paper. No union over arbitrary h is claimed.
+
+Inputs: raw finite-sample run and PopulationLossOn with G=1, positive
+eta, closed convex feasible set of diameter <=2, and an arbitrary measurable
+sample space with its probability law. Finite-dimensional real inner-product
+space with the Borel structure (properness holds for Euclidean space).
+No density, filtration right-continuity, pathwise slope control, event
+independence, external covering estimate, or stipulated concentration bound.
+The proximal objective is constructed from the raw data in the conclusion.
+
+Step 1. Levels/Scales realizes the dyadic groups including j=n and the last
+256-fold scale below n. Levels/Envelope defines the actual tracking errors
+and the reweighted maximum with last deterministic entry 16A/2^m.
+Comparison uses nonexpansiveness, orbit shift and the deterministic
+endpoint step bound: residual recursion coefficient <=1/4, starting residual
+<=2U, and forecast travel <=eta sqrt(j) U 32^a. Levels/Witness constructs
+q=T^N x, y=T^(floor(N/4)) x and g from the proximal step at y. Monotonicity
+of orbit step lengths and supporting inequalities give z/sqrt(j)<=norm(g),
+the matching upper bound, and population risk drop >=eta z²/8.
+Levels/VisitWitness applies these to the real visit, including its initial
+residual control obtained from the leading half-window tracking error.
+Levels/VisitCover rules out a deterministic maximizing entry globally
+or after applying the literal rounded terminal cutoff (then entry<=64).
+From image slope<=sqrt(N), the small-N corner cannot contribute. A random
+maximizer and a genuine dyadic amplitude bin are selected, with
+u=(z/1248)2^b. No estimate conditions on their selection.
+
+Step 2. Levels/ClosedCharge proves relative-support graph closedness and
+compact projection of the witnesses; hence I_j belongs to F_(n-K_a).
+Levels/Charge applies the proved fixed-window specialization
+tracking_fixed_window, not the boxed joint stopped theorem. Endpoint and
+charged-event histories match, including the leading half interval.
+It bounds P(I_j and large entry) by
+exp(-(9/131072)(u 2^(a-1))²) P(I_j), with truncated natural subtraction.
+
+Step 3. Levels/Direction finds a common nearest point in the actual closed
+forecast sublevel (only when nonempty); test the two relative subgradients
+there and at the other witness to bound the lag ratio for nearby directions.
+Levels/Packing proves the volumetric spherical covering estimate using
+Lebesgue/Haar ball scaling, finite separated sets and a maximal finite set,
+not as an assumed bound. Levels/ScaleCount counts a finite set in each
+direction cell and its extra terminal lag, giving <=2^(100(d+1)(1+a+b)).
+Levels/CountingEvents applies tracking again before the endpoint-closeness
+event D_j, proves (3/4)P(I_j)<=P(I_j and D_j), integrates the pathwise
+event count, then bounds the whole finite sum of charges. Levels/ChargeSum
+absorbs the count into the Gaussian with geometric (1/2)^(a+b) remainder
+and proves real-probability union bounds without measurability assumptions
+on arbitrary covered subsets. Levels/Steep sums both countable indices
+and applies the actual visit cover separately at the two thresholds.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+steep:scales
+  Lean: LastIterate.exists_visit_group; LastIterate.exists_steep_last
+  Select a dyadic visit group with the extra terminal group n; find the largest admissible 256-fold scale. Use j=min(n,2^ceil_log2 N), including the extra endpoint n, and the largest m with 256^m j at most n. Strict j<2N is preserved.
+
+steep:envelope
+  Lean: LastIterate.scale_comparison_exact; LastIterate.scale_comparison; LastIterate.scale_outer_residual; LastIterate.scale_initial_residual; LastIterate.scale_forecast_travel
+  The actual reweighted maximum bounds the residual and forecast travel, including the deterministic final term. At the exact coefficient 48/255 the forecast-motion factor is unaltered. Rounding it to 1/4 in the backward induction gives r0 at most 2U and hence the displayed 3U; at the last scale use 16A and the actual finite maximum.
+
+steep:witness
+  Lean: LastIterate.ProxObjective.steep_orbit_witness
+  For the actual population orbit construct the earlier point and supporting step, controlling its norm, separation, risk and drop. The tests use the relative supporting vector from the step at floor(N/4), not an arbitrary bounded subgradient at the midpoint. Its lower norm and the actual risk drop z squared / 8 are both part of SteepWitness.
+
+steep:visit
+  Lean: LastIterate.steep_visit_witness; LastIterate.steep_visit_possible_at_scale
+  A true steep visit supplies both witnesses near the forecast at each eligible scale. Apply the orbit construction at the actual first point W_(n-N), then transport to each eligible forecast v_a. It suffices for bin membership that U is at most 2u; no lower bin bound is needed for this inclusion.
+
+steep:cover
+  Lean: LastIterate.FiniteSampleRun.steep_visit_cover; LastIterate.scaleDetEntry_global; LastIterate.scaleDetEntry_local
+  Under the corresponding deterministic exclusion an actual visit selects a dyadic amplitude bin and a maximizing random entry; the literal cutoff bounds the deterministic entry by 64. Take eligible N always true or N below the defined rounded cutoff. The two deterministic-entry theorems rule out its being a maximizer; the random bin and maximizing index only index a union, not a conditioning event.
+
+steep:adapted
+  Lean: LastIterate.ProxObjective.witnessPossibility_closed; LastIterate.FiniteSampleRun.witness_event_adapted
+  Closed support graph and compact projection yield history measurability at n-K_a, before the charged deviation. Closed relative-support graph plus compactness of the two feasible points and the bounded vector implies closed projection. The inverse image is taken in F_(n-K_a), before error and terminal outcome.
+
+steep:charge
+  Lean: LastIterate.FiniteSampleRun.rescaled_tracking_charge; LastIterate.FiniteSampleRun.steep_charge
+  The conditional sub-Gaussian tracking bound on the charged event retains its predictable witness probability as a factor. The tracking charge holds for any measurable start mask I. Use the witness-possibility event and the interval starting at n-K_a, including the leading floor(j/2) case. Natural a-1 is exactly max(r,0).
+
+steep:direction
+  Lean: LastIterate.ProxObjective.exists_sublevel_projection; LastIterate.SteepWitness.direction_witness; LastIterate.DirectionWitness.scale_ratio
+  Select the common nearest sublevel point then test one support at the other witness; nearby directions control the ratio of lags. A nonempty actual sublevel has a nearest point; only its minimizing property is used. The two tests of relative supports compare j and J at this same point and control the signed inner product, not its absolute value.
+
+steep:net
+  Lean: LastIterate.entire_direction_cover; LastIterate.separated_direction_card; LastIterate.finite_direction_cover
+  A finite spherical cover is constructed using volume estimates for disjoint Euclidean balls; no unproved external sphere covering premise. The cardinality bound applies to any subset of the unit ball and thus to the entire unit sphere. Radius half the required diameter suffices. The counting proof can instead take just its finite set of realized directions, without making a random net measurable.
+
+steep:count
+  Lean: LastIterate.visit_group_card_of_ratio; LastIterate.directional_lag_count; LastIterate.DirectionWitness.dyadic_ratio_sharp
+  Combine the geometric cover, two-witness scale ratio and actual dyadic lag structure. The upper bound on cardinality is independent of n. The ratio test bounds each cell by its allowed number of dyadic scales plus the extra endpoint n; finite unions need not partition the boundary. The resulting 2^(100(d+1)(1+a+p)) specializes to the stated universal exponential for d positive.
+
+steep:integrate
+  Lean: LastIterate.charge_close_count; LastIterate.FiniteSampleRun.charge_close_comparison; LastIterate.FiniteSampleRun.sum_steep_charge; LastIterate.FiniteSampleRun.closeEndpoint_conditional
+  A second conditional tracking bound makes the common terminal endpoint close. Integrate the pathwise cardinality and sum the original charges. A second fixed-window conditional tracking estimate, not independence of the events, yields (3/4)P(I_j) at most P(I_j intersect D_j). Integrate the pathwise indicator count before bounding the whole sum of charges.
+
+steep:sum
+  Lean: LastIterate.steep_charge_absorb; LastIterate.probReal_iUnion_geometric
+  The Gaussian exponent dominates the directional count, with a summable geometric majorant for both indices. The dimension-dependent finite count is absorbed at z at least 10^12(1+sqrt d) leaving exp(-z squared/10^13) times (1/2)^(a+b). Two genuine countable unions pay a factor four independent of n.
+
+orbit:steep
+  Lean: LastIterate.FiniteSampleRun.orbit_steep
+  Both the all-date and rounded-short-lag events at any specified level [h,h+2] have probability at most 4 exp(-z²/10^13) at their respective thresholds. No predicate about successful tracking is assumed. Take the normalized G=1 finite-dimensional run, diameter at most two. The theorem uses the actual dimension, risk, midpoint slope and rounded cutoff. Both thresholds use numerical factor 10^12, with probability constant 4 and exponent constant 10^-13. It also allows an empty time interval and arbitrary real level.

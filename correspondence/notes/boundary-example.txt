@@ -1,0 +1,46 @@
+Boundary example
+================
+
+H is the actual closed interval [-1,1] in R. The observation type is Unit,
+the probability law is dirac (), and the sample loss is the coordinate v.
+loss_data proves the paper's PopulationLossOn conditions with G=1.
+population and excess compute the Bochner population risk and its excess
+using the project definitions; the minimum is at -1. The start is 0, hence
+the distance parameter is D=1. There is no sample or learner randomness in
+the iterates; taking expectation on the singleton space preserves the risk.
+
+For each integer k>=2 the single fixed rule model k x v equals the observed
+loss away from x=-1 and equals -1-k(v+1) there. It does not depend on time.
+model_measurable, model_continuous, model_convex, model_touches and
+model_minorizes check measurability, continuity in v, convexity, contact
+and the upper model bound. lower_model_fails tests the missing lower bound
+at the feasible v=0 when x=-1: it would require -2 <= -1-k.
+
+The actual trajectory is state k t = -(t mod (k+1))/k. It is feasible at
+every t. For eta=1/k, objective is exactly the stated model plus its squared
+distance penalty. objective_gap proves, for ALL real competitors v,
+
+objective(k,W_t,v) - objective(k,W_t,W_{t+1})
+    = (k/2) (v-W_{t+1})^2.
+
+Indeed, at residue k the current point is -1 and the next is 0; otherwise
+each next point is its predecessor minus 1/k. Thus the constructed point
+is a minimizing point of the actual constrained objective (step_minimizes)
+and no other feasible minimizing point exists (unique_step). No movement,
+support, one-step or optimality property is assumed. state_zero,
+state_period, no_earlier_return establish the start and exact first return.
+
+Since k^2 = 1 + (k+1)(k-1), the final residue is 1. terminal_excess and
+expected_terminal_excess give 1-1/k at n=k^2; canonical_step identifies
+1/k with 1/sqrt(n). no_uniform_rate gives, for every real C, a k>=2 where
+this excess exceeds C/sqrt(n). Each horizon may select a DIFFERENT rule,
+but within it the model rule is fixed throughout. The example refutes a
+uniform rate with only contact/convexity/minorization; it does not refute
+any theorem requiring the omitted lower inequality.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+example:boundary
+  Lean: LastIterate.BoundaryExample.unique_step; LastIterate.BoundaryExample.expected_terminal_excess; LastIterate.BoundaryExample.lower_model_fails; LastIterate.BoundaryExample.no_uniform_rate
+  Actual touching convex minorant and its unique updates on the interval, over the singleton sample law. At n=k² the excess is exactly 1−1/k. On the interval and with the supplied initial state, true unique minimizers give the stated boundary path and exact terminal excess at n=k². Touching alone does not imply the required lower cone.

@@ -1,0 +1,128 @@
+Spectral cut
+============
+
+Physical variables. Spectral.value is the actual population Moreau envelope with
+parameter eta*v at the feasible learner iterate W_t. Its severity is the square
+of the real constrained proximal displacement divided by eta^2*v; normal_value
+and severity_sq check the exact transformation. No minimizer or finite diameter
+is assumed. PopulationLossOn supplies the Lipschitz and integral assumptions;
+the (Prop-valued) ProxObjective supplies closedness, convexity and nonemptiness.
+The estimator may be any admissible seeded adapted path satisfying the
+simultaneous one-step comparisons on the given observation law.
+
+signed_segment sums conditional_signed_drift at the real successive
+histories by the tower law with every negative term retained. harmonic bounds
+control the descending weights; only elementary_segment discards severities.
+The entry-measurable aperture is max(1,floor(h/(1+A)^(1/(2 lookBeta)))).
+shrink_geom/shrink_log keep the exact damping and logarithmic discard bounds.
+Conditional on each aperture cell, shrunk_inputs proves the true second and
+fourth radius moments with constants (30400 sqrt(2))^2 and (30400 sqrt(4))^4.
+For m=1 the proof uses unit motion and the true feasible prox cap. Otherwise
+it applies fixed-window orbit dissipation with terminal s+h and r_h/√h≤√(2A).
+
+double_residual obtains the factor 3 from relative proximal
+support and residual Lipschitz continuity. center_bridge tests the m-envelope
+at the old (l+m)-prox; shrunk_bridge pays at most five times the second
+radius coefficient in eta units. A single source entry on a measurable event,
+with no selections off that event, enters pre_energy BEFORE dimension tuning.
+single_count and one_profile calibrate the real integer grid to 1+g_d(T).
+prefix_run keeps the seed and full past when shortening the experiment to
+s+h. preliminary handles m<l by a second short harmonic bound and handles
+small T/d separately. Its only remaining entry cost is the true severity.
+
+Padding.exists_extension grows the product with an independent
+finite iid block, preserving the old states/observations/filtration; the added
+states use a measurable full sample-prox rule, not the padded old path.
+Padding.cond_le_of_product derives the original conditional inequality from
+the product inequality. transfer_original therefore charges A_j to 1+A_v
+even when virtual terminal s+k exceeds n (transferC=4*7600^2).
+split_geometry certifies the actual floor at k exp(-splitB), 2l≤j<k and
+H in [B,B+3]. fixed_from_transfer sums each negative coefficient, transfers
+both inequalities to the same prefix, and cancels the intermediate severity.
+The fixed-endpoint cancellation core instantiates that assembly with
+transfer_original; there is no residual bound assumed by the final result.
+In the current proof spectral_fixed applies that core to the actual
+compact restarted normalized complete run, then restores the old gap.
+small_profile/large_span
+ensure no additive constant survives for tiny T. All constants are explicit
+and universal; the final bound is eta*cutConstant*g_d(log(1+h/l)).
+
+In spectral_cut the start is a stopping time of the actual seeded
+filtration and both positive integer parameters are measurable there. The
+conditional expectation is of the actual difference. gap_uniform proves
+its integrability even with an unbounded selected l (absolute gap ≤3 eta h);
+the two envelopes need not separately be integrable at a random lag. The
+countable past-measurable partition through condExp_selected_window gives
+the asserted inequality almost surely, without a union penalty. The source
+also uses localization to compact balls; the boxed Lean theorem now
+actually invokes that reduction at its fixed-date step, as described in
+spectral-ball.txt and proof-route-details.txt. The final conclusion remains
+on the original general closed domain, with no compactness assumption.
+
+Read spectral_global together with GlobalRate and horizonFactor. B is
+exactly min(d^2/log(e*d), 1+log(n)/log(e+log(n)/d)). At the same final
+iterate, the two conclusions are the fixed-step inequality with its
+outer minimum and the optimized inequality at eta=D/(G sqrt(n B)).
+K is numerical, chosen before the sample space, probability measure,
+dimensions, horizon, step, initial distance and learner. eta and G
+are positive; setting eta to its prescribed value automatically forces
+D positive. No division by a presumed positive D in the first claim.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+spectral:signed-sum
+  Lean: LastIterate.Spectral.signed_segment
+  Each step is exposed at its actual filtration then projected by the tower law.
+
+spectral:harmonic
+  Lean: LastIterate.Spectral.elementary_segment
+  The cost is at most eta times the logarithm, also for very small spans.
+
+spectral:aperture
+  Lean: LastIterate.Spectral.shrink_geom; LastIterate.Spectral.shrink_log
+  The exact floor is retained including its exceptional singleton value.
+
+spectral:aperture-moments
+  Lean: LastIterate.Spectral.shrunk_inputs
+  Use true horizon-h orbit dissipation; in the singleton case each movement and prox residual is bounded by one.
+
+spectral:three-residual
+  Lean: LastIterate.Spectral.double_residual
+  Valid for any positive smoothing parameter no larger than twice the old parameter, without a minimizer.
+
+spectral:new-center
+  Lean: LastIterate.Spectral.shrunk_bridge
+  The output cost is at most five times the second radius coefficient in original eta units on the aperture cell.
+
+spectral:one-grid
+  Lean: LastIterate.Spectral.one_window_grid
+  The single interval opens on an arbitrary entry-measurable event; only its local radius moments are required.
+
+spectral:preliminary
+  Lean: LastIterate.Spectral.preliminary
+  True deterministic window with arbitrary admissible learner; discards the short final harmonic window when m is below l.
+
+spectral:iid-padding
+  Lean: LastIterate.Spectral.Padding.exists_extension
+  The product preserves old states and sample fields pointwise and has the same seed pulled back along the first coordinate.
+
+spectral:conditional-pullback
+  Lean: LastIterate.Spectral.Padding.cond_le_of_product
+  No equality of different conditional versions is assumed; the conditional expectation commutes with first-coordinate pullback almost surely.
+
+spectral:transfer
+  Lean: LastIterate.Spectral.transfer_original
+  A virtual terminal beyond the original data is handled by genuine product extension and conditional pullback.
+
+spectral:split
+  Lean: LastIterate.Spectral.split_geometry; LastIterate.Spectral.short_span; LastIterate.Spectral.large_span
+  Small log spans retain a multiplicative profile bound; the large branch has j at least twice l.
+
+spectral:cancel
+  Lean: LastIterate.Spectral.fixed_from_transfer
+  All individual signed coefficients are preserved until the geometric split pays the entry term; the transfer hypothesis of this assembly lemma is separately discharged for the actual law.
+
+spectral:random-lag
+  Lean: LastIterate.Spectral.stopped_from_fixed
+  The selected signed difference is integrable by the pathwise bound 3 eta h, uniformly in the lag; stopping-cell localization introduces no factor.

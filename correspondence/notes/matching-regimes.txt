@@ -1,0 +1,35 @@
+Matching regimes
+================
+
+R denotes inf over eta>0 of sup over bounded stationary supporting choices
+of the worst expected terminal excess risk over admissible instances.
+best_sandwich proves a two-sided bound on this same real number. For the
+upper inequality, make the spectral choice eta=D/(G sqrt(n B)). For every
+selection and every instance, construct its adapted one-step trajectory and
+apply spectral_global. Pass through the two suprema and then bound the
+infimum by that choice. For the lower inequality use physical_best_step:
+for each eta there is a deterministic example in the full Euclidean space
+with D,G and the prescribed start, with that lower risk. Making this example
+a member of the class does not give the learner knowledge of its hidden law.
+Thus comparison does not identify the risk of every procedure with either
+the lower bound or its supremum.
+
+Writing h=min(d,1+ln n), the bounds are (DG/1600) sqrt(h/n) and
+K DG sqrt(B/n). Since h>=1 and B<=d^2/log(ed), the ratio to DG/sqrt n is
+bounded between 1/1600 and K sqrt(d^2/log(ed)) for fixed d. Also
+B<=1+ln n since log(e+(ln n)/d)>=1. If d>=c(1+ln n) with 0<c<=1,
+h>=c(1+ln n), giving the two constants sqrt(c)/1600 and K in the second
+regime (threshold c>1 reduces to c=1). This also covers n=1. The Lean
+proof expresses the lower factor under the square root, identically.
+No rate is claimed to be sharp outside the two stated regimes.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+dim:matching-regimes
+  Lean: LastIterate.Illustrations.matching_regimes; LastIterate.Illustrations.best_sandwich
+  Explicit two-sided inequalities on the same infimum of worst-case mean risk. One K works simultaneously for all dimensions, n, D and G. Both comparisons retain the n and D,G scaling. For fixed d the lower coefficient is 1/1600 and the upper coefficient is K sqrt(d squared / log(ed)). For any c in (0,1], if d is at least c(1+log n), the lower and upper coefficients of DG sqrt((1+log n)/n) are sqrt(c)/1600 and K; for a threshold constant above one use c=1. The matched risk is an actual infimum over positive steps of a supremum over data and stationary selectors.
+
+ext:det
+  Lean: LastIterate.Dimension.dim_full
+  Internally certified deterministic fixed-step lower bound c=1/1600 on the actual full-space subclass, with the same population risk and bounded stationary measurable selectors. The exact fixed-step lower bound used to deduce the cited optimized order is proved internally in Dimension.dim_full; the broader external characterization is not made an axiom.

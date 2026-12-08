@@ -1,0 +1,239 @@
+Proof routes for adaptive records, stopping times and spectral reduction
+========================================================================
+
+Grid choices and records. Refinement.gridRatio w = max(2,ceil(w^(1/8))). The multi-interval energy theorem takes w=d; the spectral grid uses w=T/d. Floors concern integer cardinality caps, not the grid ratio. With equal successive starting dates s the earlier interval satisfies l=k=n-s. Its endpoint energy is zero. The proof retains every opened grid point, including a singleton and a grid in a subsequently rejected comparison, in multi_grid_pairs. MultiIntervals.energy_eq and positive_live_subset identify the nonzero increment sum and its index set, while rowPairs_mono compares its nonnegative interactions with the full union. The distinct-date and one-window consumers embed via asMulti: count, live union and energy agree exactly. Only p=2,4 are used from the manuscript's all-p motion hypothesis.
+
+Conditional energy. Refined.actual_stopped_energy bounds the physical envelope sum conditional on the first opening. Refined.actual_energy uses this bound, divides out the positive step, and applies weighted Markov. A selected grid being retained cannot be conditioned on its future success.
+
+Nonnegative statistical lower bounds. The zero start and common law-blind learner are the same in both two-point experiments. In the clipped adverse example B=(n+1)eta G is a finite comparator, forcing motion eta G. All actual states lie below B. clipped_steps_to_signed and clipped_excess_ae identify the same on-path inequalities and population gaps as for the signed-ray calculation; the admissible hard instance itself has nonnegative losses.
+
+Compact-domain proof of the spectral estimate. spectral_fixed calls Ball.ball_reduction. Independent iid padding covers a window extending beyond the finite sample. Ball.complete_window supplies a compact, normalized trajectory with the same deterministic initial state, measurements and starting history. On possible exceptional histories the prefix is projected into the compact set. The fixed-date drift and signed cancellation are applied to that trajectory; gap_conditional and Ball.conditional_units restore the signed conditional difference and physical units on the source experiment. This does not assume a compact original domain.
+
+Stopping dates. On each cell fixing the stopped date and known window length, the event is measurable in the corresponding history. condExp_selected_window pastes those identities, including the indicator-weighted forms, without paying one failure probability per calendar date. The first-crossing bad event is a subset of the all-eligible-visits event. The all-visit bound is established before its restriction.
+
+How to read a dependency. A fixed-date estimate, its pasted stopped version and a boxed conjunction may share individual clauses. Likewise the scalar projection bounds, sign constants, panel configuration and predictable commitments have actual producers and consumers. Numerical configurations supplied to panel and crossing proofs are proved from the model, not assumptions on the learner. The two uses of the model/update definition are type premises rather than proof-body invocations. A repeated introductory display can denote the same theorem; its repetition is not a second implication.
+
+Inputs: normalized G=1, positive η, nonempty closed convex H in the paper's
+proper real inner-product space, actual probability law P, jointly measurable
+loss on H×Z with a single integrable slice and actual finite i.i.d. sample
+and adapted learner satisfying the simultaneous one-step inequalities. The
+population objective/unique canonical proximal map is constructed from p,
+convexity and closedness. No bounded-domain diameter, minimizer of the
+unregularized risk, or extra randomness assumption beyond FiniteSampleRun.
+
+Conclusions, for σ a true stopping time, K>0 measurable at σ and σ+K≤n:
+the conditional probability of max_{j≤K} ||W_{σ+j}-T^j W_σ|| ≥ aη√K
+given the actual stopped σ-algebra is ≤exp(-9a²/512) for every real a≥4.
+The (conditional pth moment)^(1/p) of the same finite maximum is
+≤32η√(K p) for every real p≥2. Hence C=32, c=9/512 satisfy the TeX.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:energy-event
+  Lean: LastIterate.Refined.actual_energy
+  The weighted Markov bound at the actual first-opening history, after applying the separate aux:expect-budget conditional estimate.
+
+spectral:ball-reduction
+  Lean: LastIterate.Spectral.Ball.ball_reduction
+  Actual padded restricted-ball restart and normalization, conditional restoration on the starting event; directly used by spectral_fixed.
+
+spectral:cut
+  Lean: LastIterate.Spectral.spectral_cut
+  The conditional signed Moreau-envelope difference obeys the exact profile for a stopping time and two positive history-measurable lengths, arbitrary closed convex feasible domain and every admissible update.
+
+orbit:tracking
+  Lean: LastIterate.FiniteSampleRun.orbit_tracking
+  Both conditional clauses in normalized units. Actual finite maximum, constructed population orbit, bounded stopping date and positive lag measurable there. Explicit constants c=9/512 and 32 for the moment estimate; all real p >= 2.
+
+sharp:affine
+  Lean: LastIterate.UniverseTesting.performance; LastIterate.UniverseTesting.admissible; LastIterate.UniverseTesting.lifted_minimizers; LastIterate.AffineMinimax.hard_instance; LastIterate.AffineMinimax.performance_lower
+  The actual common two-law experiment and the per-learner lower bounds at the testing separation; rate calibration and the infimum are separate.
+
+spectral:global
+  Lean: LastIterate.Spectral.spectral_global
+  Actual terminal population excess on every adapted finite one-step trajectory in the original units. The minimum includes both exact factors and the pathwise cap; the corollary's prescribed step uses the same universal bound constant.
+
+sharp:clipped
+  Lean: LastIterate.SmallStep.clipped_learning_problem; LastIterate.SmallStep.clipped_force; LastIterate.SmallStep.sharp_clipped_embedded
+  The exact clipped loss and its realized equality to the signed-ray excess on the actual trajectory.
+
+refine:energy
+  Lean: LastIterate.Refinement.multi_energy_stopped_tight
+  The general multiple-selection conditional and unconditional bound, with exactly the original sharp energyConstant; the actual one-date controller specializes it.
+
+refine:multi-intervals
+  Lean: LastIterate.Refinement.MultiIntervals.union_separated; LastIterate.Refinement.MultiIntervals.energy_eq; LastIterate.Refinement.MultiIntervals.positive_live_subset
+  Full union for the pair calculation, exact zero singleton deletion for endpoint energy.
+
+aux:expect-budget
+  Lean: LastIterate.Refined.actual_stopped_energy
+  The physical eta-scaled conditional bound on every record at the first actual opening; this theorem is used in the following weighted Markov argument.
+
+aux:envelope-grid
+  Lean: LastIterate.Manuscript.aux_envelope_grid
+  The joint statement binds the quantities on the same run.
+
+aux:statistical-lower
+  Lean: LastIterate.AffineMinimax.per_learner_statistical_lower
+  Every full-data randomized learner, with exact numerical lower constants and both mean and all confidence levels; the minimax lower half follows by taking the infimum.
+
+aux:envelope-entry
+  Lean: LastIterate.Manuscript.aux_envelope_entry
+  The joint statement binds the quantities on the same run.
+
+orbit:diss-fixed
+  Lean: LastIterate.FiniteSampleRun.diss_fixed_window
+  Fixed-date conditional Lp bound for the maximum of the three residual and motion quantities; beta and the original initial residual are retained. The printed stopped estimate is assembled from this deterministic-start and deterministic-lag case.
+
+orbit:midcut-fixed
+  Lean: LastIterate.FiniteSampleRun.midcut_window
+  Selected midpoint suffix at fixed start and lag: conditional pth moment of the scaled maximum, with the original midpoint slope. Multiply by eta sqrt j and take the pth root to obtain the stated fixed-date specialization.
+
+orbit:variation-slope-fixed
+  Lean: LastIterate.FiniteSampleRun.variation_slope_window
+  Conditional maximal forecast variation with the midpoint-slope source term, at fixed start and positive lag. The same parameter forecastCost expands to 1+log(N/j)+p+sqrt(p) sigma_s.
+
+orbit:variation-residual-fixed
+  Lean: LastIterate.FiniteSampleRun.variation_residual_window
+  Conditional maximal forecast variation for a fixed positive lag with the start residual source term. The deterministic window theorem also permits any virtual terminal within the horizon.
+
+orbit:tracking-moment-tail
+  Lean: LastIterate.condExp_moment_of_tracking_tail
+  Conditional sub-Gaussian tail integration yields the tracking Lp estimate. The normalized nonnegative bounded tracking variable has tail exp(-9 a^2/512), a>=4, and pth moment at most (32 sqrt p)^p.
+
+prob:seed-family
+  Lean: LastIterate.iIndep_with_seed
+  The independent seed and mutually independent observations form one independent family of sigma-fields. Disjoint history and fresh-observation subsets of this family are independent.
+
+prob:conditional-fresh
+  Lean: LastIterate.condExp_fresh_sample
+  Conditional replacement of a jointly measurable integrable function of a predictable query and a fresh independent example by its sample-law integral. Apply the replacement to the centered loss difference in the tracking argument.
+
+prob:cell-pasting
+  Lean: LastIterate.condExp_selected_window
+  Stopped conditional expectation agrees on each measurable deterministic date/lag cell with its selected fixed-window conditional expectation. The integrability and date/lag hypotheses are checked, so the countable pasting loses no factor.
+
+prob:cell-indicator
+  Lean: LastIterate.condExp_selected_window_indicator
+  The same conditional cell identity for the indicator of the selected tracking event. The bounded indicator is integrable; the cellwise event is selected only by the starting history.
+
+prox:firm-core
+  Lean: LastIterate.IsExactProx.firm
+  Two exact proximal minimizers obey the firm resolvent inequality. The proximal optimality relations give the two-point inequality, hence both nonexpansive maps.
+
+prox:support-contraction
+  Lean: LastIterate.prox_support_contraction
+  Two relative supports and corresponding proximal points give the monotonicity/contraction calculation on the closed convex domain. Specialize to the population proximal map and the relative support at the long-step proximal point.
+
+orbit:descent
+  Lean: LastIterate.ExactProximalRun.decrement
+  The exact population proximal step decreases objective value by at least squared displacement divided by eta. Apply to each deterministic orbit segment, with its actual proximal minimizers.
+
+panel:masked-slope
+  Lean: LastIterate.Panel.masked_slope_absolute
+  Both signs of the actual terminal-paired centered slope error and the displacement, outside a conditioned exceptional event on the selected cell. The motion exception is supplied as a proved conditional probability bound; this is the common local estimate used after fixing the lags.
+
+panel:stopped-slope
+  Lean: LastIterate.Panel.stopped_slope_tail
+  Stopped predictable slope sum relative to the start of a lag, conditional Azuma bound before the window. The martingale increments contain no terminal point; the terminal chord is paired only afterwards.
+
+panel:centered-vector-tail
+  Lean: LastIterate.Panel.condExp_vector_sum_tail
+  Conditional norm tail for the centered independent slope vectors, uniform over the past-measurable query. Bounded differences and the squared-norm estimate give the required O(sqrt(j u)) bound.
+
+panel:sampled-suffix
+  Lean: LastIterate.Panel.sampled_suffix_signs
+  Application of the proved simultaneous sign property to the observed suffix after conditioning on earlier points and independent lag draws. The local panel takes the fixed sign constants as a proved input to this actual finite-suffix lemma.
+
+panel:local-fixed
+  Lean: LastIterate.Panel.panel_local_fixed
+  Local-panel estimate for prescribed fixed lengths, with one universal choice of constants and common sign theorem. The full stopped and selected-length version is assembled from this fixed-prescription result.
+
+panel:fixed-contract
+  Lean: LastIterate.Panel.FixedPanelUniform
+  The quantified fixed-panel property used as an internal input to the crossing estimate; not an additional assumption of the main theorem. It is established by panel_local_fixed and instantiated with those same constants by the configured proof.
+
+cross:commit-contract
+  Lean: LastIterate.Panel.Commit.Certifies
+  The measurable list-choice certificate: the selected point and all the required commitment geometry. A property of the chosen map, proved by cross_commit_predictable and consumed by both geometric assemblies.
+
+sign:scalar-growth-law
+  Lean: LastIterate.Signs.sign_growth
+  Growth bound for the centered integrable scalar pushforward law with numerical constant K=8. Apply to each scalar projection of the vector draw; the finite projection wrapper performs this pushforward.
+
+sign:scalar-win-law
+  Lean: LastIterate.Signs.sign_win_scalar
+  One-sided positive-probability scalar sum bound at ess-sup one and absolute mean at least one. Apply to the centered scalar pushforward; gamma=1/4 and probability lower bound 1/384 are retained.
+
+sign:absolute-monotone
+  Lean: LastIterate.Signs.blockAbs_monotone
+  Nondecreasing expected absolute centered scalar partial sums. Conditional Jensen applied to the projected law proves the monotonicity assertion.
+
+prox:extension-agrees
+  Lean: LastIterate.Panel.extend_agrees
+  The infimal Lipschitz extension agrees on the actual convex feasible domain. Specialize the real-valued unit Lipschitz extension to each normalized sample or population objective.
+
+prox:extension-lipschitz
+  Lean: LastIterate.Panel.extend_lipschitz
+  Global one-Lipschitzness of the infimal extension. The triangle inequality gives the same Lipschitz coefficient off the feasible domain.
+
+prox:extension-convex
+  Lean: LastIterate.Panel.extend_convex
+  Convexity of the infimal Lipschitz extension of the convex domain objective. Joint convexity and partial minimization apply to each normalized sample.
+
+prox:extension-support
+  Lean: LastIterate.ProxObjective.exists_support_of_lipschitz
+  Existence of a relative support with norm bounded by the Lipschitz constant, including at the boundary. The ambient convex Lipschitz extension supplies a bounded relative support.
+
+cross:first-exists
+  Lean: LastIterate.Cross.crossing_exists
+  Existence of a prescribed forecast crossing within the finite cutoff is equivalent to a non-sentinel first crossing. Apply to each level on the actual finite trajectory; no future choice is made.
+
+cross:first-spec
+  Lean: LastIterate.Cross.firstCross_spec
+  The first forecast-crossing index is the first feasible hitting date when one exists. The chosen date and ordering are the actual level-crossing construction, not arbitrary dates.
+
+cross:bad-visits
+  Lean: LastIterate.FiniteSampleRun.bad_level_visits
+  Joint early-event and full late-visit probability bound, over every specified level interval, not just first crossings. The first-crossing theorem takes the measurable event subset of this proved union and uses its actual bound.
+
+avg:azuma-terminal
+  Lean: LastIterate.azuma_terminal_of_mgf
+  Terminal exponential tail from iterated conditional moment-generating-function bounds. Used for the full averaged bound and its separate confidence-tuned single-step proof; neither final bound implies the other.
+
+testing:seeded-law
+  Lean: LastIterate.AffineTesting.seeded_testing
+  Two product Bernoulli laws: the maximum test error is bounded below by the Hellinger-affinity expression even with a common independent seed. The only required output is a measurable test event on the common experiment, independent of which loss parametrization defines it.
+
+testing:chosen-error
+  Lean: LastIterate.AffineTesting.chosen_error_strict
+  The prescribed separation produces a testing-error lower bound strictly greater than delta, for every 0<delta<=1/8. Uses the numerical separation and logarithm estimate from the paper.
+
+testing:separation-rate
+  Lean: LastIterate.AffineTesting.separation_rate
+  The exact numerical separation bounds the capped sqrt(log(e/delta)/n) rate from below. The same calculation fixes the constant after the two-law comparison.
+
+spectral:fixed-cut
+  Lean: LastIterate.Spectral.spectral_fixed
+  Fixed-calendar-date interval cut with arbitrary positive lengths, the same envelope difference and dimension-sensitive profile. The proof uses iid padding, the compact restarted window, a normalized prefix completion, and restoration of the conditional expectation.
+
+spectral:complete-window
+  Lean: LastIterate.Spectral.Ball.complete_window
+  The actual compact restarted window completed with the original deterministic-start prefix lying in the ball almost surely. The normalized run has the same iid samples and history through its virtual horizon; the prefix completion is adapted and obeys the one-step inequality.
+
+refine:grid-raw-multi
+  Lean: LastIterate.Refinement.multi_grid_energy_raw
+  The generalized free-ratio grid estimate before absorbing its individual error terms into one coefficient. It proves the actual preBound for all selected intervals with the same count caps and only p=2 and p=4 moments. The full opened union pair bound is obtained first and restricted only by nonnegativity. The displayed profile follows by preBound_general; the tuning retains the sharper coefficient.
+
+refine:full-pair-restriction
+  Lean: LastIterate.Refinement.rowPairs_mono
+  Nonnegative pair products on the subset of grids retained for endpoint increments are bounded by the pair sum on the whole union. This monotonicity is applied after the full union's proved conditional pair estimate, before the conditional matrix cost.
+
+refine:distinct-controller
+  Lean: LastIterate.Refinement.IntervalRecords.asMulti_count; LastIterate.Refinement.IntervalRecords.asMulti_energy; LastIterate.Refinement.IntervalRecords.asMulti_live
+  Embedding the distinct-date controller, or a single interval, in the full multiple-selection record family without changing the count, grid union or endpoint energy. The exact equalities allow the actual crossing and spectral bound to use the common free-ratio estimate with its original numerical coefficient.
+
+sharp:signed-bridge
+  Lean: LastIterate.SmallStep.clipped_steps_to_signed; LastIterate.SmallStep.clipped_excess_ae
+  The clipped loss trajectory satisfies the affine signed comparisons and has precisely the same realized population excess. A finite comparator B forces the adverse step; no assumption about comparisons beyond B or nonnegativity of the auxiliary signed loss is made.

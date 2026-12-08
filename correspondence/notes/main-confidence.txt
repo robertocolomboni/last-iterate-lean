@@ -1,0 +1,30 @@
+Main confidence
+===============
+
+InitialConfidence quantifies C before all parameters and the learner;
+both real probability forms are given. The independent second-moment
+result starts from this original, unrestricted confidence estimate. At
+delta=exp(-t) it obtains a linear threshold B(1+t) with B a universal
+multiple of D^2/(n eta)+d^2 eta G^2. The deterministic terminal cap
+justifies integrability of the square. Layer cake for the squared positive
+part (X/B-1)_+ bounds its integral using exp(-sqrt(t))<=25/(1+t^2).
+Its square root gives precisely the L2 bound for the terminal excess risk.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+local:pac-room
+  Lean: LastIterate.Localization.localization_confidence_room
+  Use a=16 sqrt(log(e/delta)), bound the actual exponential exit and absorb the exact squared radius and confidence delta/2 into the original threshold. Substituting a=16√log(e/δ) charges at most δ/2 to true exits; the explicit scalar estimate absorbs the enlarged diameter and the remaining δ/2 into the same original-unit rate.
+
+main:layer-square
+  Lean: LastIterate.Localization.square_tail
+  Integrate the squared positive part through a universal integrable majorant for exp(-sqrt(t)), retaining the deterministic normalization. Apply layer cake to the positive part of the normalized terminal excess, using the deterministic cap solely for integrability. The explicit numerical L² prefactor is independent of all problem parameters.
+
+main:pac
+  Lean: LastIterate.last_iterate_confidence
+  Full confidence clause (main:pac), on arbitrary closed convex H, infimum distance to the set of actual minimizers, original bounded-domain confidence estimate at the coupled iterate, both success and failure formulations with one universal constant. InitialConfidence unfolds to the prescribed point, actual finite iid experiment and all-comparator update, arbitrary domain, initial infimum-distance bound, and the exact success probability 1-delta and rate with one universal constant.
+
+main:l2
+  Lean: LastIterate.last_iterate_second_moment
+  The original terminal excess is square integrable; its true L2 root is bounded by a universal multiple of D squared over n eta plus d squared eta G squared. The real square root of the true integral of the squared original risk gap is its L2 norm; integrability is proved, with the exact displayed D, n, step, dimension and Lipschitz dependence.

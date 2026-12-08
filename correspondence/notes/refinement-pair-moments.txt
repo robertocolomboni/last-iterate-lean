@@ -1,0 +1,67 @@
+Refinement pair moments
+=======================
+
+Let R_N = D_N + r_N(X_{n−N}). For every opened grid and lag N in it, the
+printed p=2 premise gives E_s R_N² ≤ K N with K = 2 C1². The Lean theorem
+uses precisely that inequality on the event of opening at date s. It
+does not require it for unrelated non-opening dates, a uniform diameter
+bound, independence from the starting history, or eventual acceptance.
+
+ScalarVariance derives the conditional isometry for finite square-integrable
+martingale differences. Pull the earlier scalar product out at its own
+date; then project to the earlier reveal field. RowVariance instantiates it
+at both original noise sums: first-half unweighted with anchor U_u X_a,
+full lag with true ramp weights and anchor X_a. The proximal anchor need
+not be measurable at s, only at the starting endpoint a=n−N. Each innovation
+has norm ≤2, so their squared sums cost at most 4u E_s R_N² and 4N E_s R_N².
+For the first use r_u(X_a) ≤ r_N(X_a) by proximal displacement monotonicity.
+
+LagNorms proves ‖v_N‖ ≤ 2D_N/√N for the exact first-half average. RowBudget
+bounds the local terminal product plus ‖v_N‖²/2 plus 6(C_N+E_N) by 200
+times 1+R_N²/N+‖m_N‖⁴+A_N²/u²+B_N²/N². A and B are exactly the two scalar
+noise sums. This is weighted Cauchy/Young, not an independence replacement.
+CostIntegrability independently proves L² of A,B,R and integrability of
+the true errors. ConditionalCost uses E_s ‖m_N‖⁴≤80 and u≥N/2 to give
+200 (81+13 E_s R_N²/N). No local row or noise statistic is an input.
+
+RunPairs first derives the two actual normalized population rows for the
+given i.i.d. learner and the progressively enlarged filtration. An earlier
+row average is feasible by convexity; the Moreau envelope is monotone as
+its positive parameter decreases. Substitution in the stopped pair assembly
+then gives E_τ Σ_{i<j}|<v_i,y_j>| ≤ 200(81+13K) cap over EVERY started lag,
+jointly accounting for all rejected comparisons. The written bound on the
+absolute value of an intermediate signed conditional mean is stronger than
+the one-sided estimate needed for and stated in the first SignedPairs file;
+this distinction does not weaken the final bound on the sum of absolute
+values. SignedAbsolute separately proves the two-sided intermediate signed
+mean bound. SelectedRowFourth proves all three fourth moments at an actual
+initial stopping time for a random lag already known there: given normalized
+radius fourth moment ≤L, the resulting bounds for v,m,y are 16L,80,8(80+16L).
+For the manuscript's p=4 hypothesis take L=16 C1^4. Grid separation, cardinalities and the envelope increment comparison enter the energy bound in addition to these moment estimates.
+
+Manuscript claims and corresponding Lean declarations
+--------------------------------------------------
+
+refine:lag-norm
+  Lean: LastIterate.Refinement.lagVector_diameter
+  Exact normalized displacement, first-half average, factor two, and the actual finite supremum. Use the precise first-half average, exact finite maximum and positive integer lag of the paper.
+
+refine:row-fourths
+  Lean: LastIterate.Refinement.selected_row_fourths
+  True stop-selected normalized rows have fourth moments at most 16L, 80, and 8(80+16L) if the normalized radius fourth moment is at most L. Normalize the p=4 hypothesis by the measurable square root of the selected admissible lag at the stopping history. The theorem chooses no deterministic endpoint or post-acceptance subset.
+
+refine:absolute-signed
+  Lean: LastIterate.Refinement.GridRecords.conditional_abs_signed_pairs
+  The absolute value of the original signed conditional mean is bounded by the true joint terminal-product charge, without independence or eventual acceptance. An arbitrary adapted square-integrable path and all revealed grids suffice. Keep absolute value outside the signed mean and apply the triangle inequality only after conditional replacement.
+
+refine:row-variance
+  Lean: LastIterate.Refinement.both_row_variances
+  The two row noise sums have reveal-time second moments bounded by 4u and 4N times the second moment of the true radius. The terminal radius need not be predictable; the proximal anchor need only be known at n−N. Apply the radius premise to the two conditional second-moment inequalities.
+
+refine:local-budget
+  Lean: LastIterate.Refinement.run_local_cost
+  For a real learner the local conditional cost is at most 200 times 81 plus 13 times the lag-normalized conditional radius square inside the parentheses; integrability is proved. Apply the learner-level local conditional inequality to its normalized constrained objective at an opening date on the opening event; no local error or absolute-pair assumption.
+
+refine:pairs
+  Lean: LastIterate.Refinement.run_original_pairs
+  No postulated rows, error moments or pair bounds. The moment of the actual radius at grid opening is the p=2 instance of the manuscript hypothesis. Includes every later-rejected comparison. Use the actual started grids and their pathwise separation/cap, initial stopping history and the p=2 reveal-time radius premise. For the displayed C1 sqrt(2N) bound take K=2 C1²; the conditional pair bound is 200(81+13K) times the cap.
